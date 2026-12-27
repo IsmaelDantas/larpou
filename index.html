@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LARPOU! — O Jogo do Larper</title>
+  <meta name="description" content="Descubra com o que seus amigos estão larpando em sala online ou num celular só — com temas Pop, Shitpost BR, Nichos, Faria Lima, dicas de atuação e plot twists!" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LARPOU!" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <button id="btn-home" class="brand-btn" type="button" aria-label="Voltar ao início">
+        <img src="./icons/icon-192.png" alt="LARPOU!" class="brand-mark" />
+        <span>LARPOU!</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="btn-manual-top" class="icon-btn" type="button" title="Manual do Larper" aria-label="Abrir Manual do Larper">📖</button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Ligar/Desligar som" aria-label="Alternar efeitos sonoros">🔊</button>
+      </div>
+    </header>
+
+    <main id="app" aria-live="polite"></main>
+
+    <footer class="footer-note">
+      ED. BRASIL 2026 • SALA ONLINE & OFFLINE • SUSTENTE A FARSA
+    </footer>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="modal-sheet"></div>
+  </div>
+
+  <!-- Stamp Animation Overlay -->
+  <div id="stamp-overlay" class="stamp-overlay hidden" aria-hidden="true">
+    <div id="stamp-overlay-badge" class="stamp-overlay-badge">LARP DETECTADO!</div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

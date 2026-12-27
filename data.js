@@ -1,0 +1,1390 @@
+// Baralhos, Dicas pro Larper, Plot Twists e Cultura Brasileira 2026 — LARPOU! v2
+export const CUSTOM_CARDS_KEY = 'larpou_custom_cards';
+
+export const DECKS = {
+  pop: {
+    id: 'pop',
+    name: 'Pop & Fandom',
+    shortName: 'Pop & Fandom',
+    emoji: '🍿',
+    color: '#DB2777',
+    description: 'Divas pop, BBB, K-pop, Letterboxd, F1, Marvel e Labubu.'
+  },
+  shitpost: {
+    id: 'shitpost',
+    name: 'Shitpost & Net BR',
+    shortName: 'Shitpost BR',
+    emoji: '💀',
+    color: '#18181B',
+    description: 'Farmar aura, bebê reborn, novela das frutas, sigma e NPC.'
+  },
+  nichos: {
+    id: 'nichos',
+    name: 'Nichos Aleatórios',
+    shortName: 'Nichos',
+    emoji: '🎯',
+    color: '#0D9488',
+    description: 'Teclado mecânico, sommelier de água, bocha e pombos.'
+  },
+  faria_lima: {
+    id: 'faria_lima',
+    name: 'Faria Lima & LinkedIn',
+    shortName: 'Faria Lima',
+    emoji: '💼',
+    color: '#2563EB',
+    description: 'Coaches, cripto, herdeiros self-made e fake networking.'
+  },
+  cult: {
+    id: 'cult',
+    name: 'Cult & Esnobe',
+    shortName: 'Cult',
+    emoji: '🎬',
+    color: '#E11D48',
+    description: 'Cinéfilo de resumo, matcha, vinil e sommelier de tudo.'
+  },
+  ostentacao: {
+    id: 'ostentacao',
+    name: 'Ostentação & Subceleb',
+    shortName: 'Ostentação',
+    emoji: '🥂',
+    color: '#D97706',
+    description: 'Lifestyle fake, Europa de 4 dias e VIP de balada.'
+  },
+  caos: {
+    id: 'caos',
+    name: 'Caos Total & Absurdo',
+    shortName: 'Caos',
+    emoji: '🌀',
+    color: '#059669',
+    description: 'Viajante do tempo, gato humano, vampiro e teorias.'
+  },
+  boteco: {
+    id: 'boteco',
+    name: 'Raiz & Boteco',
+    shortName: 'Boteco',
+    emoji: '🍺',
+    color: '#DC2626',
+    description: 'Truco, síndico, churrasqueiro fiscal e tio do zap.'
+  },
+  custom: {
+    id: 'custom',
+    name: 'Deck da Galera',
+    shortName: 'Galera',
+    emoji: '✍️',
+    color: '#475569',
+    description: 'Piadas internas e larps criados por vocês.'
+  }
+};
+
+export const CARDS = [
+  // === 1. POP & FANDOM (12) ===
+  {
+    id: 'pp1',
+    deck: 'pop',
+    title: 'Stan de diva pop fiscal de chart da Billboard',
+    difficulty: 'Fácil',
+    topic: 'O que define um artista realmente grande hoje em dia?',
+    mission: 'Solte um número completamente inventado de streams e diga "flopou feio".',
+    tips: {
+      posture: 'Fale com indignação passional de quem perdeu o sono atualizando tabela de música às 3 da manhã.',
+      jargons: ['debut em #1', 'orgânico', 'escorada', 'era icônica'],
+      avoid: 'Não fale "eu gosto dessa música" — música só é boa se tiver "impacto cultural e estabilidade no Top 50".'
+    }
+  },
+  {
+    id: 'pp2',
+    deck: 'pop',
+    title: 'Comentarista de BBB que jura fazer leitura psicológica',
+    difficulty: 'Fácil',
+    topic: 'O que entrega que uma pessoa não é confiável?',
+    mission: 'Diga que "percebeu pela microexpressão no ao vivo" que alguém ali tá sendo planta.',
+    tips: {
+      posture: 'Fale em tom de psicólogo de programa vespertino, cruzando as pernas e apontando intenções ocultas.',
+      jargons: ['leitura de jogo', 'sombra do enredo', 'cancelamento', 'entregou tudo no Sincerão'],
+      avoid: 'Não fale que é só fofoca — isso é "análise comportamental em confinamento".'
+    }
+  },
+  {
+    id: 'pp3',
+    deck: 'pop',
+    title: 'Crítico musical do X que chama todo hit de "datado"',
+    difficulty: 'Médio',
+    topic: 'Qual estilo ou álbum recente merece mais respeito?',
+    mission: 'Elogie um barulho aleatório dizendo que "tem uma produção muito crua e experimental".',
+    tips: {
+      posture: 'Suspire com cansaço intelectual quando citarem qualquer música famosa no rádio.',
+      jargons: ['sonoridade datada', 'envelheceu mal', 'nota 6.4', 'faltou coesão'],
+      avoid: 'Não diga "não curti" — diga "me pareceu um pastiche preguiçoso da estética de 2014".'
+    }
+  },
+  {
+    id: 'pp4',
+    deck: 'pop',
+    title: 'Pro-player de Valorant/LoL que só não tá no mundial por causa do time',
+    difficulty: 'Fácil',
+    topic: 'Por que é tão difícil vencer quando você depende dos outros?',
+    mission: 'Reclame de "ping alto" ou "alguém que não olha o mapa" mesmo falando da vida real.',
+    tips: {
+      posture: 'Mexa levemente os dedos como se segurasse um mouse e fale com cara de quem carrega o mundo nas costas.',
+      jargons: ['diff absurdo', 'trollando minha fila', 'rotação', 'nerfaram meu boneco'],
+      avoid: 'Nunca admita erro seu — quando você perde é "infortúnio estatístico da matchmaking".'
+    }
+  },
+  {
+    id: 'pp5',
+    deck: 'pop',
+    title: 'Fã de K-pop que solta palavra aleatória em coreano na conversa',
+    difficulty: 'Fácil',
+    topic: 'O que você mais admira numa pessoa dedicada?',
+    mission: 'Solte um "aigoo" ou "daebak" sério no meio da frase e peça pro outro fingir que entendeu.',
+    tips: {
+      posture: 'Segure uma mão perto do coração e defenda o carisma e a "visual" de alguém com doçura extrema.',
+      jargons: ['comeback', 'photocard raro', 'bias', 'coreografia sincronizada'],
+      avoid: 'Não diga "boyband" — fale "grupo de quarta geração com conceito impecável".'
+    }
+  },
+  {
+    id: 'pp6',
+    deck: 'pop',
+    title: 'Otaku "fiscal de fã" que só viu 2 arcos e chama os outros de turista',
+    difficulty: 'Médio',
+    topic: 'Por que tanta gente começa a gostar de uma coisa de repente?',
+    mission: 'Faça uma pergunta-teste inventada ("duvido que você lembre do episódio 47!") pra intimidar a mesa.',
+    tips: {
+      posture: 'Olhe por cima de um óculos imaginário com desprezo carinhoso pra qualquer fã casual.',
+      jargons: ['turista', 'modinha', 'lê o mangá primeiro', 'filler não conta'],
+      avoid: 'Não revele o nome de personagens secundários — mande a pessoa "ir pesquisar a obra original".'
+    }
+  },
+  {
+    id: 'pp7',
+    deck: 'pop',
+    title: 'Cinéfilo de Letterboxd dando 2 estrelas pra clássico e 5 pra filme tcheco mudo',
+    difficulty: 'Fácil',
+    topic: 'Que tipo de história realmente te emociona?',
+    mission: 'Diga que deixou uma review de 1 frase irônica em caixa baixa sobre algo que acabou de ouvir.',
+    tips: {
+      posture: 'Fale com ar blasé de festival europeu, como se chorar em filme famoso fosse crime federal.',
+      jargons: ['minha top 4', 'superestimado', '2 estrelas e meia', 'direção de arte'],
+      avoid: 'Não dê nota cheia pra filme com explosão — dê 5 estrelas pro "silêncio de 14 minutos olhando a parede".'
+    }
+  },
+  {
+    id: 'pp8',
+    deck: 'pop',
+    title: 'Fã de Fórmula 1 que só assistiu Drive to Survive',
+    difficulty: 'Fácil',
+    topic: 'Qual esporte exige mais inteligência estratégica?',
+    mission: 'Chame uma decisão banal da mesa de "undercut ousado demais pro pneu macio".',
+    tips: {
+      posture: 'Incline o tronco imaginando uma curva de alta e fale de rivalidades como se fosse novela das 9.',
+      jargons: ['pit stop', 'DRS', 'era melhor com o chefe antigo', 'safety car'],
+      avoid: 'Não fale resultados antigos antes de 2019 — desvie dizendo "essa geração é mais intensa".'
+    }
+  },
+  {
+    id: 'pp9',
+    deck: 'pop',
+    title: 'Colecionador de Labubu tratando o boneco como reserva de ouro',
+    difficulty: 'Caos',
+    topic: 'Você tem algum item pessoal que nunca venderia?',
+    mission: 'Confira uma bolsa imaginária e diga que "a versão secreta valorizou mais que o dólar".',
+    tips: {
+      posture: 'Proteja uma caixinha invisível no colo e fale sussurrando pra "não amassar o encarte".',
+      jargons: ['blind box', 'edição secreta', 'lacrado na caixa', 'drop esgotado'],
+      avoid: 'Não chame de "bichinho" ou "chaveiro" — é "peça colecionável de design limitado".'
+    }
+  },
+  {
+    id: 'pp10',
+    deck: 'pop',
+    title: 'Especialista em lore de série que só leu o resumo na Wikipedia',
+    difficulty: 'Médio',
+    topic: 'O que faz um final de história ser decepcionante?',
+    mission: 'Cite uma teoria gigantesca que mistura dois enredos que claramente não combinam.',
+    tips: {
+      posture: 'Fale rápido, arregalando os olhos e conectando "pistas desde a primeira temporada".',
+      jargons: ['foreshadowing', 'furo de roteiro', 'cânone', 'na quarta temporada já avisava'],
+      avoid: 'Se pedirem o nome de um episódio, diga "não lembro o título, mas é aquele logo depois do arco da chuva".'
+    }
+  },
+  {
+    id: 'pp11',
+    deck: 'pop',
+    title: 'Teórico de Marvel jurando que o próximo filme vai salvar a fase',
+    difficulty: 'Fácil',
+    topic: 'Você ainda acredita que projetos grandes podem dar a volta por cima?',
+    mission: 'Sussurre "diz o rumor que na cena pós-créditos volta TODO MUNDO" com brilho nos olhos.',
+    tips: {
+      posture: 'Abrace a esperança inabalável, conte teorias de multiverso desenhando portais no ar.',
+      jargons: ['cena pós-créditos', 'vazamento confiável', 'multiverso', 'dessa vez eles acertam'],
+      avoid: 'Não admita que enjoou — os últimos 4 só foram "filmes de preparação pro grande evento".'
+    }
+  },
+  {
+    id: 'pp12',
+    deck: 'pop',
+    title: 'Crítico de Oscar que só assistiu os trailers',
+    difficulty: 'Fácil',
+    topic: 'O que faz alguém merecer um prêmio importante?',
+    mission: 'Crave com 100% de certeza quem "foi esnobado injustamente" sem explicar a cena.',
+    tips: {
+      posture: 'Apoie os cotovelos na mesa com ar solene de membro da Academia julgando "a entrega dramática".',
+      jargons: ['atuação contida', 'a Academia esnobou', 'favorito absoluto', 'campanha forte'],
+      avoid: 'Não conte o final do filme — diga que "não quer dar spoiler pra experiência".'
+    }
+  },
+
+  // === 2. SHITPOST & NET BR (12) ===
+  {
+    id: 'sp1',
+    deck: 'shitpost',
+    title: 'Coach de "Farmar Aura" dando nota de aura pra todo mundo',
+    difficulty: 'Fácil',
+    topic: 'O que faz alguém se destacar quando entra num lugar?',
+    mission: 'Tire ou dê uma nota absurda (ex: "-850 de aura") pra alguém da mesa completamente do nada.',
+    tips: {
+      posture: 'Braços cruzados, silêncio de 2 segundos antes de responder pra "não perder aura falando rápido".',
+      jargons: ['farmar aura', '-1000 de aura', 'aura intocável', 'perdeu a pose'],
+      avoid: 'Nunca ria de piada boba — rir demais "drena aura instantaneamente".'
+    }
+  },
+  {
+    id: 'sp2',
+    deck: 'shitpost',
+    title: 'Usuário médio do r/farialimabets (bolo de pote & loss)',
+    difficulty: 'Fácil',
+    topic: 'Qual é o melhor plano B quando a grana aperta?',
+    mission: 'Sugira vender algo absurdo "de pote" ou abrir um curso de como sair do prejuízo.',
+    tips: {
+      posture: 'Olhar otimista de quem já tomou 4 calotes e acha que o quinto vai virar o jogo.',
+      jargons: ['loss ou gain?', 'bolo de pote', 'rinha de galo', 'desinstalar o app do banco'],
+      avoid: 'Não fale em poupança ou Tesouro Direto — isso é "coisa de fraco sem emoção".'
+    }
+  },
+  {
+    id: 'sp3',
+    deck: 'shitpost',
+    title: 'Homem Performático Nível Máximo (matcha, ecobag e fone com fio)',
+    difficulty: 'Fácil',
+    topic: 'O que você leva sempre na mochila quando sai de casa?',
+    mission: 'Deixe um livro imaginário "sem querer" bem visível na mesa e comente que ama a literatura feminina.',
+    tips: {
+      posture: 'Voz mansa demais, cabeça levemente tombada e cara de quem nunca gritou num jogo de futebol.',
+      jargons: ['matcha gelado', 'fone com fio', 'Clarice', 'tô em desconstrução'],
+      avoid: 'Não mencione cerveja gelada ou churrasco — só "vinho natural com as amigas".'
+    }
+  },
+  {
+    id: 'sp4',
+    deck: 'shitpost',
+    title: 'Falso cria de condomínio fechado forçando gíria',
+    difficulty: 'Fácil',
+    topic: 'Como você costuma resolver um mal-entendido?',
+    mission: 'Misture uma gíria pesada de rua com um hábito chique tipo pilates, ar-condicionado ou suco detox.',
+    tips: {
+      posture: 'Inclinação exagerada pra trás com a mão no peito, mas sotaque limpo demais pra sustentar.',
+      jargons: ['papo reto, brother', 'já lancei a braba', 'meu condomínio', 'tô boladíssimo'],
+      avoid: 'Não esqueça de tentar ser "humilde demais" ao citar que seu tio tem lancha.'
+    }
+  },
+  {
+    id: 'sp5',
+    deck: 'shitpost',
+    title: 'Influencer de "comer skincare" e mergulhar a cara no gelo às 4AM',
+    difficulty: 'Médio',
+    topic: 'Qual é o seu segredo pra acordar bem disposto?',
+    mission: 'Diga que passa um ingrediente culinário absurdo no rosto "porque fecha os poros".',
+    tips: {
+      posture: 'Dê batidinhas delicadas nas bochechas com os dedos anelares enquanto sorri serena.',
+      jargons: ['glass skin', 'água termal', 'tônico natural', 'rotina de 12 passos'],
+      avoid: 'Não fale "sabonete comum" — isso é "agressão à barreira cutânea".'
+    }
+  },
+  {
+    id: 'sp6',
+    deck: 'shitpost',
+    title: 'Pai/Mãe superprotetor de Bebê Reborn no almoço de família',
+    difficulty: 'Caos',
+    topic: 'Qual tem sido a sua maior responsabilidade ultimamente?',
+    mission: 'Peça pra mesa falar um pouquinho mais baixo "porque ele acabou de pegar no sono no colo".',
+    tips: {
+      posture: 'Balance gentilmente um pacote imaginário no braço durante toda a conversa com expressão terna.',
+      jargons: ['vacina de mentirinha', 'peso real', 'roupinha de enxoval', 'tá com cólica'],
+      avoid: 'Não diga "boneco" — se corrigirem você, reaja profundamente ofendido.'
+    }
+  },
+  {
+    id: 'sp7',
+    deck: 'shitpost',
+    title: 'Dublador dramático de "Novela das Frutas" feita por IA',
+    difficulty: 'Caos',
+    topic: 'Conte uma grande traição que você presenciou.',
+    mission: 'Narre uma cena absurdamente dramática envolvendo uma banana, um morango ou uma melancia.',
+    tips: {
+      posture: 'Fale em tom de dublagem mexicana exagerada, respirando fundo entre frases curtas.',
+      jargons: ['você me traiu', 'agora você é só suco', 'lágrimas de calda', 'segredo da fruteira'],
+      avoid: 'Não ria da própria história — trate o divórcio da maçã como tragédia grega.'
+    }
+  },
+  {
+    id: 'sp8',
+    deck: 'shitpost',
+    title: 'Sigma de edit de 15 segundos tocando phonk na cabeça',
+    difficulty: 'Fácil',
+    topic: 'Qual é o segredo pra lidar com críticas?',
+    mission: 'Responda com uma frase de efeito curta demais, dê uma piscada lenta e fique em silêncio absoluto.',
+    tips: {
+      posture: 'Sobrancelha franzida em câmera lenta, queixo levemente erguido, olhando pro canto.',
+      jargons: ['silêncio é poder', 'lobo solitário', 'não é sobre eles', 'mentalidade fria'],
+      avoid: 'Não dê explicação longa — sigma que fala muito vira figurante.'
+    }
+  },
+  {
+    id: 'sp9',
+    deck: 'shitpost',
+    title: 'Integrante da "Bolha da Resenha" chamando qualquer absurdo de "resenha"',
+    difficulty: 'Fácil',
+    topic: 'Como você reage quando um plano dá totalmente errado?',
+    mission: 'Transforme um problema sério (perder voo, queimar comida) em "pura resenha histórica".',
+    tips: {
+      posture: 'Bata de leve no ombro imaginário do lado e ria balançando a cabeça como quem curte o caos.',
+      jargons: ['pura resenha', 'pelo conteúdo', 'vai render história', 'resenha garantida'],
+      avoid: 'Não reclame de nada — tudo é "momento canônico da resenha".'
+    }
+  },
+  {
+    id: 'sp10',
+    deck: 'shitpost',
+    title: 'Preso no meme "Six Seven (6-7)" achando que é humor avançado',
+    difficulty: 'Caos',
+    topic: 'Qual é o número ou momento mais marcante do seu dia?',
+    mission: 'Encaixe "seis... sete" balançando as mãos como balança quando qualquer número aparecer.',
+    tips: {
+      posture: 'Solte um sorrisinho misterioso de quem sabe uma piada secreta que ninguém acima de 20 entende.',
+      jargons: ['six seven', 'só quem sabe sabe', 'referência avançada', 'total 6-7'],
+      avoid: 'Não tente explicar a graça — diga apenas "você não ia pegar a brisa".'
+    }
+  },
+  {
+    id: 'sp11',
+    deck: 'shitpost',
+    title: 'Consultor de Morango do Amor que acha que é o ouro de 2026',
+    difficulty: 'Médio',
+    topic: 'Qual negócio vai enriquecer muita gente ainda esse ano?',
+    mission: 'Compare a calda crocante com um "ouro líquido que exige ponto exato de caramelo".',
+    tips: {
+      posture: 'Segure um palito imaginário com precisão cirúrgica e ouça "o crack da casquinha".',
+      jargons: ['ponto de vidro', 'fila de 3 horas', 'recheio de ninho', 'viralizou no bairro'],
+      avoid: 'Não chame de "doce de festa junina" — isso é "alta confeitaria afetiva em ascensão".'
+    }
+  },
+  {
+    id: 'sp12',
+    deck: 'shitpost',
+    title: 'NPC bugado da vida real repetindo fala de tutorial',
+    difficulty: 'Médio',
+    topic: 'Você já ficou sem assunto no meio de uma conversa?',
+    mission: 'Repita exatamente uma mesma frase de saudação duas vezes com 5 segundos de intervalo.',
+    tips: {
+      posture: 'Fique meio travado olhando fixo antes de "carregar" a resposta e vire só os ombros.',
+      jargons: ['belo dia hoje', 'precisa de ajuda?', 'eu costumava ser aventureiro', 'volte mais tarde'],
+      avoid: 'Não explique que tá travando — aja como se fosse a pessoa mais educada do planeta.'
+    }
+  },
+
+  // === 3. NICHOS ALEATÓRIOS (12) ===
+  {
+    id: 'ni1',
+    deck: 'nichos',
+    title: 'Sommelier de água da torneira por bairro',
+    difficulty: 'Fácil',
+    topic: 'Qual detalhe pequeno muda completamente seu dia?',
+    mission: 'Dê um gole imaginário e reclame que "essa região tá com nota forte de cloro e cano antigo".',
+    tips: {
+      posture: 'Bocheche a água invisível com cara séria, avaliando a "mineralidade do reservatório".',
+      jargons: ['pH equilibrado', 'retrogosto metálico', 'encanamento de cobre', 'caixa limpa'],
+      avoid: 'Não diga "água é tudo igual" — isso é heresia pro seu paladar hidratado.'
+    }
+  },
+  {
+    id: 'ni2',
+    deck: 'nichos',
+    title: 'Colecionador obsessivo de teclado mecânico julgando o "thock"',
+    difficulty: 'Médio',
+    topic: 'Qual barulho te dá paz de espírito?',
+    mission: 'Simule digitar 3 teclas no ar e avalie em voz alta se "faltou lubrificação no switch".',
+    tips: {
+      posture: 'Ouça o som das próprias unhas na mesa inclinando o ouvido bem perto da madeira.',
+      jargons: ['som cremoso', 'switch tátil', 'thock', 'montei na mão'],
+      avoid: 'Não fale "tecladinho de escritório" — faça cara de dor física se mencionarem membrana.'
+    }
+  },
+  {
+    id: 'ni3',
+    deck: 'nichos',
+    title: 'Analista de linguagem corporal de YouTube achando que piscar é mentira',
+    difficulty: 'Fácil',
+    topic: 'Como você percebe quando alguém tá nervoso?',
+    mission: 'Interrompa sua frase pra apontar que alguém da mesa "cruzou o pé pro lado da porta".',
+    tips: {
+      posture: 'Olhe fixo pras mãos e sobrancelhas dos colegas fazendo anotações mentais discretas.',
+      jargons: ['microexpressão', 'linha de base', 'piscada prolongada', 'tá escondendo algo'],
+      avoid: 'Não dê uma opinião comum — toda postura é "um sinal claro de mecanismo de defesa".'
+    }
+  },
+  {
+    id: 'ni4',
+    deck: 'nichos',
+    title: 'Árbitro federado de campeonato amador de bocha / peteca',
+    difficulty: 'Médio',
+    topic: 'Qual foi o momento mais tenso que você já presenciou?',
+    mission: 'Diga que já precisou usar trena milimétrica sob pressão de 40 idosos gritando.',
+    tips: {
+      posture: 'Sinalize faltas leves com a mão aberta e apite imaginariamente quando te interromperem.',
+      jargons: ['encostou no bolim', 'regra da federação', 'falta técnica', 'respeite o árbitro'],
+      avoid: 'Não diga "brincadeira de praça" — é uma "modalidade olímpica injustiçada".'
+    }
+  },
+  {
+    id: 'ni5',
+    deck: 'nichos',
+    title: 'Paisagista de suculentas que mata cacto mas dá palestra sobre solo',
+    difficulty: 'Fácil',
+    topic: 'Que hobby você recomenda pra acalmar a cabeça?',
+    mission: 'Diga que "as folhas falam com você" e culpe a umidade do ar pelas mortes anteriores.',
+    tips: {
+      posture: 'Belisque o ar suavemente como se verificasse a terra seca de um vasinho imaginário.',
+      jargons: ['drenagem perfeita', 'meia-sombra', 'substrato aerado', 'eu rego com conta-gotas'],
+      avoid: 'Não admita que matou a última planta — ela "encerrou seu ciclo botânico".'
+    }
+  },
+  {
+    id: 'ni6',
+    deck: 'nichos',
+    title: 'Historiador militar de poltrona que só jogou Age of Empires e Victoria 3',
+    difficulty: 'Médio',
+    topic: 'Qual decisão do passado mudou o rumo do mundo?',
+    mission: 'Explique uma situação banal usando "flanco esquerdo", "logística" ou "linha de suprimento".',
+    tips: {
+      posture: 'Mãos pra trás como um general olhando um mapa imaginário na mesa de centro.',
+      jargons: ['terreno elevado', 'guerra de atrito', 'faltou suprimento', 'flanquear'],
+      avoid: 'Não cite nome de jogo — você aprendeu tudo "em tratados estratégicos clássicos".'
+    }
+  },
+  {
+    id: 'ni7',
+    deck: 'nichos',
+    title: 'Testador clandestino de colchão em loja de shopping',
+    difficulty: 'Médio',
+    topic: 'Onde você gosta de ir quando quer relaxar de verdade?',
+    mission: 'Reclame que o vendedor "te acorda logo quando você tá avaliando a densidade da espuma".',
+    tips: {
+      posture: 'Apoie a cabeça nas mãos, suspire aliviado e julgue a "firmeza ortopédica" da cadeira.',
+      jargons: ['molas ensacadas', 'densidade D33', 'teste de 15 minutos', 'já sou cliente antigo'],
+      avoid: 'Não diga "fui tirar cochilo no shopping" — é "auditoria ergonômica presencial".'
+    }
+  },
+  {
+    id: 'ni8',
+    deck: 'nichos',
+    title: 'Crítico profissional de embalagem de supermercado',
+    difficulty: 'Médio',
+    topic: 'O que te faz escolher uma marca em vez de outra?',
+    mission: 'Pegue um objeto perto de você e avalie o "abre-fácil" como obra de engenharia.',
+    tips: {
+      posture: 'Gire o objeto na mão analisando o verso com indignação de engenheiro frustrado.',
+      jargons: ['design de abertura', 'gramatura do plástico', 'experiência de uso', 're-lacrável'],
+      avoid: 'Não ligue pro sabor ou preço — o que importa é "a integridade estrutural da tampa".'
+    }
+  },
+  {
+    id: 'ni9',
+    deck: 'nichos',
+    title: 'Guia de sobrevivência apocalíptica que nunca acampou sem Wi-Fi',
+    difficulty: 'Fácil',
+    topic: 'O que não pode faltar na sua mochila de viagem?',
+    mission: 'Olhe pra sala e aponte rapidamente o que você usaria "nos primeiros 3 dias de apagão".',
+    tips: {
+      posture: 'Tom calmo e alarmista, checando se alguém sabe fazer fogo sem isqueiro.',
+      jargons: ['kit de 72 horas', 'faca de campo', 'filtrar água', 'você não sobreviveria'],
+      avoid: 'Não admita que dormiu mal quando acabou a luz por 20 minutos.'
+    }
+  },
+  {
+    id: 'ni10',
+    deck: 'nichos',
+    title: 'Meteorologista de joelho e cheiro de asfalto quente',
+    difficulty: 'Fácil',
+    topic: 'Como você acha que vai ser o resto dessa semana?',
+    mission: 'Cheire o ar, dê uma leve mexida no joelho e crava uma previsão exata de chuva com horário.',
+    tips: {
+      posture: 'Olhe pro teto como quem lê nuvens de tempestade no horizonte.',
+      jargons: ['tá armando', 'joelho avisou', 'baixa pressão', 'não confio no aplicativo'],
+      avoid: 'Não cite o celular — seu corpo é "calibrado desde 2004".'
+    }
+  },
+  {
+    id: 'ni11',
+    deck: 'nichos',
+    title: 'Membro de clube do livro elitista que só lê a orelha da capa',
+    difficulty: 'Fácil',
+    topic: 'Que livro você acha que todo mundo deveria conhecer?',
+    mission: 'Resuma um assunto profundo com uma frase ultra vaga tipo "é sobre a fragilidade do tempo".',
+    tips: {
+      posture: 'Balance a cabeça aprovando as próprias palavras e fale de "prosa" com carinho.',
+      jargons: ['prosa densa', 'o tradutor matou o ritmo', 'reli no inverno', 'é bem camadas'],
+      avoid: 'Nunca diga nomes de capítulos — diga "aquele trecho mais lírico perto do meio".'
+    }
+  },
+  {
+    id: 'ni12',
+    deck: 'nichos',
+    title: 'Adestrador de pombo urbano que jura chamar eles pelo nome',
+    difficulty: 'Caos',
+    topic: 'Qual é a melhor forma de ganhar a confiança de alguém?',
+    mission: 'Diga que "o Ricardo" (um pombo específico) sempre te cumprimenta perto da padaria.',
+    tips: {
+      posture: 'Faça gestos lentos com os dedos como quem oferece farelo invisível com carinho.',
+      jargons: ['farelo de qualidade', 'hierarquia do bando', 'eles lembram seu rosto', 'não é praga'],
+      avoid: 'Não ria quando falarem de doença — defenda a "higiene emocional da ave".'
+    }
+  },
+
+  // === 4. FARIA LIMA & LINKEDIN (10) ===
+  {
+    id: 'fl1',
+    deck: 'faria_lima',
+    title: 'Bilionário de Cripto que mora com a mãe',
+    difficulty: 'Fácil',
+    topic: 'Qual foi o seu melhor investimento do ano?',
+    mission: 'Diga que dinheiro físico é "coisa de NPC" ou "construção social".',
+    tips: {
+      posture: 'Olhe pra um relógio invisível e suspire como quem perdeu R$ 200 mil antes do almoço.',
+      jargons: ['liquidez', 'web3', 'mindset de escassez', 'holdar até 2040'],
+      avoid: 'Não fale de salário, boleto ou pedir carona no primeiro minuto.'
+    }
+  },
+  {
+    id: 'fl2',
+    deck: 'faria_lima',
+    title: 'Coach de produtividade que acorda às 11h',
+    difficulty: 'Fácil',
+    topic: 'Como é a sua rotina da manhã?',
+    mission: 'Cite um hábito absurdo tipo "banho gelado emocional" ou "meditação de 4 segundos".',
+    tips: {
+      posture: 'Aponte o dedo indicador pro teto enquanto fala e pause dramaticamente.',
+      jargons: ['alta performance', 'virada de chave', 'clube das 5AM', 'destravar o código'],
+      avoid: 'Não admita que odeia segunda-feira — toda segunda é "uma bênção operacional".'
+    }
+  },
+  {
+    id: 'fl3',
+    deck: 'faria_lima',
+    title: 'Herdeiro "self-made" que começou na garagem (do pai)',
+    difficulty: 'Médio',
+    topic: 'Qual foi o maior perrengue pra chegar onde você tá?',
+    mission: 'Reclame que já teve que esperar o Uber Black por 8 minutos.',
+    tips: {
+      posture: 'Cruze os braços com calma e fale como se todos tivessem as mesmas 24 horas.',
+      jargons: ['meritocracia', 'network orgânico', 'saí da zona de conforto', 'aporte simbólico'],
+      avoid: 'Não diga "meu pai pagou" — diga "um investidor-anjo da família".'
+    }
+  },
+  {
+    id: 'fl4',
+    deck: 'faria_lima',
+    title: 'Dev Sênior que só dá Ctrl+C do ChatGPT',
+    difficulty: 'Fácil',
+    topic: 'Qual projeto mais difícil você já resolveu?',
+    mission: 'Solte uma desculpa técnica inventada (ex: "buffer do CSS").',
+    tips: {
+      posture: 'Olhe meio entediado, coce o queixo e responda "depende" pra quase tudo.',
+      jargons: ['escalabilidade', 'deploy na sexta', 'arquitetura limpa', 'problema de cache'],
+      avoid: 'Não explique o código de verdade — diga que está "sob NDA".'
+    }
+  },
+  {
+    id: 'fl5',
+    deck: 'faria_lima',
+    title: 'Influencer de LinkedIn que romantiza demissão',
+    difficulty: 'Médio',
+    topic: 'Conte uma situação triste que te marcou recentemente.',
+    mission: 'Transforme um perrengue banal em "3 lições sobre liderança B2B".',
+    tips: {
+      posture: 'Voz embargada de palestra TEDx olhando pro horizonte corporativo.',
+      jargons: ['grato pelo ciclo', 'cultura tóxica', 'não é sobre o café', 'concorda?'],
+      avoid: 'Não dê resposta curta — termine sempre com "E isso me ensinou algo..."'
+    }
+  },
+  {
+    id: 'fl6',
+    deck: 'faria_lima',
+    title: 'Sócio de startup que só vende powerpoint',
+    difficulty: 'Médio',
+    topic: 'O que você faz exatamente no seu trabalho?',
+    mission: 'Descreva uma empresa que não faz nada usando "Uber de alguma coisa".',
+    tips: {
+      posture: 'Desenhe caixinhas e gráficos subindo no ar enquanto menciona o negócio.',
+      jargons: ['MVP', 'disruptivo', 'captação série A', 'go-to-market'],
+      avoid: 'Não responda como ganha dinheiro — fale de "engajamento de base".'
+    }
+  },
+  {
+    id: 'fl7',
+    deck: 'faria_lima',
+    title: 'Corretor que chama kitnet de loft industrial',
+    difficulty: 'Fácil',
+    topic: 'Onde você recomenda morar nessa cidade?',
+    mission: 'Transforme um defeito horroroso (mofo, barulho, sem janela) em "charme arquitetônico".',
+    tips: {
+      posture: 'Sorriso largo vendendo até a cadeira onde tá sentado.',
+      jargons: ['conceito aberto', 'iluminação intimista', 'pé direito criativo', 'última unidade'],
+      avoid: 'Não fale "apertado" — diga "compacto inteligente".'
+    }
+  },
+  {
+    id: 'fl8',
+    deck: 'faria_lima',
+    title: 'Consultor de finanças que vive no cheque especial',
+    difficulty: 'Médio',
+    topic: 'O que você faria com R$ 500 hoje à noite?',
+    mission: 'Calcule mentalmente uns juros absurdos errados com confiança absoluta.',
+    tips: {
+      posture: 'Balance a cabeça negativamente sempre que alguém falar em "comprar à vista".',
+      jargons: ['juros compostos', 'alavancagem', 'reserva de emergência', 'taxa Selic'],
+      avoid: 'Não diga que parcela no mercado — chame de "estratégia de fluxo de caixa".'
+    }
+  },
+  {
+    id: 'fl9',
+    deck: 'faria_lima',
+    title: 'Desempregado larpando de banqueiro na porta da Faria Lima pra networking',
+    difficulty: 'Caos',
+    topic: 'Como você conseguiu suas melhores oportunidades?',
+    mission: 'Diga que "tomar café na calçada do prédio certo é a melhor estratégia de carreira".',
+    tips: {
+      posture: 'Ajeite um crachá invisível no peito e sorria pro ar como quem conhece todo mundo que passa.',
+      jargons: ['fake it until you make it', 'networking de corredor', 'pausa pro cigarro', 'meu contato interno'],
+      avoid: 'Não diga "mandar currículo" — isso é "coisa de 2012".'
+    }
+  },
+  {
+    id: 'fl10',
+    deck: 'faria_lima',
+    title: 'Estagiário que acha que manda na empresa inteira',
+    difficulty: 'Caos',
+    topic: 'O que está dando errado no mundo hoje?',
+    mission: 'Diga "quando EU assumir a diretoria, isso acaba".',
+    tips: {
+      posture: 'Tome café imaginário freneticamente sussurrando segredos de conselho.',
+      jargons: ['sinergia', 'visão de dono', 'o board concordou comigo', 'tô sobrecarregado'],
+      avoid: 'Não admita que só imprime planilha — eleve sua função pro estratégico.'
+    }
+  },
+
+  // === 5. CULT & ESNOBE (10) ===
+  {
+    id: 'cu1',
+    deck: 'cult',
+    title: 'Cinéfilo cult que só viu resumo no YouTube',
+    difficulty: 'Fácil',
+    topic: 'Qual foi o último filme bom que você assistiu?',
+    mission: 'Elogie a "fotografia e o silêncio perturbador" de um filme que todo mundo sabe que é bobo.',
+    tips: {
+      posture: 'Apoie o queixo na mão, cerre os olhos e faça "hmmm..." antes de responder.',
+      jargons: ['plano-sequência', 'subtexto', 'cinema iraniano', 'muito comercial pro meu gosto'],
+      avoid: 'Não cite o ator principal — foque no "vazio da direção".'
+    }
+  },
+  {
+    id: 'cu2',
+    deck: 'cult',
+    title: 'Sommelier de vinho que só toma suave de garrafão',
+    difficulty: 'Fácil',
+    topic: 'O que você acha da bebida que tá nessa mesa?',
+    mission: 'Cheire um copo e descreva notas absurdas tipo "couro molhado e tijolo úmido".',
+    tips: {
+      posture: 'Gire o copo imaginário em círculos lentos, feche os olhos e estale a língua.',
+      jargons: ['tanino presente', 'retrogosto frutado', 'safra de 2019', 'harmoniza mal'],
+      avoid: 'Não diga "doce" ou "gostoso" — use "redondo" ou "levemente ácido".'
+    }
+  },
+  {
+    id: 'cu3',
+    deck: 'cult',
+    title: 'Especialista em vinil que não tem toca-discos',
+    difficulty: 'Médio',
+    topic: 'O que você costuma ouvir pra relaxar?',
+    mission: 'Reclame que o Spotify "mata o calor analógico da música".',
+    tips: {
+      posture: 'Balance a cabeça fora do ritmo fingindo apreciar um solo de saxofone invisível.',
+      jargons: ['prensagem original', 'lado B', 'estalo da agulha', 'som comprimido'],
+      avoid: 'Não cante nenhuma música pop conhecida — diga que ouve "banda da Islândia".'
+    }
+  },
+  {
+    id: 'cu4',
+    deck: 'cult',
+    title: 'Crítico gastronômico que só come nuggets',
+    difficulty: 'Fácil',
+    topic: 'Qual é a melhor comida do mundo na sua opinião?',
+    mission: 'Descreva um lanche simples (miojo, pão com manteiga) como prato estrelado.',
+    tips: {
+      posture: 'Fale com as pontas dos dedos unidas (gesto italiano) julgando texturas.',
+      jargons: ['crocância equilibrada', 'emulsão rústica', 'estrela Michelin', 'faltou acidez'],
+      avoid: 'Não fale "ketchup" — diga "redução de tomate".'
+    }
+  },
+  {
+    id: 'cu5',
+    deck: 'cult',
+    title: 'Barista esnobe que odeia açúcar no café',
+    difficulty: 'Fácil',
+    topic: 'Como é o seu café ideal?',
+    mission: 'Reaja ofendido se alguém falar em café doce ou coado rápido.',
+    tips: {
+      posture: 'Olhe com pena pro interlocutor e fale sobre água como se fosse física quântica.',
+      jargons: ['extração a frio', 'notas de rapadura', 'torra clara', 'grão de altitude'],
+      avoid: 'Não chame de "cafezinho" — é "espresso curto de origem controlada".'
+    }
+  },
+  {
+    id: 'cu6',
+    deck: 'cult',
+    title: 'Artista conceitual que explica o nada por 10 minutos',
+    difficulty: 'Médio',
+    topic: 'Se você fosse decorar essa sala, o que mudaria?',
+    mission: 'Dê um significado existencial absurdo pra um objeto aleatório da sala.',
+    tips: {
+      posture: 'Enquadre a sala formando um retângulo com polegares e indicadores.',
+      jargons: ['incômodo estético', 'diálogo com o vazio', 'pós-irônico', 'instalação viva'],
+      avoid: 'Não faça sentido fácil — diga que "esse é justamente o ponto".'
+    }
+  },
+  {
+    id: 'cu7',
+    deck: 'cult',
+    title: 'Crítico de moda que foi com a mesma roupa de ontem',
+    difficulty: 'Médio',
+    topic: 'O que tá em alta no estilo esse ano?',
+    mission: 'Elogie a peça mais simples de alguém na mesa chamando de "avant-garde ousado".',
+    tips: {
+      posture: 'Analise a gola e o sapato das pessoas antes de responder.',
+      jargons: ['silhueta estruturada', 'paleta terrosa', 'high-low', 'atemporal'],
+      avoid: 'Não diga "bonito" ou "feio" — diga "proposta interessante".'
+    }
+  },
+  {
+    id: 'cu8',
+    deck: 'cult',
+    title: 'Místico de aplicativo que culpa Mercúrio em tudo',
+    difficulty: 'Fácil',
+    topic: 'Por que você acha que a gente tá sempre atrasado?',
+    mission: 'Peça o signo de alguém e faça cara de "ah, tá explicado...".',
+    tips: {
+      posture: 'Toque o centro do peito, fale devagar com ar de quem vê aura.',
+      jargons: ['retorno de Saturno', 'energia pesada', 'mapa astral', 'sincronicidade'],
+      avoid: 'Não assuma culpa por nada — é alinhamento cósmico.'
+    }
+  },
+  {
+    id: 'cu9',
+    deck: 'cult',
+    title: 'Poliglota que só sabe pedir café em 4 idiomas',
+    difficulty: 'Médio',
+    topic: 'Qual viagem ou contato cultural te abriu a mente?',
+    mission: 'Solte um "merci" ou "grazie" fora de hora e finja que esqueceu a palavra em português.',
+    tips: {
+      posture: 'Bata levemente os dedos na testa "buscando o termo exato na língua materna".',
+      jargons: ['perdi a palavra', 'em francês soa melhor', 'meu sotaque', 'eu penso em inglês'],
+      avoid: 'Não traduza frase inteira — diga que "a tradução perde a essência".'
+    }
+  },
+  {
+    id: 'cu10',
+    deck: 'cult',
+    title: 'Fotógrafo analógico que nunca revelou um filme',
+    difficulty: 'Médio',
+    topic: 'Como você registra seus melhores momentos?',
+    mission: 'Diga que a foto digital "não tem granulação nem alma" antes de aprovar qualquer coisa.',
+    tips: {
+      posture: 'Feche um olho apertando um disparador invisível com o dedo indicador.',
+      jargons: ['filme 35mm', 'esperar revelar', 'luz dourada', 'ISO 400'],
+      avoid: 'Não mostre foto no celular — suas obras "estão no laboratório".'
+    }
+  },
+
+  // === 6. OSTENTAÇÃO & SUBCELEB (10) ===
+  {
+    id: 'os1',
+    deck: 'ostentacao',
+    title: '"Eu morava na Europa" (passou 4 dias em Lisboa)',
+    difficulty: 'Fácil',
+    topic: 'O que mais te irrita no trânsito ou no clima daqui?',
+    mission: 'Comece uma frase com "Ai, lá fora a gente não faz assim..."',
+    tips: {
+      posture: 'Cabeça inclinada com saudade de uma padaria fictícia.',
+      jargons: ['quando eu vivia lá', 'o transporte lá', 'outro nível de educação', 'saudades do inverno'],
+      avoid: 'Não revele o nome da rua nem do hotel.'
+    }
+  },
+  {
+    id: 'os2',
+    deck: 'ostentacao',
+    title: 'Influencer de lifestyle gravando no quarto sem reboco',
+    difficulty: 'Fácil',
+    topic: 'Como você compartilha seu dia com as pessoas?',
+    mission: 'Agradeça "recebidos" imaginários no meio da resposta.',
+    tips: {
+      posture: 'Segure a mão como um celular filmando seu melhor ângulo o tempo todo.',
+      jargons: ['arrasta pra cima', 'publi orgânica', 'meus seguidores pediram', 'gratidão'],
+      avoid: 'Não deixe o fundo imaginário aparecer.'
+    }
+  },
+  {
+    id: 'os3',
+    deck: 'ostentacao',
+    title: 'Amigo íntimo de famosos que ninguém nunca viu junto',
+    difficulty: 'Fácil',
+    topic: 'Qual foi o rolê mais aleatório que você já foi?',
+    mission: 'Chame uma celebridade gigante por um apelido íntimo inventado.',
+    tips: {
+      posture: 'Fale baixo e inclinado pra frente como se contasse fofoca VIP.',
+      jargons: ['ele tava comigo ontem', 'nem pode postar', 'me ligou de madrugada', 'pessoalmente é outro'],
+      avoid: 'Não mostre foto — diga que pediu discrição pela imprensa.'
+    }
+  },
+  {
+    id: 'os4',
+    deck: 'ostentacao',
+    title: 'VIP de balada que só entra com lista de desconto',
+    difficulty: 'Médio',
+    topic: 'Qual é o segredo pra curtir a noite bem?',
+    mission: 'Diga que conhece o segurança pelo nome e odeia fila.',
+    tips: {
+      posture: 'Mexa no pulso conferindo uma pulseirinha invisível.',
+      jargons: ['camarote fechado', 'falei com o promoter', 'after privado', 'só gente selecionada'],
+      avoid: 'Não fale quanto custa a entrada — você nunca paga.'
+    }
+  },
+  {
+    id: 'os5',
+    deck: 'ostentacao',
+    title: 'Ex-participante de reality show imaginário',
+    difficulty: 'Caos',
+    topic: 'Você se acha uma pessoa fácil de conviver?',
+    mission: 'Fale "eu tenho uma torcida muito forte lá fora" quando discordarem.',
+    tips: {
+      posture: 'Olhe pra uma "câmera 2" imaginária ao soltar uma frase de efeito.',
+      jargons: ['a edição me prejudicou', 'jogo interno', 'planta', 'vou pro paredão feliz'],
+      avoid: 'Não diga o nome da emissora.'
+    }
+  },
+  {
+    id: 'os6',
+    deck: 'ostentacao',
+    title: 'Dono de Porsche que pegou carona de UberX',
+    difficulty: 'Fácil',
+    topic: 'Você gosta de dirigir na cidade?',
+    mission: 'Solte que "deixou o carro na revisão porque o motor ronca demais pro bairro".',
+    tips: {
+      posture: 'Balance uma chave imaginária no dedo indicador.',
+      jargons: ['câmbio borboleta', 'blindagem nível 3', 'tava no valet', 'motor aspirado'],
+      avoid: 'Não mencione ônibus ou preço da gasolina.'
+    }
+  },
+  {
+    id: 'os7',
+    deck: 'ostentacao',
+    title: 'Turista de resort all-inclusive bancando viajante roots',
+    difficulty: 'Médio',
+    topic: 'Qual viagem mudou sua forma de ver o mundo?',
+    mission: 'Conte uma experiência "espiritual" que aconteceu no bar molhado da piscina.',
+    tips: {
+      posture: 'Feche os olhos com gratidão exagerada abrindo os braços.',
+      jargons: ['conexão com os locais', 'energia do lugar', 'desconectar total', 'wifi ruim na praia'],
+      avoid: 'Não cite a pulseira do buffet.'
+    }
+  },
+  {
+    id: 'os8',
+    deck: 'ostentacao',
+    title: 'Vendedor de curso de "ficar rico na internet"',
+    difficulty: 'Fácil',
+    topic: 'Qual conselho daria pra alguém mais novo?',
+    mission: 'Ofereça "destravar o segredo" pra mesa só até meia-noite.',
+    tips: {
+      posture: 'Sorriso hipnótico e ritmo acelerado de anúncio do YouTube.',
+      jargons: ['múltiplas fontes de renda', 'escalar no digital', 'só depende de você', 'vagas acabando'],
+      avoid: 'Não explique o método — é só pra alunos.'
+    }
+  },
+  {
+    id: 'os9',
+    deck: 'ostentacao',
+    title: 'Frequentador de leilão de arte que compra pôster na Shopee',
+    difficulty: 'Médio',
+    topic: 'Qual objeto da sua casa você mais se orgulha?',
+    mission: 'Avalie um objeto barato da sala em "uns 40 mil dólares fácil".',
+    tips: {
+      posture: 'Estique o pescoço como quem analisa pinceladas de perto.',
+      jargons: ['peça de acervo', 'edição numerada', 'valoriza muito', 'curadoria pessoal'],
+      avoid: 'Não fale "promoção" — diga "acervo discreto".'
+    }
+  },
+  {
+    id: 'os10',
+    deck: 'ostentacao',
+    title: 'Atleta de beach tennis que só joga pra tirar foto',
+    difficulty: 'Fácil',
+    topic: 'Você pratica algum esporte hoje em dia?',
+    mission: 'Reclame que "o sol tá atrapalhando seu saque" mesmo dentro de casa.',
+    tips: {
+      posture: 'Faça movimento de raquetada no ar ajeitando uma viseira invisível.',
+      jargons: ['resenha pós-jogo', 'areia pesada', 'smash', 'meu parceiro tá lesionado'],
+      avoid: 'Não explique regras do placar — foque no açaí.'
+    }
+  },
+
+  // === 7. CAOS TOTAL & ABSURDO (10) ===
+  {
+    id: 'ca1',
+    deck: 'caos',
+    title: 'Viajante do tempo tentando agir normalmente em 2026',
+    difficulty: 'Médio',
+    topic: 'O que você achou das novidades de tecnologia?',
+    mission: 'Chame algo comum (celular, micro-ondas) de "relíquia primitiva".',
+    tips: {
+      posture: 'Olhe com fascínio infantil pra um copo, depois disfarce tossindo.',
+      jargons: ['na minha época... digo ano passado', 'ainda usam isso?', 'paradoxo', 'linha do tempo'],
+      avoid: 'Não diga "sou do futuro".'
+    }
+  },
+  {
+    id: 'ca2',
+    deck: 'caos',
+    title: 'Gato fingindo ser humano há 2 semanas',
+    difficulty: 'Fácil',
+    topic: 'O que mais gosta de fazer quando chega em casa?',
+    mission: 'Empurre gentilmente um objeto pra beirada da mesa mantendo contato visual.',
+    tips: {
+      posture: 'Pisque bem devagar pra quem você gosta e estique os braços demais.',
+      jargons: ['gosto de sol na janela', 'caixa vazia é subestimada', 'não toque na barriga', 'derrubei sem querer'],
+      avoid: 'Não faça "miau" — o charme tá em parecer humano esquisito.'
+    }
+  },
+  {
+    id: 'ca3',
+    deck: 'caos',
+    title: 'Agente secreto aposentado com mania de perseguição',
+    difficulty: 'Médio',
+    topic: 'Você reparou alguma coisa diferente hoje no caminho?',
+    mission: 'Pergunte se alguém tem certeza que o vizinho tá ali por acaso.',
+    tips: {
+      posture: 'Cheque os lados ao falar e nunca dê sobrenome completo.',
+      jargons: ['ponto cego', 'identidade queimada', 'extração', 'apenas um civil'],
+      avoid: 'Não fale "sou da CIA" — era "logística sensível".'
+    }
+  },
+  {
+    id: 'ca4',
+    deck: 'caos',
+    title: 'Vampiro tentando explicar por que não come alho',
+    difficulty: 'Fácil',
+    topic: 'Qual é o seu plano ideal pro próximo fim de semana de sol?',
+    mission: 'Faça uma careta de nojo absurda pra "sol do meio-dia" ou comida temperada.',
+    tips: {
+      posture: 'Postura ereta teatral olhando discretamente pro pescoço das pessoas.',
+      jargons: ['alergia solar severa', 'sou da madrugada', 'espelho mentiroso', 'sangue raro'],
+      avoid: 'Não mostre presas.'
+    }
+  },
+  {
+    id: 'ca5',
+    deck: 'caos',
+    title: 'Alienígena fazendo trabalho de campo sobre festas humanas',
+    difficulty: 'Fácil',
+    topic: 'O que você acha das tradições brasileiras?',
+    mission: 'Comente sobre rir ou abraçar em tom de documentário científico.',
+    tips: {
+      posture: 'Sorria mostrando os dentes 1 segundo depois da piada.',
+      jargons: ['espécime interessante', 'ritual de acasalamento', 'vocês humanos', 'estou anotando'],
+      avoid: 'Não cite naves.'
+    }
+  },
+  {
+    id: 'ca6',
+    deck: 'caos',
+    title: 'Médium que acha que uma cadeira tá com espírito ruim',
+    difficulty: 'Caos',
+    topic: 'Você curtiu o clima desse ambiente?',
+    mission: 'Olhe pro canto vazio e diga "não, agora não, depois a gente conversa".',
+    tips: {
+      posture: 'Passe a palma no ar sentindo temperatura invisível.',
+      jargons: ['carregado', 'ele não gosta do tom', 'já foi embora', 'sal grosso'],
+      avoid: 'Não ria quando todo mundo olhar pro vazio.'
+    }
+  },
+  {
+    id: 'ca7',
+    deck: 'caos',
+    title: 'Pirata tentando vender curso de navegação fluvial',
+    difficulty: 'Caos',
+    topic: 'Como você lida com crises financeiras?',
+    mission: 'Reclame que o banco não aceita baú enterrado como garantia.',
+    tips: {
+      posture: 'Esconda um olho sem querer e balance como num convés.',
+      jargons: ['mar revolto', 'bússola moral', 'tesouro escondido', 'motim na equipe'],
+      avoid: 'Não grite "AHAR!".'
+    }
+  },
+  {
+    id: 'ca8',
+    deck: 'caos',
+    title: 'Robô com bateria em 8% tentando terminar a conversa',
+    difficulty: 'Médio',
+    topic: 'Qual é o seu maior sonho de vida?',
+    mission: 'Dê uma travadinha de 1 segundo no meio de uma palavra e siga normal.',
+    tips: {
+      posture: 'Movimentos mecânicos sutis só com o pescoço e voz ficando lenta.',
+      jargons: ['erro de processamento', 'preciso recarregar', 'como todo humano', 'reiniciando'],
+      avoid: 'Não faça som de "bipe".'
+    }
+  },
+  {
+    id: 'ca9',
+    deck: 'caos',
+    title: 'Detetive noir que narra a própria vida em voz alta',
+    difficulty: 'Médio',
+    topic: 'O que aconteceu no seu almoço hoje?',
+    mission: 'Descreva uma comida simples como cena de crime na chuva.',
+    tips: {
+      posture: 'Olhar pro horizonte com voz rouca e melancólica.',
+      jargons: ['a chuva caía', 'era uma terça fria', 'tudo indicava traição', 'o garçom sabia demais'],
+      avoid: 'Não grite — fale baixo e arrastado.'
+    }
+  },
+  {
+    id: 'ca10',
+    deck: 'caos',
+    title: 'Teórico da conspiração que acha que pombos são drones',
+    difficulty: 'Fácil',
+    topic: 'O que você acha dos parques e praças da cidade?',
+    mission: 'Sussurre "eles estão ouvindo" olhando pro teto uma vez.',
+    tips: {
+      posture: 'Olhos arregalados ligando dois assuntos sem conexão.',
+      jargons: ['coincidência? acho que não', 'trocam a bateria à noite', 'pesquisa isso depois', 'a mídia esconde'],
+      avoid: 'Quando rirem, diga "é exatamente isso que eles querem que você pense".'
+    }
+  },
+
+  // === 8. RAIZ & BOTECO (10) ===
+  {
+    id: 'bo1',
+    deck: 'boteco',
+    title: 'Técnico de futebol de sofá que ganharia a Copa',
+    difficulty: 'Fácil',
+    topic: 'O que falta pro Brasil melhorar de verdade?',
+    mission: 'Desenhe um esquema no ar e solte "É FALTA DE RAÇA!"',
+    tips: {
+      posture: 'Corpo pra frente como na beira do gramado reclamando do juiz.',
+      jargons: ['esquema 4-4-2', 'joga sem vontade', 'no meu tempo', 'bota o moleque pra correr'],
+      avoid: 'Sempre existe "um pereba estragando o grupo".'
+    }
+  },
+  {
+    id: 'bo2',
+    deck: 'boteco',
+    title: 'Churrasqueiro fiscal que nunca encostou na churrasqueira',
+    difficulty: 'Fácil',
+    topic: 'Qual é o segredo de um bom fim de semana?',
+    mission: 'Critique o ponto da carne ou fogo baixo com autoridade absoluta.',
+    tips: {
+      posture: 'Braços cruzados desaprovando a técnica imaginária.',
+      jargons: ['só sal grosso', 'sola de sapato', 'deixa descansar na tábua', 'o segredo é a brasa'],
+      avoid: 'Nunca elogie picanha bem passada.'
+    }
+  },
+  {
+    id: 'bo3',
+    deck: 'boteco',
+    title: 'Tio do Zap que acha que todo áudio é notícia urgente',
+    difficulty: 'Fácil',
+    topic: 'Que novidade você soube essa semana?',
+    mission: 'Comece uma mentira com "um amigo do meu cunhado mandou no grupo".',
+    tips: {
+      posture: 'Segure celular imaginário bem longe do rosto pra ler.',
+      jargons: ['repassem antes que apaguem', 'bom dia com paz', 'não é fake', 'tá saindo amanhã'],
+      avoid: 'A fonte é sempre "um áudio de 7 minutos".'
+    }
+  },
+  {
+    id: 'bo4',
+    deck: 'boteco',
+    title: 'Especialista em carro velho que chama ferrugem de história',
+    difficulty: 'Médio',
+    topic: 'Que tipo de produto hoje em dia é porcaria?',
+    mission: 'Reclame que "não fazem mais nada como em 1998 — hoje é tudo plástico".',
+    tips: {
+      posture: 'Dê dois tapinhas firmes na mesa testando a lataria.',
+      jargons: ['peça de ferro', 'carburação', 'bebe igual opala', 'zerado de doc'],
+      avoid: 'Não elogie tela digital — é frescura.'
+    }
+  },
+  {
+    id: 'bo5',
+    deck: 'boteco',
+    title: 'Vizinha fofoqueira que "não gosta de cuidar da vida de ninguém"',
+    difficulty: 'Fácil',
+    topic: 'Como é o clima aí no seu bairro?',
+    mission: 'Comece com "Olha, eu nem gosto de falar mal, MAS..."',
+    tips: {
+      posture: 'Olhe pros lados antes de sussurrar o detalhe mais irrelevante.',
+      jargons: ['não sou de falar', 'mas chegou tarde ontem', 'a esposa nem imagina', 'dizem por aí'],
+      avoid: 'Sempre deixe uma ponta solta pro suspense.'
+    }
+  },
+  {
+    id: 'bo6',
+    deck: 'boteco',
+    title: 'Médico formado no Google e no chá de boldo',
+    difficulty: 'Fácil',
+    topic: 'O que faz quando tá meio sem disposição?',
+    mission: 'Receite um remédio caseiro bizarro pra qualquer sintoma.',
+    tips: {
+      posture: 'Dê diagnóstico em 2 segundos sem ouvir o final da frase.',
+      jargons: ['isso é virose', 'falta tomar sol', 'minha vó curava assim', 'corta o gelado'],
+      avoid: 'Não mande pro médico antes do chazinho forte.'
+    }
+  },
+  {
+    id: 'bo7',
+    deck: 'boteco',
+    title: 'Aposentado que acorda às 5h pra reclamar da obra da rua',
+    difficulty: 'Médio',
+    topic: 'Como foi a sua manhã hoje?',
+    mission: 'Reclame dos "4 caras só olhando o buraco da prefeitura".',
+    tips: {
+      posture: 'Mãos atrás das costas balançando sobre os calcanhares.',
+      jargons: ['serviço mal feito', 'sol das 6h', 'ninguém trabalha', 'cadê o imposto'],
+      avoid: 'Fale devagar como quem tem o dia inteiro.'
+    }
+  },
+  {
+    id: 'bo8',
+    deck: 'boteco',
+    title: 'Dono de bar filosófico que te chama de "meu patrão"',
+    difficulty: 'Fácil',
+    topic: 'Qual é o segredo da felicidade?',
+    mission: 'Chame alguém de "meu consagrado" limpando a mesa com a mão.',
+    tips: {
+      posture: 'Passe um paninho imaginário na mesa com sabedoria de balcão.',
+      jargons: ['meu patrão', 'a vida é igual litrão', 'tá na conta', 'depois do segundo melhora'],
+      avoid: 'Nunca seja esnobe — fale com calor humano.'
+    }
+  },
+  {
+    id: 'bo9',
+    deck: 'boteco',
+    title: 'Mestre do Truco que blefa até no valor do Pix',
+    difficulty: 'Fácil',
+    topic: 'Qual é a habilidade mais importante numa negociação?',
+    mission: 'Bata na mesa uma vez e pergunte desconfiado se "você tem certeza mesmo desse seu argumento".',
+    tips: {
+      posture: 'Olhar penetrante, sorrisinho de canto e blefe de quem não tem carta nenhuma.',
+      jargons: ['tá correndo?', 'pede seis!', 'tô de zap', 'na minha mão nunca perco'],
+      avoid: 'Não fique calmo demais — crie tensão absurda com nada.'
+    }
+  },
+  {
+    id: 'bo10',
+    deck: 'boteco',
+    title: 'Síndico em campanha eterna de condomínio',
+    difficulty: 'Médio',
+    topic: 'O que precisa mudar urgente pra gente viver melhor em grupo?',
+    mission: 'Mencione "o barulho no salão de festas depois das 22h" e o "regimento interno".',
+    tips: {
+      posture: 'Mãos juntas com ar político prometendo câmera no portão até sexta.',
+      jargons: ['tá na ata', 'votação em assembleia', 'fundo de reserva', 'a oposição trava tudo'],
+      avoid: 'Nunca assuma que sumiu o dinheiro — é "obra emergencial na bomba".'
+    }
+  }
+];
+
+export const PLOT_TWISTS = [
+  'Alguém acabou de descobrir que você veio de ônibus. Justifique sem sair do personagem!',
+  'A partir de agora, fale 20% mais esnobe e dramático.',
+  'Finja que você conhece pessoalmente o dono deste lugar.',
+  'Invente uma estatística 100% falsa com cara de especialista absoluto.',
+  'Comece sua próxima resposta com "Olha, pouca gente sabe disso, mas..."',
+  'Você acabou de perder -500 de aura! Tente recuperar com a maior cara de pau.',
+  'Reclame sutilmente da temperatura ou da iluminação sem quebrar o papel.',
+  'Elogie alguém da mesa com uma frase completamente passivo-agressiva.',
+  'Diga que você precisou cancelar um compromisso GIGANTE pra estar aqui hoje.',
+  'Solte uma palavra em inglês, francês ou coreano (mesmo errada de propósito).',
+  'A partir de agora, olhe pros lados antes de revelar "segredos".',
+  'Diga que um parente seu é MUITO famoso nessa área que você tá larpando.',
+  'Reaja à próxima pergunta como se fosse um insulto pessoal leve.',
+  'Peça pra alguém da mesa "confirmar o que você disse" como se fosse sua cúmplice.',
+  'Encaixe a expressão "é pura resenha" mantendo a cara 100% séria.',
+  'Fale um valor em dinheiro absurdamente desproporcional (alto ou minúsculo).',
+  'Finja que acabou de receber um Pix de R$ 0,01 cobrando uma dívida.',
+  'Dê um nome completamente aleatório pra um suposto "mentor" seu.',
+  'A partir de agora, termine uma frase com "...entendeu o nível?"',
+  'Suspire fundo e diga que "antes de 2020 era muito mais autêntico".',
+  'Culpe Mercúrio retrógrado por qualquer detalhe que te criticarem.',
+  'Mude de assunto por 3 segundos pra comentar algo bobo da mesa e volte firme pro papel.',
+  'Diga que te convidaram pra dar uma palestra/entrevista sobre isso semana que vem.',
+  'Olhe pro relógio imaginário e diga que seu "horário nobre" tá começando.',
+  'Faça uma analogia péssima comparando o tema com bolo de pote ou café.',
+  'Negue com a cabeça toda vez que falarem "não" pelos próximos 20 segundos.',
+  'Fale sussurrando na sua próxima resposta como se alguém tivesse gravando.',
+  'Elogie uma pessoa imaginária que "sempre acreditou em você desde o começo".',
+  'Solte uma risada irônica curtinha e diga "amadores..." depois da próxima pergunta.',
+  'Fale em terceira pessoa sobre si mesmo em exatamente uma frase!'
+];
+
+export const TABLE_QUESTIONS = [
+  'Quanto custa entrar nesse seu mundo aí? Fala um número exato!',
+  'Qual foi o maior mico que você já pagou fazendo isso?',
+  'Quem é a maior referência dessa área pra você? (Nome e sobrenome!)',
+  'Explica pra uma criança de 8 anos o que você faz de verdade.',
+  'O que te dá mais raiva em quem finge saber disso?',
+  'Como você explica isso pro seu tio no churrasco de domingo?',
+  'Qual é o detalhe técnico que separa um amador de um profissional?',
+  'Se você tivesse que ensinar isso amanhã, qual seria a aula número 1?',
+  'Me diz 3 coisas essenciais que não podem faltar na sua rotina.',
+  'Qual foi a última vez que você realmente viveu isso na prática?',
+  'Você recomendaria isso pro seu pior inimigo? Por quê?',
+  'Qual é o erro mais bobo que todo iniciante comete?',
+  'Quanto tempo por dia você dedica pra manter esse nível?',
+  'Se sumisse tudo amanhã, você conseguiria viver sem isso?',
+  'Cita uma memória marcante da sua infância ligada a isso.',
+  'O que você acha da galera mais nova que tá entrando nisso hoje?',
+  'Qual é o seu "ritual" antes de começar?',
+  'Isso te dá mais dinheiro, paz de espírito ou dor de cabeça?',
+  'Me convence em 1 frase a abandonar minha vida e seguir seu caminho.',
+  'Qual é a mentira mais comum que as pessoas contam sobre isso?',
+  'Se eu olhar seu celular agora, que app ou foto prova que você é real?',
+  'Qual foi o seu primeiro contato com isso? Onde você tava?',
+  'Tem algum acessório ou objeto obrigatório pra quem é raiz?',
+  'Em que momento você percebeu que tava "acima da média"?',
+  'Manda uma palavra difícil desse universo e explica o que significa!',
+  'Quem aqui na mesa teria mais chance de dar certo nisso?',
+  'Qual foi a pior crítica que você já ouviu e como respondeu?',
+  'Se isso virasse filme, quem interpretaria você?',
+  'Qual é o momento exato em que você sabe que "não é pra todo mundo"?',
+  'Fala uma polêmica que divide a comunidade disso!'
+];
+
+export const POSER_TOPICS = [
+  { id: 'pt1', category: 'Bebidas & Comida', topic: 'Barista de Café Especial', expertTips: ['Fale de temperatura da água, moagem ou acidez.', 'Não entregue com palavras óbvias demais!'], larperSurvivalTips: ['Fale sobre "equilíbrio", "ritual" e "qualidade da matéria-prima".', 'Imite o tom sério de quem falou antes.', 'Critique quem "faz com pressa".'] },
+  { id: 'pt2', category: 'Esporte & Saúde', topic: 'Corredor de Maratona', expertTips: ['Cite pace, tênis de placa ou hidratação no km 30.', 'Deixe natural pra quem treina.'], larperSurvivalTips: ['Fale de "superação", "constância" e "acordar cedo".', 'Concorde quando citarem dor ou esforço.', 'Use a palavra "preparo".'] },
+  { id: 'pt3', category: 'Cultura & Lazer', topic: 'Jogador de RPG de Mesa', expertTips: ['Cite dados, ficha, mestre ou campanha longa.'], larperSurvivalTips: ['Fale que "depende do grupo" e da "criatividade".', 'Diga que "uma sessão dura horas sem perceber".', 'Use "estratégia", "sorte" e "narrativa".'] },
+  { id: 'pt4', category: 'Trabalho & Carreira', topic: 'Cirurgião Dentista', expertTips: ['Cite prevenção, raio-x ou paciente fugindo da cadeira.'], larperSurvivalTips: ['Diga "muita gente só procura quando dói"!', 'Mencione "precisão" e "atendimento humanizado".', 'Diga "cada caso precisa avaliar antes".'] },
+  { id: 'pt5', category: 'Cultura & Lazer', topic: 'Colecionador de Vinil', expertTips: ['Cite agulha, lado B, poeira ou capa original.'], larperSurvivalTips: ['Fale da "experiência completa".', 'Diga que "coisa antiga tem outra alma".', 'Reclame que "hoje tá tudo descartável".'] },
+  { id: 'pt6', category: 'Bebidas & Comida', topic: 'Padeiro de Fermentação Natural', expertTips: ['Cite tempo de descanso, crosta ou forno.'], larperSurvivalTips: ['Diga que "não dá pra apressar o processo".', 'Fale de "textura" e "temperatura certa".', 'Mencione que "é quase terapia".'] },
+  { id: 'pt7', category: 'Esporte & Saúde', topic: 'Personal Trainer', expertTips: ['Cite execução, descanso ou aluno no celular.'], larperSurvivalTips: ['Diga "constância ganha de intensidade"!', 'Fale "muita gente faz errado pra aparecer".', 'Use "disciplina".'] },
+  { id: 'pt8', category: 'Tecnologia', topic: 'Fotógrafo Profissional', expertTips: ['Cite luz natural, foco ou cliente pedindo pra "editar tudo".'], larperSurvivalTips: ['Fale de "olhar", "momento certo" e "composição".', 'Diga que "equipamento não faz milagre".'] },
+  { id: 'pt9', category: 'Cultura & Lazer', topic: 'DJ de Música Eletrônica', expertTips: ['Cite pista, transição, grave ou madrugada.'], larperSurvivalTips: ['Fale de "ler a energia do ambiente" e "timing".', 'Diga "nunca quebrar o ritmo".'] },
+  { id: 'pt10', category: 'Bebidas & Comida', topic: 'Chef de Churrasco', expertTips: ['Cite ponto, brasa, espera ou corte nobre.'], larperSurvivalTips: ['Fale que "menos é mais".', 'Diga "todo mundo dá palpite".', 'Use "tempo certo".'] },
+  { id: 'pt11', category: 'Trabalho & Carreira', topic: 'Piloto de Avião', expertTips: ['Cite checklist, turbulência ou fuso horário.'], larperSurvivalTips: ['Fale de "rotina e protocolo".', 'Diga "a paisagem compensa o cansaço".'] },
+  { id: 'pt12', category: 'Cultura & Lazer', topic: 'Ator de Teatro', expertTips: ['Cite ensaio, improviso, palco ou frio na barriga.'], larperSurvivalTips: ['Diga "cada vez é diferente".', 'Fale de "se entregar ao momento".'] },
+  { id: 'pt13', category: 'Tecnologia', topic: 'Designer Gráfico', expertTips: ['Cite fonte, contraste ou cliente pedindo "logo maior".'], larperSurvivalTips: ['Diga "menos poluição visual".', 'Reclame que "todo mundo acha que sabe fazer".'] },
+  { id: 'pt14', category: 'Esporte & Saúde', topic: 'Surfista', expertTips: ['Cite maré, vento ou prancha.'], larperSurvivalTips: ['Fale "você depende da natureza".', 'Use "esperar o momento certo".'] },
+  { id: 'pt15', category: 'Bebidas & Comida', topic: 'Bartender / Mixologista', expertTips: ['Cite gelo, xarope ou equilíbrio.'], larperSurvivalTips: ['Diga "detalhe pequeno muda tudo".', 'Fale de "equilíbrio e criatividade".'] },
+  { id: 'pt16', category: 'Trabalho & Carreira', topic: 'Advogado', expertTips: ['Cite prazo, contrato, audiência ou "depende".'], larperSurvivalTips: ['Comece com "Depende do contexto, mas..."', 'Fale de "ler com calma".'] },
+  { id: 'pt17', category: 'Pop & Fandom', topic: 'Fã de K-pop', expertTips: ['Cite comeback, photocard ou coreografia.'], larperSurvivalTips: ['Fale de "dedicação absurda", "estética impecável" e "comunidade engajada".', 'Diga "você só entende depois que mergulha".'] },
+  { id: 'pt18', category: 'Pop & Fandom', topic: 'Comentarista de BBB', expertTips: ['Cite paredão, planta, sincerão ou leitura de jogo.'], larperSurvivalTips: ['Diga "é fascinante observar como as pessoas mudam sob pressão".', 'Use "estratégia", "carisma" e "enredo".'] },
+  { id: 'pt19', category: 'Nichos', topic: 'Colecionador de Teclado Mecânico', expertTips: ['Cite switch, som, keycap ou lubrificação.'], larperSurvivalTips: ['Fale que "quem não usa nunca nota o conforto e o som".', 'Diga "é um investimento pro resto da vida".'] },
+  { id: 'pt20', category: 'Raiz & Boteco', topic: 'Jogador de Truco', expertTips: ['Cite blefe, zap, seis ou mão de ferro.'], larperSurvivalTips: ['Diga "não é sobre o que você tem, é sobre a cara que você faz".', 'Fale de "leitura do adversário".'] },
+  { id: 'pt21', category: 'Trabalho & Carreira', topic: 'Entregador de App', expertTips: ['Cite rota, chuva, gorjeta ou interfone quebrado.'], larperSurvivalTips: ['Fale de "lidar com pressa dos outros o dia inteiro" e "conhecer cada atalho da cidade".'] },
+  { id: 'pt22', category: 'Esporte & Saúde', topic: 'Estudante de Medicina', expertTips: ['Cite plantão, café, anatomia ou prova sem fim.'], larperSurvivalTips: ['Diga "dormir virou luxo" e "só quem tá dentro aguenta a pressão".'] },
+  { id: 'pt23', category: 'Esporte & Saúde', topic: 'Jogador de Beach Tennis', expertTips: ['Cite areia, raquete, saque ou resenha pós-jogo.'], larperSurvivalTips: ['Fale que "é tanto sobre a vibe com os amigos quanto sobre o esforço físico".'] },
+  { id: 'pt24', category: 'Pop & Fandom', topic: 'Fã de Novela das 9', expertTips: ['Cite vilã icônica, gancho do capítulo ou trilha.'], larperSurvivalTips: ['Diga "todo mundo finge que não vê, mas para tudo quando começa o drama".'] }
+];
+
+export const LARPER_MANUAL = {
+  slangTitle: 'O que é "Larper" no Brasil em 2026?',
+  slangBody:
+    'Antigamente LARP era RPG fantasiado no parque. Hoje no TikTok, X e Reddit BR, "larpar" virou sinônimo cômico de ser poser, performático ou sustentar um "fake it until you make it" absurdo: fingir que é bilionário de cripto, homem do matcha, fiscal de aura ou especialista em algo — e levar a mentira até o fim com a maior cara de pau!',
+  rules: [
+    {
+      num: '01',
+      title: 'Regra do 30 / 70',
+      text: 'Não entregue o personagem na primeira frase! Comece sutil (30%) nos primeiros 20 segundos e só exploda o absurdo (70%) conforme o interrogatório esquenta.'
+    },
+    {
+      num: '02',
+      title: 'Postura vende 80% da farsa',
+      text: 'Antes mesmo de falar, entre no corpo: suspire, cruze os braços, olhe pro relógio invisível ou finja seriedade mortal. Quanto mais sério você ficar, mais a mesa chora de rir.'
+    },
+    {
+      num: '03',
+      title: 'Nunca diga "não sei"',
+      text: 'Travou numa pergunta? Invente um termo técnico em inglês, francês ou coreano, diga "isso tá sob NDA" ou responda "depende da perspectiva".'
+    },
+    {
+      num: '04',
+      title: 'Te pegaram no pulo? Dobre a aposta!',
+      text: 'Se alguém desconfiar, reaja ofendido com elegância: "Nossa, achei que você acompanhava a cena..." ou "É exatamente isso que eles querem que você pense".'
+    },
+    {
+      num: '05',
+      title: 'Na Sala Online, cuidado com os Plot Twists!',
+      text: 'Enquanto você atua, seus amigos podem te mandar sabotagens secretas AO VIVO no seu celular. Não explique a mudança — incorpore na hora e farme aura!'
+    }
+  ]
+};
+
+export function loadCustomCards() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_CARDS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomCard(card) {
+  const list = loadCustomCards();
+  const newCard = {
+    id: `custom_${Date.now()}`,
+    deck: 'custom',
+    difficulty: card.difficulty || 'Caos',
+    title: card.title.trim(),
+    topic: card.topic.trim() || 'Como você começou nessa vida?',
+    mission: card.mission.trim() || 'Sustente o personagem sem rir por 30 segundos!',
+    tips: {
+      posture: card.posture.trim() || 'Fale com convicção absoluta, como se fosse o maior especialista da sala.',
+      jargons: (card.jargons || '')
+        .split(',')
+        .map((j) => j.trim())
+        .filter(Boolean),
+      avoid: card.avoid.trim() || 'Não ria da própria mentira nem entregue tudo na primeira pergunta.'
+    }
+  };
+  if (newCard.tips.jargons.length === 0) {
+    newCard.tips.jargons = ['pouca gente sabe', 'é outro nível', 'sempre foi assim'];
+  }
+  list.unshift(newCard);
+  try {
+    localStorage.setItem(CUSTOM_CARDS_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage quota
+  }
+  return newCard;
+}
+
+export function deleteCustomCard(id) {
+  const next = loadCustomCards().filter((c) => c.id !== id);
+  try {
+    localStorage.setItem(CUSTOM_CARDS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+  return next;
+}

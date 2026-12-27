@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LARPOU! ícone">
+  <rect width="512" height="512" rx="96" fill="#F6F1E7"/>
+  <rect x="24" y="24" width="464" height="464" rx="80" fill="#F6F1E7" stroke="#18181B" stroke-width="20"/>
+  <circle cx="256" cy="248" r="148" fill="#FACC15" stroke="#18181B" stroke-width="18"/>
+  <g transform="rotate(-8 256 248)">
+    <path d="M126 198 C166 156, 346 156, 386 198 C394 252, 360 326, 256 326 C152 326, 118 252, 126 198 Z" fill="#FFFDF9" stroke="#18181B" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M168 232 C188 212, 222 212, 236 238 C218 256, 184 256, 168 232 Z" fill="#18181B"/>
+    <path d="M276 238 C290 212, 324 212, 344 232 C328 256, 294 256, 276 238 Z" fill="#18181B"/>
+    <path d="M214 282 Q256 308 298 282" fill="none" stroke="#E11D48" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="176" cy="272" r="13" fill="#E11D48"/>
+    <circle cx="336" cy="272" r="13" fill="#E11D48"/>
+  </g>
+  <g transform="translate(362 356) rotate(16)">
+    <circle cx="0" cy="0" r="66" fill="#E11D48" stroke="#18181B" stroke-width="16"/>
+    <path d="M-24 0 L-6 18 L28 -18" fill="none" stroke="#FFFDF9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
