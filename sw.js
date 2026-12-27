@@ -1,10 +1,11 @@
-const CACHE_NAME = 'larpou-v3';
+const CACHE_NAME = 'larpou-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data.js',
   './sound.js',
+  './qrcode.js',
   './mqtt-room.js',
   './app.js',
   './manifest.webmanifest',

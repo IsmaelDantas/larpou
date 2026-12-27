@@ -3,24 +3,56 @@
   --paper-deep: #EDE5D4;
   --card: #FFFDF9;
   --ink: #18181B;
+  --border-ink: #18181B;
   --muted: #52525B;
   --crimson: #E11D48;
   --crimson-dark: #BE123C;
+  --crimson-soft: #FFE4E6;
+  --avoid-text: #881337;
   --yellow: #FACC15;
   --yellow-soft: #FEF08A;
+  --yellow-ink: #18181B;
   --mint: #10B981;
+  --mint-dark: #047857;
   --mint-soft: #D1FAE5;
   --cobalt: #2563EB;
   --cobalt-soft: #DBEAFE;
   --orange: #EA580C;
+  --input-bg: #FFFFFF;
+  --shadow-color: #18181B;
   --radius: 16px;
   --radius-sm: 12px;
-  --shadow: 4px 4px 0 var(--ink);
-  --shadow-lg: 6px 6px 0 var(--ink);
-  --shadow-sm: 2px 2px 0 var(--ink);
+  --shadow: 4px 4px 0 var(--shadow-color);
+  --shadow-lg: 6px 6px 0 var(--shadow-color);
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #16161A;
+  --paper-deep: #0E0E11;
+  --card: #202027;
+  --ink: #F4EFE6;
+  --border-ink: #4A4A55;
+  --muted: #A1A1AA;
+  --crimson: #F43F5E;
+  --crimson-dark: #FDA4AF;
+  --crimson-soft: #35141E;
+  --avoid-text: #FECDD3;
+  --yellow: #FACC15;
+  --yellow-soft: #2E2813;
+  --yellow-ink: #141417;
+  --mint: #10B981;
+  --mint-dark: #6EE7B7;
+  --mint-soft: #112A22;
+  --cobalt: #3B82F6;
+  --cobalt-soft: #172554;
+  --input-bg: #121216;
+  --shadow-color: #000000;
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -1278,4 +1310,282 @@ h1, h2, h3, h4 {
   background: #16A34A;
   color: #FFFDF9;
 }
+
+/* ===== Dark Mode Polish & Contrast ===== */
+.panel-crimson {
+  background: var(--crimson-soft);
+}
+
+.avoid-box {
+  background: var(--crimson-soft);
+  color: var(--avoid-text);
+}
+
+.text-input {
+  background: var(--input-bg);
+  color: var(--ink);
+  border-color: var(--border-ink);
+}
+
+.btn-yellow,
+.mode-card.active,
+.mode-card.active .mode-desc,
+.avatar-opt.selected,
+.twist-banner,
+.twist-banner div,
+.stamp-dark,
+.badge-yellow,
+.rule-num,
+.room-code-box,
+.room-code-box .section-label,
+.room-code-value {
+  color: var(--yellow-ink);
+}
+
+.hold-zone {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FEF08A,
+    #FEF08A 14px,
+    #FDE047 14px,
+    #FDE047 28px
+  );
+  color: #18181B;
+}
+
+.hold-zone-sub {
+  color: #18181B;
+}
+
+[data-theme="dark"] .hold-zone {
+  border-color: var(--yellow);
+}
+
+[data-theme="dark"] .panel,
+[data-theme="dark"] .hero,
+[data-theme="dark"] .btn,
+[data-theme="dark"] .icon-btn,
+[data-theme="dark"] .mode-card,
+[data-theme="dark"] .deck-pill,
+[data-theme="dark"] .seg-btn,
+[data-theme="dark"] .vote-btn,
+[data-theme="dark"] .toggle-row,
+[data-theme="dark"] .rank-row,
+[data-theme="dark"] .award-card,
+[data-theme="dark"] .modal-sheet,
+[data-theme="dark"] .rule-item,
+[data-theme="dark"] .custom-card-item,
+[data-theme="dark"] .room-player-row,
+[data-theme="dark"] .guess-card,
+[data-theme="dark"] .player-chip,
+[data-theme="dark"] .avatar-opt,
+[data-theme="dark"] .sfx-btn,
+[data-theme="dark"] .jargon-chip,
+[data-theme="dark"] .timer-bar-track,
+[data-theme="dark"] .brand-mark,
+[data-theme="dark"] .mode-emoji,
+[data-theme="dark"] .playstyle-tab,
+[data-theme="dark"] .conn-pill,
+[data-theme="dark"] .tips-box {
+  border-color: var(--border-ink);
+}
+
+[data-theme="dark"] .topbar {
+  border-bottom-color: var(--border-ink);
+}
+
+[data-theme="dark"] .btn-dark,
+[data-theme="dark"] .seg-btn.active,
+[data-theme="dark"] .playstyle-tab.active,
+[data-theme="dark"] .badge-dark,
+[data-theme="dark"] .mode-meta,
+[data-theme="dark"] .rank-pts,
+[data-theme="dark"] .chip-remove {
+  background: #F4EFE6;
+  color: #141417;
+  border-color: #F4EFE6;
+}
+
+[data-theme="dark"] .playstyle-tab.active span {
+  color: #52525B;
+}
+
+[data-theme="dark"] .stamp {
+  background: rgba(32, 32, 39, 0.96);
+}
+
+[data-theme="dark"] .stamp-green {
+  color: #6EE7B7;
+  border-color: #10B981;
+}
+
+[data-theme="dark"] .stamp-dark {
+  background: var(--yellow);
+  color: #141417;
+  border-color: #141417;
+}
+
+[data-theme="dark"] .badge-yellow,
+[data-theme="dark"] .btn-yellow,
+[data-theme="dark"] .room-code-box,
+[data-theme="dark"] .twist-banner {
+  border-color: #141417;
+}
+
+[data-theme="dark"] .tips-box {
+  background: var(--yellow-soft);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .jargon-chip.used {
+  background: var(--yellow);
+  color: #141417;
+  border-color: var(--yellow);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-color: #FB7185;
+}
+
+[data-theme="dark"] .btn-mint,
+[data-theme="dark"] .vote-btn.selected {
+  background: #059669;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .vote-btn.danger.selected {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .panel-mint {
+  background: var(--mint-soft);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .panel-yellow {
+  background: var(--yellow-soft);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .mission-text {
+  color: var(--mint-dark);
+}
+
+[data-theme="dark"] .dossier-block {
+  border-top-color: rgba(244, 239, 230, 0.2);
+}
+
+[data-theme="dark"] .modal-title-row {
+  border-bottom-color: var(--border-ink);
+}
+
+.mission-text {
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--mint-dark);
+}
+
+/* ===== QR Code Card ===== */
+.qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.qr-frame {
+  background: #FFFFFF;
+  padding: 10px;
+  border: 2.5px solid #18181B;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.qr-frame:active {
+  transform: scale(0.98);
+}
+
+.qr-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* ===== Mode 4: Nem a Pato! ===== */
+.pato-bid-display {
+  text-align: center;
+  padding: 14px 12px;
+  border: 2.5px solid var(--border-ink);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.pato-number-big {
+  font-family: var(--font-mono);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+}
+
+.pato-quick-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pato-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.pato-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.dobrei-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: var(--orange);
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.btn-pato-call {
+  background: var(--crimson);
+  color: #FFFFFF;
+  min-height: 60px;
+  font-size: 1.08rem;
+}
+
+.mode-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
 

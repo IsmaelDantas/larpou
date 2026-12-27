@@ -1,12 +1,13 @@
-// Zero-dependency MQTT 3.1.1 over WSS + BroadcastChannel bridge for serverless multiplayer rooms
-// Works on static GitHub Pages, mobile 4G/5G, and same-browser multi-tab testing.
+// Dual-homed MQTT 3.1.1 over WSS + BroadcastChannel bridge for rock-solid serverless multiplayer
+// Connects to BOTH EMQX and HiveMQ simultaneously (zero split-brain!), queues outbound msgs until SUBACK,
+// suppresses self-echoes, and auto-resyncs on visibilitychange/online.
 
 const BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt'
 ];
 
-const TOPIC_PREFIX = 'larpou-br/v2/r';
+const TOPIC_PREFIX = 'larpou-br/v3/r';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -29,7 +30,7 @@ export function decodeRemainingLength(buf, offset = 1) {
   let bytesRead = 0;
   let encodedByte;
   do {
-    if (offset + bytesRead >= buf.length) return null; // incomplete
+    if (offset + bytesRead >= buf.length) return null;
     encodedByte = buf[offset + bytesRead];
     value += (encodedByte & 127) * multiplier;
     multiplier *= 128;
@@ -69,32 +70,26 @@ function wrapPacket(headerByte, body) {
   return out;
 }
 
-export function buildConnectPacket(clientId, keepAliveSec = 45) {
-  // Variable header: Protocol Name ("MQTT"), Level (4 = 3.1.1), Flags (0x02 clean session), KeepAlive
+export function buildConnectPacket(clientId, keepAliveSec = 40) {
   const vh = new Uint8Array([
-    0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, // "MQTT"
+    0x00, 0x04, 0x4d, 0x51, 0x54, 0x54,
     0x04, // MQTT 3.1.1
     0x02, // Clean Session
     (keepAliveSec >> 8) & 0xff,
     keepAliveSec & 0xff
   ]);
-  const body = concatBytes(vh, encodeString(clientId));
-  return wrapPacket(0x10, body);
+  return wrapPacket(0x10, concatBytes(vh, encodeString(clientId)));
 }
 
 export function buildSubscribePacket(packetId, topics) {
   const pid = new Uint8Array([(packetId >> 8) & 0xff, packetId & 0xff]);
   const parts = [pid];
-  for (const t of topics) {
-    parts.push(encodeString(t), new Uint8Array([0x00])); // QoS 0
-  }
+  for (const t of topics) parts.push(encodeString(t), new Uint8Array([0x00]));
   return wrapPacket(0x82, concatBytes(...parts));
 }
 
 export function buildPublishPacket(topic, payloadStr) {
-  const t = encodeString(topic);
-  const p = encoder.encode(payloadStr);
-  return wrapPacket(0x30, concatBytes(t, p)); // QoS 0, retain false
+  return wrapPacket(0x30, concatBytes(encodeString(topic), encoder.encode(payloadStr)));
 }
 
 export function buildPingReqPacket() {
@@ -119,11 +114,8 @@ export function parseIncomingBuffer(buf) {
     if (buf.length < packetEnd) break;
 
     if (type === 2) {
-      // CONNACK
-      const returnCode = rem.length >= 2 ? buf[packetStart + 1] : 0;
-      packets.push({ type: 'CONNACK', returnCode });
+      packets.push({ type: 'CONNACK', returnCode: rem.length >= 2 ? buf[packetStart + 1] : 0 });
     } else if (type === 3) {
-      // PUBLISH
       const qos = (header >> 1) & 0x03;
       const tLen = (buf[packetStart] << 8) | buf[packetStart + 1];
       const tStart = packetStart + 2;
@@ -141,27 +133,32 @@ export function parseIncomingBuffer(buf) {
   return { packets, remaining: buf.subarray(offset) };
 }
 
-// ===== RoomClient =====
+// ===== Dual-homed RoomClient =====
 export class RoomClient {
   constructor() {
-    this.ws = null;
+    this.slots = [];
     this.bc = null;
     this.roomCode = '';
     this.playerId = '';
-    this.clientId = `lp_${Math.random().toString(36).slice(2, 10)}`;
+    this.baseClientId = `lp_${Math.random().toString(36).slice(2, 9)}`;
     this.packetId = 1;
     this.seq = 0;
-    this.brokerIndex = 0;
-    this.pingTimer = null;
-    this.reconnectTimer = null;
     this.closed = true;
-    this.rxBuf = new Uint8Array(0);
     this.seenIds = new Set();
     this.seenQueue = [];
+    this.pendingQueue = [];
     this.status = 'idle'; // idle | connecting | online | reconnecting | local-only
     this.statusListeners = new Set();
     this.messageListeners = new Set();
-    this.attempts = 0;
+    this.readyListeners = new Set();
+    this.boundVisibility = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible' && !this.closed) {
+        this.ensureAllConnected(true);
+      }
+    };
+    this.boundOnline = () => {
+      if (!this.closed) this.ensureAllConnected(true);
+    };
   }
 
   onStatus(cb) {
@@ -175,6 +172,11 @@ export class RoomClient {
     return () => this.messageListeners.delete(cb);
   }
 
+  onReady(cb) {
+    this.readyListeners.add(cb);
+    return () => this.readyListeners.delete(cb);
+  }
+
   emitStatus(next) {
     if (this.status === next) return;
     this.status = next;
@@ -183,12 +185,39 @@ export class RoomClient {
     }
   }
 
+  emitReady(slotUrl) {
+    for (const cb of this.readyListeners) {
+      try { cb(slotUrl); } catch {}
+    }
+  }
+
+  getOnlineBrokerCount() {
+    return this.slots.filter((s) => s.subscribed && s.ws && s.ws.readyState === WebSocket.OPEN).length;
+  }
+
+  refreshStatus() {
+    if (this.closed) {
+      this.emitStatus('idle');
+      return;
+    }
+    const onlineCount = this.getOnlineBrokerCount();
+    if (onlineCount > 0) {
+      this.emitStatus('online');
+    } else if (this.slots.some((s) => s.attempts >= 2)) {
+      this.emitStatus('local-only');
+    } else if (this.slots.some((s) => s.attempts >= 1)) {
+      this.emitStatus('reconnecting');
+    } else {
+      this.emitStatus('connecting');
+    }
+  }
+
   markSeen(mid) {
     if (!mid) return false;
     if (this.seenIds.has(mid)) return true;
     this.seenIds.add(mid);
     this.seenQueue.push(mid);
-    if (this.seenQueue.length > 500) {
+    if (this.seenQueue.length > 1000) {
       const oldest = this.seenQueue.shift();
       this.seenIds.delete(oldest);
     }
@@ -203,7 +232,7 @@ export class RoomClient {
       return;
     }
     if (!env || typeof env !== 'object') return;
-    if (env.from === this.playerId && env.mid && this.seenIds.has(env.mid)) return;
+    // Always deduplicate by mid (self-sent msgs are pre-marked in sendRaw)
     if (env.mid && this.markSeen(env.mid)) return;
 
     for (const cb of this.messageListeners) {
@@ -229,12 +258,11 @@ export class RoomClient {
     this.roomCode = String(roomCode).trim().toUpperCase();
     this.playerId = String(playerId);
     this.closed = false;
-    this.attempts = 0;
-    this.brokerIndex = 0;
     this.seenIds.clear();
     this.seenQueue = [];
+    this.pendingQueue = [];
 
-    // Same-browser BroadcastChannel bridge (instant tab-to-tab + offline fallback)
+    // Same-browser BroadcastChannel bridge
     try {
       if (typeof BroadcastChannel !== 'undefined') {
         this.bc = new BroadcastChannel(`larpou-room-${this.roomCode}`);
@@ -249,35 +277,73 @@ export class RoomClient {
       this.bc = null;
     }
 
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', this.boundVisibility);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('online', this.boundOnline);
+    }
+
+    // Create dual-homed broker slots (connect to BOTH concurrently)
+    this.slots = BROKERS.map((url, idx) => ({
+      url,
+      idx,
+      clientId: `${this.baseClientId}_${idx}`,
+      ws: null,
+      rxBuf: new Uint8Array(0),
+      subscribed: false,
+      attempts: 0,
+      pingTimer: null,
+      reconnectTimer: null
+    }));
+
     this.emitStatus('connecting');
-    this.openSocket();
+    for (const slot of this.slots) {
+      this.openSlot(slot);
+    }
   }
 
-  openSocket() {
+  ensureAllConnected(emitReadyIfOnline = false) {
     if (this.closed) return;
-    const url = BROKERS[this.brokerIndex % BROKERS.length];
-    this.rxBuf = new Uint8Array(0);
+    let alreadyOnline = false;
+    for (const slot of this.slots) {
+      if (!slot.ws || slot.ws.readyState === WebSocket.CLOSED || slot.ws.readyState === WebSocket.CLOSING) {
+        clearTimeout(slot.reconnectTimer);
+        slot.reconnectTimer = null;
+        this.openSlot(slot);
+      } else if (slot.subscribed && slot.ws.readyState === WebSocket.OPEN) {
+        alreadyOnline = true;
+      }
+    }
+    if (emitReadyIfOnline && alreadyOnline) {
+      this.emitReady('resume');
+    }
+  }
+
+  openSlot(slot) {
+    if (this.closed) return;
+    slot.rxBuf = new Uint8Array(0);
+    slot.subscribed = false;
 
     let ws;
     try {
-      ws = new WebSocket(url, ['mqtt']);
+      ws = new WebSocket(slot.url, ['mqtt']);
       ws.binaryType = 'arraybuffer';
     } catch {
-      this.scheduleReconnect();
+      this.scheduleSlotReconnect(slot);
       return;
     }
-    this.ws = ws;
+    slot.ws = ws;
 
     const connectTimeout = setTimeout(() => {
-      if (ws.readyState !== WebSocket.OPEN) {
+      if (ws.readyState !== WebSocket.OPEN || !slot.subscribed) {
         try { ws.close(); } catch {}
       }
-    }, 6500);
+    }, 7000);
 
     ws.onopen = () => {
-      clearTimeout(connectTimeout);
       try {
-        ws.send(buildConnectPacket(this.clientId, 45));
+        ws.send(buildConnectPacket(slot.clientId, 40));
       } catch {
         try { ws.close(); } catch {}
       }
@@ -286,31 +352,34 @@ export class RoomClient {
     ws.onmessage = (event) => {
       try {
         const chunk = new Uint8Array(event.data);
-        this.rxBuf = concatBytes(this.rxBuf, chunk);
-        const { packets, remaining } = parseIncomingBuffer(this.rxBuf);
-        this.rxBuf = remaining;
+        slot.rxBuf = concatBytes(slot.rxBuf, chunk);
+        const { packets, remaining } = parseIncomingBuffer(slot.rxBuf);
+        slot.rxBuf = remaining;
 
         for (const pkt of packets) {
           if (pkt.type === 'CONNACK') {
             if (pkt.returnCode === 0) {
-              this.attempts = 0;
               const t = this.getTopics();
               const pid = (this.packetId++ % 65500) + 1;
               ws.send(buildSubscribePacket(pid, [t.pub, t.act, t.priv]));
-              this.emitStatus('online');
-              this.startPing();
             } else {
               try { ws.close(); } catch {}
             }
+          } else if (pkt.type === 'SUBACK') {
+            clearTimeout(connectTimeout);
+            slot.attempts = 0;
+            slot.subscribed = true;
+            this.startSlotPing(slot);
+            this.refreshStatus();
+            this.flushPendingQueue(slot);
+            this.emitReady(slot.url);
           } else if (pkt.type === 'PUBLISH') {
             const t = this.getTopics();
             const ch = pkt.topic === t.pub ? 'pub' : pkt.topic === t.act ? 'act' : pkt.topic === t.priv ? 'priv' : null;
             if (ch) this.handleEnvelope(ch, pkt.payload);
           }
         }
-      } catch {
-        // ignore malformed chunk
-      }
+      } catch {}
     };
 
     ws.onerror = () => {
@@ -319,58 +388,85 @@ export class RoomClient {
 
     ws.onclose = () => {
       clearTimeout(connectTimeout);
-      this.stopPing();
-      if (this.ws === ws) this.ws = null;
+      this.stopSlotPing(slot);
+      slot.subscribed = false;
+      if (slot.ws === ws) slot.ws = null;
       if (!this.closed) {
-        this.scheduleReconnect();
+        this.scheduleSlotReconnect(slot);
       }
     };
   }
 
-  startPing() {
-    this.stopPing();
-    this.pingTimer = setInterval(() => {
-      if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-        try { this.ws.send(buildPingReqPacket()); } catch {}
+  startSlotPing(slot) {
+    this.stopSlotPing(slot);
+    slot.pingTimer = setInterval(() => {
+      if (slot.ws && slot.ws.readyState === WebSocket.OPEN) {
+        try { slot.ws.send(buildPingReqPacket()); } catch {}
       }
-    }, 25000);
+    }, 22000);
   }
 
-  stopPing() {
-    if (this.pingTimer) {
-      clearInterval(this.pingTimer);
-      this.pingTimer = null;
+  stopSlotPing(slot) {
+    if (slot.pingTimer) {
+      clearInterval(slot.pingTimer);
+      slot.pingTimer = null;
     }
   }
 
-  scheduleReconnect() {
+  scheduleSlotReconnect(slot) {
     if (this.closed) return;
-    this.attempts += 1;
-    this.brokerIndex += 1;
-    this.emitStatus(this.attempts >= 2 ? 'local-only' : 'reconnecting');
-    const delay = Math.min(12000, 1400 * Math.pow(1.4, Math.min(this.attempts, 5)));
-    clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = setTimeout(() => this.openSocket(), delay);
+    slot.attempts += 1;
+    this.refreshStatus();
+    const delay = Math.min(10000, 1200 * Math.pow(1.4, Math.min(slot.attempts, 5)));
+    clearTimeout(slot.reconnectTimer);
+    slot.reconnectTimer = setTimeout(() => this.openSlot(slot), delay);
+  }
+
+  flushPendingQueue(slot) {
+    if (!slot.subscribed || !slot.ws || slot.ws.readyState !== WebSocket.OPEN) return;
+    const queue = this.pendingQueue;
+    this.pendingQueue = [];
+    for (const item of queue) {
+      for (const s of this.slots) {
+        if (s.subscribed && s.ws && s.ws.readyState === WebSocket.OPEN) {
+          try { s.ws.send(buildPublishPacket(item.topic, item.json)); } catch {}
+        }
+      }
+    }
   }
 
   sendRaw(channel, topic, target, data) {
-    const mid = `${this.clientId}_${++this.seq}_${Date.now()}`;
+    const mid = `${this.baseClientId}_${++this.seq}_${Date.now()}`;
+    // CRITICAL: pre-mark own message ID so broker echoes never trigger self-handling!
+    this.markSeen(mid);
+
     const envelope = { mid, from: this.playerId, target: target || null, data };
     const json = JSON.stringify(envelope);
 
-    // Mirror locally via BroadcastChannel so multi-tab works instantly too
+    // Mirror locally via BroadcastChannel
     if (this.bc) {
       try {
         this.bc.postMessage({ channel, target: target || null, envelope });
       } catch {}
     }
 
-    // Publish over MQTT WebSocket if connected
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(buildPublishPacket(topic, json));
-      } catch {}
+    // Broadcast to ALL currently-subscribed MQTT broker slots
+    let sentCount = 0;
+    for (const slot of this.slots) {
+      if (slot.subscribed && slot.ws && slot.ws.readyState === WebSocket.OPEN) {
+        try {
+          slot.ws.send(buildPublishPacket(topic, json));
+          sentCount += 1;
+        } catch {}
+      }
     }
+
+    // Queue if no broker is subscribed yet
+    if (sentCount === 0 && !this.closed) {
+      this.pendingQueue.push({ topic, json });
+      if (this.pendingQueue.length > 24) this.pendingQueue.shift();
+    }
+
     return mid;
   }
 
@@ -391,18 +487,27 @@ export class RoomClient {
 
   disconnect() {
     this.closed = true;
-    this.stopPing();
-    clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = null;
-    if (this.ws) {
-      try {
-        if (this.ws.readyState === WebSocket.OPEN) {
-          this.ws.send(buildDisconnectPacket());
-        }
-        this.ws.close();
-      } catch {}
-      this.ws = null;
+    this.pendingQueue = [];
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.boundVisibility);
     }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('online', this.boundOnline);
+    }
+    for (const slot of this.slots) {
+      this.stopSlotPing(slot);
+      clearTimeout(slot.reconnectTimer);
+      slot.reconnectTimer = null;
+      slot.subscribed = false;
+      if (slot.ws) {
+        try {
+          if (slot.ws.readyState === WebSocket.OPEN) slot.ws.send(buildDisconnectPacket());
+          slot.ws.close();
+        } catch {}
+        slot.ws = null;
+      }
+    }
+    this.slots = [];
     if (this.bc) {
       try { this.bc.close(); } catch {}
       this.bc = null;
