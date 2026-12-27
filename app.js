@@ -42,19 +42,33 @@ function generateRoomCode() {
   return code;
 }
 
+function getSessionPlayerId() {
+  try {
+    let sid = sessionStorage.getItem('larpou_session_player_id');
+    if (!sid) {
+      sid = `u_${Math.random().toString(36).slice(2, 10)}`;
+      sessionStorage.setItem('larpou_session_player_id', sid);
+    }
+    return sid;
+  } catch {
+    return `u_${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
 function loadProfile() {
+  const id = getSessionPlayerId();
   try {
     const raw = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
-    if (raw && raw.id) {
+    if (raw) {
       return {
-        id: String(raw.id),
+        id,
         name: String(raw.name || '').slice(0, 18),
         emoji: raw.emoji || '🎭'
       };
     }
   } catch {}
   const profile = {
-    id: `u_${Math.random().toString(36).slice(2, 10)}`,
+    id,
     name: '',
     emoji: PLAYER_EMOJIS[Math.floor(Math.random() * PLAYER_EMOJIS.length)]
   };
@@ -64,7 +78,10 @@ function loadProfile() {
 
 function saveProfile(profile) {
   try {
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+      name: profile.name,
+      emoji: profile.emoji
+    }));
   } catch {}
 }
 
