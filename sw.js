@@ -1,13 +1,13 @@
-const CACHE_NAME = 'larpou-v5';
+const CACHE_NAME = 'larpou-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './sound.js',
-  './qrcode.js',
-  './mqtt-room.js',
-  './app.js',
+  './styles.css?v=6',
+  './data.js?v=6',
+  './sound.js?v=6',
+  './qrcode.js?v=6',
+  './mqtt-room.js?v=6',
+  './app.js?v=6',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -16,7 +16,15 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -45,9 +53,9 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.webmanifest');
 
   if (isCode) {
-    // Network-first for app code so deploys update immediately without ?v= query tricks
+    // Always revalidate online against GitHub Pages (bypasses max-age=600)
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();

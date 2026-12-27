@@ -12,10 +12,10 @@ import {
   loadCustomCards,
   saveCustomCard,
   deleteCustomCard
-} from './data.js';
-import { soundEngine } from './sound.js';
-import { RoomClient } from './mqtt-room.js';
-import { renderQrSvg } from './qrcode.js';
+} from './data.js?v=6';
+import { soundEngine } from './sound.js?v=6';
+import { RoomClient } from './mqtt-room.js?v=6';
+import { renderQrSvg } from './qrcode.js?v=6';
 
 const PLAYER_EMOJIS = ['🎭', '🕵️', '🦊', '😎', '🤡', '🦅', '🐸', '🦁', '🐙', '🦄', '🐼', '⚡'];
 const DEFAULT_DECKS = ['pop', 'shitpost', 'nichos', 'faria_lima', 'cult', 'ostentacao', 'caos', 'boteco'];
@@ -415,6 +415,9 @@ function renderPatoCatGrid(selectedCats) {
 }
 
 function getSiteShareUrl() {
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+    return 'https://ismaeldantas.github.io/larpou/';
+  }
   const url = new URL(window.location.href);
   url.search = '';
   url.hash = '';
@@ -422,7 +425,10 @@ function getSiteShareUrl() {
 }
 
 function getRoomShareUrl(code) {
-  const url = new URL(window.location.href);
+  const base = (window.location.protocol !== 'http:' && window.location.protocol !== 'https:')
+    ? 'https://ismaeldantas.github.io/larpou/'
+    : window.location.href;
+  const url = new URL(base);
   url.search = `?sala=${encodeURIComponent(code)}`;
   url.hash = '';
   return url.toString();
@@ -1479,7 +1485,7 @@ function renderHome() {
           <h1>LARPOU!</h1>
           <span class="stamp">BR 2026</span>
         </div>
-        <p class="hero-sub">Pop, Shitpost BR, Nichos e o novo <strong>🦆 Nem a Pato!</strong> — jogue ao vivo numa sala ou num celular só.</p>
+        <p class="hero-sub"><strong>222 cartas</strong>: Pop, Shitpost BR, 64 temas no <strong>🕵️ Acha o Poser</strong> e 72 fatos no <strong>🦆 Nem a Pato!</strong> — ao vivo ou num celular só.</p>
         <div class="quick-row">
           <button type="button" class="btn btn-sm btn-yellow" id="btn-home-qr">📱 QR Code</button>
           <button type="button" class="btn btn-sm" id="btn-open-manual">📖 Manual</button>

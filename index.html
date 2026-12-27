@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -45,7 +45,7 @@
     <main id="app" aria-live="polite"></main>
 
     <footer class="footer-note">
-      ED. BRASIL 2026 • SALA ONLINE & OFFLINE • SUSTENTE A FARSA
+      ED. BRASIL 2026 • v6 (222 CARTAS) • SALA ONLINE & OFFLINE • SUSTENTE A FARSA
     </footer>
   </div>
 
@@ -59,11 +59,20 @@
     <div id="stamp-overlay-badge" class="stamp-overlay-badge">LARP DETECTADO!</div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=6"></script>
   <script>
     if ('serviceWorker' in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => { reg.update().catch(() => {}); })
+          .catch(() => {});
       });
     }
   </script>
