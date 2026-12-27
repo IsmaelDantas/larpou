@@ -1278,31 +1278,493 @@ export const TABLE_QUESTIONS = [
   'Fala uma polêmica que divide a comunidade disso!'
 ];
 
+export const POSER_DECKS = {
+  pop_net: { id: 'pop_net', shortName: 'Pop & Internet', emoji: '🍿', description: 'K-pop, BBB, F1, Letterboxd, games e fandoms.' },
+  cult_trend: { id: 'cult_trend', shortName: 'Shitpost & Cult', emoji: '💀', description: 'Matcha, aura, vinil, café especial e skincare.' },
+  boteco_br: { id: 'boteco_br', shortName: 'Raiz & Boteco', emoji: '🍺', description: 'Truco, churrasco, síndico, Uber e feira.' },
+  nichos_p: { id: 'nichos_p', shortName: 'Nichos & Hobbies', emoji: '🎯', description: 'Teclado mecânico, RPG, xadrez, cosplay e mais.' },
+  profissoes: { id: 'profissoes', shortName: 'Profissões', emoji: '💼', description: 'Dentista, dev, piloto, médico, advogado e chef.' },
+  esportes_p: { id: 'esportes_p', shortName: 'Esporte & Fit', emoji: '⚽', description: 'Maratona, surf, beach tennis, jiu-jitsu e crossfit.' }
+};
+
+export const POSER_DEBATE_QUESTIONS = [
+  'Qual é o erro mais clássico de quem tá começando nisso?',
+  'Quanto você gastou da última vez que realmente praticou/fez isso?',
+  'Fala um equipamento, app ou detalhe que só quem entende conhece!',
+  'Qual é a maior mentira que contam sobre esse universo?',
+  'Em que momento você percebeu que isso virou vício/rotina?',
+  'O que te dá mais raiva em quem finge gostar disso?',
+  'Se você tivesse que explicar isso pra sua vó em 1 frase, o que diria?',
+  'Qual é o ritual obrigatório antes de começar?',
+  'Cita uma referência famosa disso sem entregar o nome direto!',
+  'O que diferencia um amador de alguém realmente avançado?',
+  'Qual foi o maior mico que você já passou por causa disso?',
+  'Vale a pena começar hoje ou "antes era melhor"?',
+  'Se isso desaparecesse amanhã, o que mais faria falta?',
+  'Qual horário do dia é o melhor pra fazer isso?',
+  'Fala uma polêmica que sempre dá briga na comunidade disso!'
+];
+
 export const POSER_TOPICS = [
-  { id: 'pt1', category: 'Bebidas & Comida', topic: 'Barista de Café Especial', expertTips: ['Fale de temperatura da água, moagem ou acidez.', 'Não entregue com palavras óbvias demais!'], larperSurvivalTips: ['Fale sobre "equilíbrio", "ritual" e "qualidade da matéria-prima".', 'Imite o tom sério de quem falou antes.', 'Critique quem "faz com pressa".'] },
-  { id: 'pt2', category: 'Esporte & Saúde', topic: 'Corredor de Maratona', expertTips: ['Cite pace, tênis de placa ou hidratação no km 30.', 'Deixe natural pra quem treina.'], larperSurvivalTips: ['Fale de "superação", "constância" e "acordar cedo".', 'Concorde quando citarem dor ou esforço.', 'Use a palavra "preparo".'] },
-  { id: 'pt3', category: 'Cultura & Lazer', topic: 'Jogador de RPG de Mesa', expertTips: ['Cite dados, ficha, mestre ou campanha longa.'], larperSurvivalTips: ['Fale que "depende do grupo" e da "criatividade".', 'Diga que "uma sessão dura horas sem perceber".', 'Use "estratégia", "sorte" e "narrativa".'] },
-  { id: 'pt4', category: 'Trabalho & Carreira', topic: 'Cirurgião Dentista', expertTips: ['Cite prevenção, raio-x ou paciente fugindo da cadeira.'], larperSurvivalTips: ['Diga "muita gente só procura quando dói"!', 'Mencione "precisão" e "atendimento humanizado".', 'Diga "cada caso precisa avaliar antes".'] },
-  { id: 'pt5', category: 'Cultura & Lazer', topic: 'Colecionador de Vinil', expertTips: ['Cite agulha, lado B, poeira ou capa original.'], larperSurvivalTips: ['Fale da "experiência completa".', 'Diga que "coisa antiga tem outra alma".', 'Reclame que "hoje tá tudo descartável".'] },
-  { id: 'pt6', category: 'Bebidas & Comida', topic: 'Padeiro de Fermentação Natural', expertTips: ['Cite tempo de descanso, crosta ou forno.'], larperSurvivalTips: ['Diga que "não dá pra apressar o processo".', 'Fale de "textura" e "temperatura certa".', 'Mencione que "é quase terapia".'] },
-  { id: 'pt7', category: 'Esporte & Saúde', topic: 'Personal Trainer', expertTips: ['Cite execução, descanso ou aluno no celular.'], larperSurvivalTips: ['Diga "constância ganha de intensidade"!', 'Fale "muita gente faz errado pra aparecer".', 'Use "disciplina".'] },
-  { id: 'pt8', category: 'Tecnologia', topic: 'Fotógrafo Profissional', expertTips: ['Cite luz natural, foco ou cliente pedindo pra "editar tudo".'], larperSurvivalTips: ['Fale de "olhar", "momento certo" e "composição".', 'Diga que "equipamento não faz milagre".'] },
-  { id: 'pt9', category: 'Cultura & Lazer', topic: 'DJ de Música Eletrônica', expertTips: ['Cite pista, transição, grave ou madrugada.'], larperSurvivalTips: ['Fale de "ler a energia do ambiente" e "timing".', 'Diga "nunca quebrar o ritmo".'] },
-  { id: 'pt10', category: 'Bebidas & Comida', topic: 'Chef de Churrasco', expertTips: ['Cite ponto, brasa, espera ou corte nobre.'], larperSurvivalTips: ['Fale que "menos é mais".', 'Diga "todo mundo dá palpite".', 'Use "tempo certo".'] },
-  { id: 'pt11', category: 'Trabalho & Carreira', topic: 'Piloto de Avião', expertTips: ['Cite checklist, turbulência ou fuso horário.'], larperSurvivalTips: ['Fale de "rotina e protocolo".', 'Diga "a paisagem compensa o cansaço".'] },
-  { id: 'pt12', category: 'Cultura & Lazer', topic: 'Ator de Teatro', expertTips: ['Cite ensaio, improviso, palco ou frio na barriga.'], larperSurvivalTips: ['Diga "cada vez é diferente".', 'Fale de "se entregar ao momento".'] },
-  { id: 'pt13', category: 'Tecnologia', topic: 'Designer Gráfico', expertTips: ['Cite fonte, contraste ou cliente pedindo "logo maior".'], larperSurvivalTips: ['Diga "menos poluição visual".', 'Reclame que "todo mundo acha que sabe fazer".'] },
-  { id: 'pt14', category: 'Esporte & Saúde', topic: 'Surfista', expertTips: ['Cite maré, vento ou prancha.'], larperSurvivalTips: ['Fale "você depende da natureza".', 'Use "esperar o momento certo".'] },
-  { id: 'pt15', category: 'Bebidas & Comida', topic: 'Bartender / Mixologista', expertTips: ['Cite gelo, xarope ou equilíbrio.'], larperSurvivalTips: ['Diga "detalhe pequeno muda tudo".', 'Fale de "equilíbrio e criatividade".'] },
-  { id: 'pt16', category: 'Trabalho & Carreira', topic: 'Advogado', expertTips: ['Cite prazo, contrato, audiência ou "depende".'], larperSurvivalTips: ['Comece com "Depende do contexto, mas..."', 'Fale de "ler com calma".'] },
-  { id: 'pt17', category: 'Pop & Fandom', topic: 'Fã de K-pop', expertTips: ['Cite comeback, photocard ou coreografia.'], larperSurvivalTips: ['Fale de "dedicação absurda", "estética impecável" e "comunidade engajada".', 'Diga "você só entende depois que mergulha".'] },
-  { id: 'pt18', category: 'Pop & Fandom', topic: 'Comentarista de BBB', expertTips: ['Cite paredão, planta, sincerão ou leitura de jogo.'], larperSurvivalTips: ['Diga "é fascinante observar como as pessoas mudam sob pressão".', 'Use "estratégia", "carisma" e "enredo".'] },
-  { id: 'pt19', category: 'Nichos', topic: 'Colecionador de Teclado Mecânico', expertTips: ['Cite switch, som, keycap ou lubrificação.'], larperSurvivalTips: ['Fale que "quem não usa nunca nota o conforto e o som".', 'Diga "é um investimento pro resto da vida".'] },
-  { id: 'pt20', category: 'Raiz & Boteco', topic: 'Jogador de Truco', expertTips: ['Cite blefe, zap, seis ou mão de ferro.'], larperSurvivalTips: ['Diga "não é sobre o que você tem, é sobre a cara que você faz".', 'Fale de "leitura do adversário".'] },
-  { id: 'pt21', category: 'Trabalho & Carreira', topic: 'Entregador de App', expertTips: ['Cite rota, chuva, gorjeta ou interfone quebrado.'], larperSurvivalTips: ['Fale de "lidar com pressa dos outros o dia inteiro" e "conhecer cada atalho da cidade".'] },
-  { id: 'pt22', category: 'Esporte & Saúde', topic: 'Estudante de Medicina', expertTips: ['Cite plantão, café, anatomia ou prova sem fim.'], larperSurvivalTips: ['Diga "dormir virou luxo" e "só quem tá dentro aguenta a pressão".'] },
-  { id: 'pt23', category: 'Esporte & Saúde', topic: 'Jogador de Beach Tennis', expertTips: ['Cite areia, raquete, saque ou resenha pós-jogo.'], larperSurvivalTips: ['Fale que "é tanto sobre a vibe com os amigos quanto sobre o esforço físico".'] },
-  { id: 'pt24', category: 'Pop & Fandom', topic: 'Fã de Novela das 9', expertTips: ['Cite vilã icônica, gancho do capítulo ou trilha.'], larperSurvivalTips: ['Diga "todo mundo finge que não vê, mas para tudo quando começa o drama".'] }
+  // === 🍿 POP & INTERNET (12) ===
+  {
+    id: 'pt1', deck: 'pop_net', category: 'Pop & Internet', topic: 'Fã de K-pop',
+    expertTips: ['Cite comeback, photocard, lightstick ou bias sem falar o nome do grupo.', 'Fale com orgulho de quem acorda de madrugada pro lançamento.'],
+    larperSurvivalTips: ['Fale de "dedicação absurda", "estética impecável" e "comunidade unida".', 'Diga que "você só entende depois que mergulha nesse mundo".', 'Concorde sorrindo quando citarem coreografia ou vídeo.'],
+    larperJargons: ['energia', 'conceito', 'comunidade fiel'],
+    debateQuestions: ['Como você acompanha um lançamento importante?', 'Qual item colecionável você pagaria mais caro?']
+  },
+  {
+    id: 'pt2', deck: 'pop_net', category: 'Pop & Internet', topic: 'Comentarista de BBB',
+    expertTips: ['Cite paredão, planta, sincerão ou leitura de jogo.', 'Fale como quem analisa comportamento humano ao vivo.'],
+    larperSurvivalTips: ['Diga "é fascinante ver como as pessoas mudam sob pressão".', 'Use palavras como "enredo", "estratégia" e "carisma".', 'Comente que "muita gente finge que não acompanha mas opina".'],
+    larperJargons: ['leitura de jogo', 'enredo', 'carisma'],
+    debateQuestions: ['O que faz alguém ser eliminado cedo?', 'Como você identifica quem tá atuando lá dentro?']
+  },
+  {
+    id: 'pt3', deck: 'pop_net', category: 'Pop & Internet', topic: 'Fã de Novela das 9',
+    expertTips: ['Cite vilã icônica, gancho de sexta ou trilha de abertura.', 'Fale da emoção do capítulo final.'],
+    larperSurvivalTips: ['Diga "todo mundo finge que não vê, mas para tudo no clímax".', 'Fale de "drama exagerado que prende a família inteira".', 'Mencione "saudades da época de ouro".'],
+    larperJargons: ['trama', 'vilão marcante', 'gancho'],
+    debateQuestions: ['O que não pode faltar numa grande reviravolta?', 'Qual é a melhor hora pra parar tudo e assistir?']
+  },
+  {
+    id: 'pt4', deck: 'pop_net', category: 'Pop & Internet', topic: 'Cinéfilo de Letterboxd',
+    expertTips: ['Cite review curta irônica, top 4 ou nota em estrelas.', 'Evite falar só "filme" — fale de direção e ritmo.'],
+    larperSurvivalTips: ['Diga "acho que a maioria superestima os mais famosos".', 'Fale de "repertório", "ritmo" e "experiência pessoal".', 'Sorria de canto quando falarem de sucesso comercial.'],
+    larperJargons: ['superestimado', 'repertório', 'minha nota'],
+    debateQuestions: ['Qual é o seu critério pra dar nota máxima?', 'O que te faz abandonar algo na metade?']
+  },
+  {
+    id: 'pt5', deck: 'pop_net', category: 'Pop & Internet', topic: 'Pro-player de Valorant / LoL',
+    expertTips: ['Cite fila ranqueada, ping, patch ou culpar o time.', 'Fale como quem leva a partida mais sério que a vida.'],
+    larperSurvivalTips: ['Diga "meu maior obstáculo quase sempre é depender dos outros".', 'Fale de "reflexo", "comunicação" e "consistência".', 'Reclame que "uma atualização estraga tudo".'],
+    larperJargons: ['time pesa', 'consistência', 'leitura rápida'],
+    debateQuestions: ['Qual é a pior desculpa depois de perder?', 'Quanto tempo de treino precisa pra não enferrujar?']
+  },
+  {
+    id: 'pt6', deck: 'pop_net', category: 'Pop & Internet', topic: 'Fã de Fórmula 1',
+    expertTips: ['Cite pit stop, estratégia de pneu ou ultrapassagem no final.', 'Dê uma indireta pra quem só viu série.'],
+    larperSurvivalTips: ['Fale de "milissegundos que definem tudo" e "estratégia de equipe".', 'Diga que "acompanhar domingo cedo é ritual".', 'Elogie quem "mantém sangue frio sob pressão".'],
+    larperJargons: ['estratégia', 'milissegundos', 'ritual de domingo'],
+    debateQuestions: ['O que ganha mais resultado: talento ou equipamento?', 'Qual erro de equipe mais te tira do sério?']
+  },
+  {
+    id: 'pt7', deck: 'pop_net', category: 'Pop & Internet', topic: 'Stan de Diva Pop',
+    expertTips: ['Cite era icônica, chart, turnê ou coreografia.', 'Defenda com paixão absoluta.'],
+    larperSurvivalTips: ['Fale de "impacto cultural", "legado" e "números absurdos".', 'Diga "o problema é que as pessoas não reconhecem na hora".', 'Use "icônico" com total segurança.'],
+    larperJargons: ['impacto cultural', 'legado', 'era marcada'],
+    debateQuestions: ['O que separa quem é lendário de quem é passageiro?', 'Qual detalhe da apresentação te faz arrepiar?']
+  },
+  {
+    id: 'pt8', deck: 'pop_net', category: 'Pop & Internet', topic: 'Otaku / Fã de Anime',
+    expertTips: ['Cite arco de redenção, filler ou ler o original.', 'Cuidado pra não entregar o país de origem cedo.'],
+    larperSurvivalTips: ['Diga "a versão original sempre tem mais profundidade".', 'Fale de "evolução do protagonista" e "episódios desnecessários".', 'Concorde se alguém reclamar de adaptação.'],
+    larperJargons: ['obra original', 'evolução', 'adaptação'],
+    debateQuestions: ['Original ou adaptado: qual você defende?', 'Como você convence um amigo a começar uma história longa?']
+  },
+  {
+    id: 'pt9', deck: 'pop_net', category: 'Pop & Internet', topic: 'Fã de True Crime',
+    expertTips: ['Cite podcast, mistério sem solução ou ouvir lavando louça.', 'Mantenha o tom sombrio e curioso.'],
+    larperSurvivalTips: ['Diga "eu escuto isso pra relaxar enquanto faço tarefas de casa".', 'Fale de "detalhes que ninguém percebeu" e "reviravoltas reais".', 'Mencione que "a realidade é mais bizarra que ficção".'],
+    larperJargons: ['detalhe oculto', 'investigação', 'bizarro'],
+    debateQuestions: ['O que te faz ficar obcecado por uma história dessas?', 'Você confia na versão oficial ou sempre suspeita?']
+  },
+  {
+    id: 'pt10', deck: 'pop_net', category: 'Pop & Internet', topic: 'Colecionador de Labubu / Bonecos',
+    expertTips: ['Cite caixa lacrada, versão secreta ou valor de revenda.', 'Trate como investimento sério.'],
+    larperSurvivalTips: ['Fale de "edição limitada", "condição impecável" e "valorização".', 'Diga "eu nunca abro pra não perder o valor".', 'Use "raridade" sem pestanejar.'],
+    larperJargons: ['edição limitada', 'lacrado', 'valorização'],
+    debateQuestions: ['Você prefere deixar guardado ou exibir na sala?', 'Qual é a sensação de tirar o item raro?']
+  },
+  {
+    id: 'pt11', deck: 'pop_net', category: 'Pop & Internet', topic: 'Streamer da Twitch',
+    expertTips: ['Cite chat ao vivo, moderação, microfone ou madrugada.', 'Fale de manter energia por horas seguidas.'],
+    larperSurvivalTips: ['Fale de "interagir com quem tá assistindo em tempo real".', 'Diga "falar sozinho no começo é o mais difícil".', 'Use "comunidade", "engajamento" e "horário fixo".'],
+    larperJargons: ['tempo real', 'comunidade', 'constância'],
+    debateQuestions: ['Como você lida quando ninguém comenta nada?', 'Qual acessório faz mais diferença na qualidade?']
+  },
+  {
+    id: 'pt12', deck: 'pop_net', category: 'Pop & Internet', topic: 'Crítico Musical do X',
+    expertTips: ['Cite produção crua, álbum datado ou nota decimal.', 'Dê opiniões polêmicas de propósito.'],
+    larperSurvivalTips: ['Diga "faltou coesão e personalidade no projeto".', 'Use "datado" e "experimental" com cara entediada.', 'Critique quem só escuta o que tá no topo.'],
+    larperJargons: ['coesão', 'datado', 'superficial'],
+    debateQuestions: ['Um grande sucesso comercial pode ser ruim?', 'O que salva um projeto mediano?']
+  },
+
+  // === 💀 SHITPOST & CULT (10) ===
+  {
+    id: 'pt13', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Homem Performático do Matcha',
+    expertTips: ['Cite ecobag, bebida verde gelada, fone com fio ou livro no transporte.', 'Mantenha o tom calmo e desconstruído.'],
+    larperSurvivalTips: ['Fale de "estética", "autenticidade" e "fugir do padrão".', 'Use voz suave com pausas reflexivas.', 'Diga "é sobre cuidar da própria energia em público".'],
+    larperJargons: ['energia', 'desconstruído', 'minimalista'],
+    debateQuestions: ['Que acessório você sempre carrega pra compor a vibe?', 'Por que as pessoas julgam tanto o gosto alheio?']
+  },
+  {
+    id: 'pt14', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Coach de Farmar Aura',
+    expertTips: ['Cite silêncio estratégico, postura e "perder pontos de aura".', 'Responda devagar demais.'],
+    larperSurvivalTips: ['Diga "quem fala demais entrega tudo de graça".', 'Fale de "presença", "respeito silencioso" e "autocontrole".', 'Evite rir alto — mantenha expressão neutra.'],
+    larperJargons: ['presença', 'autocontrole', 'pose'],
+    debateQuestions: ['O que destrói a imagem de alguém em 2 segundos?', 'Como se recupera depois de pagar um mico?']
+  },
+  {
+    id: 'pt15', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Barista de Café Especial',
+    expertTips: ['Cite temperatura da água, moagem ou acidez sem dizer "café".', 'Despreze açúcar sutilmente.'],
+    larperSurvivalTips: ['Fale sobre "equilíbrio", "ritual" e "qualidade da matéria-prima".', 'Imite o tom sério de quem falou antes.', 'Critique quem "faz com pressa de qualquer jeito".'],
+    larperJargons: ['equilíbrio', 'matéria-prima', 'ritual'],
+    debateQuestions: ['O que estraga completamente a experiência?', 'Qual é a regra número 1 pro iniciante não errar?']
+  },
+  {
+    id: 'pt16', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Colecionador de Vinil',
+    expertTips: ['Cite agulha, lado B, poeira ou garimpo em sebo.', 'Fale com carinho nostálgico.'],
+    larperSurvivalTips: ['Fale da "experiência física completa, não só o resultado".', 'Diga que "coisa antiga tem outra alma e calor".', 'Reclame que "hoje tá tudo descartável e rápido".'],
+    larperJargons: ['outra alma', 'experiência física', 'garimpo'],
+    debateQuestions: ['Por que pagar caro por algo que existe de graça?', 'O que você confere antes de comprar usado?']
+  },
+  {
+    id: 'pt17', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Sommelier de Vinho',
+    expertTips: ['Cite safra, tanino, taça ou harmonização.', 'Nunca use a palavra "gostoso".'],
+    larperSurvivalTips: ['Fale de "aroma", "retrogosto" e "não ter pressa pra apreciar".', 'Diga "o contexto e a temperatura mudam tudo".', 'Gire a mão discretamente ao pensar.'],
+    larperJargons: ['equilibrado', 'temperatura certa', 'harmoniza'],
+    debateQuestions: ['Preço alto sempre garante qualidade?', 'Como perceber se alguém tá só fingindo entender?']
+  },
+  {
+    id: 'pt18', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Astrólogo de Mapa Astral',
+    expertTips: ['Cite horário de nascimento, ascendente ou ciclo retrógrado.', 'Explique defeitos como "tendência cósmica".'],
+    larperSurvivalTips: ['Diga "não é coincidência, tudo funciona em ciclos".', 'Peça detalhes da pessoa antes de responder.', 'Use "energia", "fase" e "autoconhecimento".'],
+    larperJargons: ['ciclos', 'energia', 'alinhamento'],
+    debateQuestions: ['O que você pergunta primeiro pra analisar alguém?', 'Você culpa o universo quando dá tudo errado?']
+  },
+  {
+    id: 'pt19', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Influencer de Skincare',
+    expertTips: ['Cite rotina noturna, proteção solar ou textura leve.', 'Fale tocando de leve o rosto.'],
+    larperSurvivalTips: ['Fale de "constância diária", "prevenção" e "menos agressão".', 'Diga "o resultado não aparece do dia pra noite".', 'Elogie quem "cuida do básico bem feito".'],
+    larperJargons: ['constância', 'prevenção', 'rotina'],
+    debateQuestions: ['Qual passo ninguém nunca pode pular?', 'Produto barato funciona ou é ilusão?']
+  },
+  {
+    id: 'pt20', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Artista Conceitual',
+    expertTips: ['Cite incômodo, vazio ou provocação ao público.', 'Faça algo simples soar filosófico.'],
+    larperSurvivalTips: ['Diga "se todo mundo entendeu fácil, talvez faltou camada".', 'Fale de "propósito", "interpretação livre" e "processo".', 'Pense 3 segundos antes de soltar uma frase enigmática.'],
+    larperJargons: ['camada', 'provocação', 'processo'],
+    debateQuestions: ['O que faz algo ser genial e não só preguiçoso?', 'Você liga se o público não entender nada?']
+  },
+  {
+    id: 'pt21', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Fotógrafo Analógico',
+    expertTips: ['Cite esperar revelar, luz natural ou 36 poses contadas.', 'Valorize a imperfeição.'],
+    larperSurvivalTips: ['Diga "ter limite te obriga a pensar mais antes de agir".', 'Fale de "espera", "surpresa" e "textura natural".', 'Reclame que "hoje todo mundo faz mil vezes sem sentir".'],
+    larperJargons: ['imperfeição', 'limite', 'espera'],
+    debateQuestions: ['Qual é a pior parte de depender do processo antigo?', 'O erro faz parte do charme?']
+  },
+  {
+    id: 'pt22', deck: 'cult_trend', category: 'Shitpost & Cult', topic: 'Membro de Clube do Livro',
+    expertTips: ['Cite encontro mensal, discussão de capítulo ou tradução.', 'Brinque com quem não leu até o fim.'],
+    larperSurvivalTips: ['Diga "cada pessoa tira uma interpretação completamente diferente".', 'Fale de "ritmo", "narrativa densa" e "troca de ideias".', 'Admita sorrindo que "nem sempre dá tempo de terminar".'],
+    larperJargons: ['narrativa', 'interpretação', 'troca'],
+    debateQuestions: ['O que faz alguém fingir que terminou até o final?', 'Ouvir a opinião dos outros muda sua visão?']
+  },
+
+  // === 🍺 RAIZ & BOTECO (11) ===
+  {
+    id: 'pt23', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Jogador de Truco',
+    expertTips: ['Cite blefe, zap, seis ou mão de ferro.', 'Fale alto e seguro mesmo sem ter nada.'],
+    larperSurvivalTips: ['Diga "não é sobre o que você tem, é sobre a cara que você faz".', 'Fale de "psicológico", "leitura do adversário" e "coragem".', 'Mencione que "é melhor perder rindo do que correr".'],
+    larperJargons: ['blefe', 'psicológico', 'coragem'],
+    debateQuestions: ['Qual sinal entrega que alguém tá mentindo?', 'Vale mais talento ou cara de pau?']
+  },
+  {
+    id: 'pt24', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Chef de Churrasco',
+    expertTips: ['Cite ponto, brasa, sal grosso ou descanso na tábua.', 'Fale da regra sagrada contra palpiteiro.'],
+    larperSurvivalTips: ['Fale que "menos é mais" e "calor certo faz toda diferença".', 'Diga "todo mundo quer dar palpite na hora que você tá trabalhando".', 'Use "tempo certo" e "paciência".'],
+    larperJargons: ['menos é mais', 'paciência', 'palpiteiro'],
+    debateQuestions: ['Qual erro imperdoável estraga tudo na hora?', 'Qual é o segredo pra agradar todo mundo?']
+  },
+  {
+    id: 'pt25', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Técnico de Futebol de Sofá',
+    expertTips: ['Cite escalação, falta de raça ou demitir o treinador.', 'Reclame com paixão de domingo.'],
+    larperSurvivalTips: ['Diga "tá faltando vontade e organização simples".', 'Fale "qualquer um vendo de fora percebe o erro óbvio".', 'Use "no meu tempo" com convicção.'],
+    larperJargons: ['falta vontade', 'organização', 'no meu tempo'],
+    debateQuestions: ['O que você mudaria imediatamente se mandasse?', 'A culpa é sempre do comando ou da execução?']
+  },
+  {
+    id: 'pt26', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Síndico de Condomínio',
+    expertTips: ['Cite regimento, grupo do prédio, barulho às 22h ou assembleia.', 'Tenha paciência de monge cansado.'],
+    larperSurvivalTips: ['Diga "ninguém lê as regras, só reclamam depois".', 'Fale de "convivência difícil", "reunião eterna" e "mediar briga boba".', 'Use "bom senso" suspirando fundo.'],
+    larperJargons: ['bom senso', 'regras', 'convivência'],
+    debateQuestions: ['Qual é a reclamação mais absurda que você já ouviu?', 'Como sobreviver a um grupo de 100 pessoas?']
+  },
+  {
+    id: 'pt27', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Mecânico de Carro Velho',
+    expertTips: ['Cite barulho estranho, peça de ferro ou "essa peça não fabrica mais".', 'Confie no ouvido técnico.'],
+    larperSurvivalTips: ['Diga "hoje em dia fazem tudo descartável só pra quebrar".', 'Fale de "identificar o problema só pelo som".', 'Reclame de "quem ignora manutenção básica".'],
+    larperJargons: ['manutenção', 'pelo som', 'descartável'],
+    debateQuestions: ['Coisa antiga dura mais ou é nostalgia?', 'Qual sinal a pessoa ignora até dar prejuízo?']
+  },
+  {
+    id: 'pt28', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Motorista de Uber',
+    expertTips: ['Cite trânsito, nota do app, ar-condicionado ou passageiro sumido.', 'Tenha histórias bizarras na ponta da língua.'],
+    larperSurvivalTips: ['Fale de "escutar cada história surreal de desconhecidos".', 'Diga "o pior é esperar quem atrasa sem avisar".', 'Use "rota", "paciência" e "avaliação".'],
+    larperJargons: ['avaliação', 'paciência', 'história surreal'],
+    debateQuestions: ['Qual tipo de cliente tira sua paz na hora?', 'Prefere silêncio total ou boa conversa?']
+  },
+  {
+    id: 'pt29', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Entregador de App',
+    expertTips: ['Cite chuva, subida, interfone quebrado ou código de confirmação.', 'Valorize a agilidade.'],
+    larperSurvivalTips: ['Fale de "lidar com a pressa dos outros o dia inteiro".', 'Diga "conhecer cada atalho faz ganhar tempo".', 'Mencione "dia de chuva muda tudo".'],
+    larperJargons: ['atalho', 'pressa', 'dia de chuva'],
+    debateQuestions: ['O que mais atrasa seu rendimento num dia cheio?', 'Qual gesto simples do cliente salva o seu dia?']
+  },
+  {
+    id: 'pt30', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Frequentador de Feira Livre',
+    expertTips: ['Cite ir cedo, xepa, pastel ou provar antes de comprar.', 'Fale com alegria matinal.'],
+    larperSurvivalTips: ['Diga "o segredo é escolher pelo cheiro e chegar cedo".', 'Fale de "qualidade muito melhor que mercado comum".', 'Mencione "o lanche final faz parte do programa".'],
+    larperJargons: ['chegar cedo', 'qualidade', 'tradição'],
+    debateQuestions: ['Qual é a melhor hora: bem cedo ou no final?', 'Você negocia preço ou já tem seu lugar fixo?']
+  },
+  {
+    id: 'pt31', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Dono de Pet Shop',
+    expertTips: ['Cite ração, banho, pelo embolado ou dono superprotetor.', 'Sorria com carinho paciente.'],
+    larperSurvivalTips: ['Diga "às vezes o mais difícil não é o bichinho, é o dono".', 'Fale de "confiança", "carinho" e "paciência diária".', 'Mencione "cada um tem sua personalidade".'],
+    larperJargons: ['personalidade', 'confiança', 'cuidado'],
+    debateQuestions: ['O que dá mais trabalho na rotina?', 'Quem precisa de mais paciência?']
+  },
+  {
+    id: 'pt32', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Fofoqueiro de Bairro',
+    expertTips: ['Cite janela, câmera, carro diferente ou "não gosto de falar".', 'Crie suspense antes de falar.'],
+    larperSurvivalTips: ['Diga "eu nem reparo na vida de ninguém, mas os detalhes chamam atenção".', 'Fale baixo e com ar misterioso.', 'Deixe sempre uma dúvida no ar.'],
+    larperJargons: ['detalhes', 'coincidência', 'eu nem reparo'],
+    debateQuestions: ['Você confia na sua fonte ou sempre investiga?', 'Qual é a melhor hora pra ficar de olho?']
+  },
+  {
+    id: 'pt33', deck: 'boteco_br', category: 'Raiz & Boteco', topic: 'Festeiro de Carnaval',
+    expertTips: ['Cite bloco cedo, glitter, pochete ou hidratação.', 'Fale com energia inesgotável.'],
+    larperSurvivalTips: ['Fale de "sobreviver na multidão com estratégia e alegria".', 'Diga "o segredo é conforto, água e bom humor".', 'Mencione "é maratona, não corrida curta".'],
+    larperJargons: ['maratona', 'estratégia', 'energia'],
+    debateQuestions: ['O que nunca pode faltar na bolsa/bolso?', 'Qual é a regra pra durar até o final?']
+  },
+
+  // === 🎯 NICHOS & HOBBIES (11) ===
+  {
+    id: 'pt34', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Colecionador de Teclado Mecânico',
+    expertTips: ['Cite switch, som, keycap ou lubrificação.', 'Fale da sensação nos dedos.'],
+    larperSurvivalTips: ['Fale que "quem nunca usou acha frescura, mas depois não volta atrás".', 'Diga "o som e o toque mudam totalmente a experiência".', 'Use "customização" e "investimento".'],
+    larperJargons: ['toque', 'customização', 'sem volta'],
+    debateQuestions: ['O que você sente primeiro ao testar um bom?', 'É necessidade real ou paixão estética?']
+  },
+  {
+    id: 'pt35', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Jogador de RPG de Mesa',
+    expertTips: ['Cite dados, ficha, mestre ou campanha que nunca acaba.', 'Fale de improviso com amigos.'],
+    larperSurvivalTips: ['Diga "depende muito da química do grupo e da criatividade".', 'Fale que "uma sessão dura horas sem ninguém perceber".', 'Use "estratégia", "sorte" e "narrativa".'],
+    larperJargons: ['criatividade', 'estratégia', 'narrativa'],
+    debateQuestions: ['Qual é a coisa mais difícil de combinar com o grupo?', 'O que torna uma sessão inesquecível?']
+  },
+  {
+    id: 'pt36', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Padeiro de Fermentação Natural',
+    expertTips: ['Cite tempo de descanso, crosta, forno ou "alimentar" a base.', 'Trate o processo como algo vivo.'],
+    larperSurvivalTips: ['Diga que "não dá pra apressar o processo".', 'Fale de "textura", "temperatura certa" e "cheiro da infância".', 'Mencione que "é quase uma terapia".'],
+    larperJargons: ['processo lento', 'textura', 'terapia'],
+    debateQuestions: ['O que muda o resultado entre inverno e verão?', 'Qual parte dá mais orgulho no final?']
+  },
+  {
+    id: 'pt37', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Paisagista de Suculentas',
+    expertTips: ['Cite drenagem, sol da manhã ou não exagerar na água.', 'Fale com ternura paciente.'],
+    larperSurvivalTips: ['Diga "o maior erro é cuidar demais e sufocar".', 'Fale de "ambiente", "luz" e "observar os sinais".', 'Diga "cada espécie tem seu ritmo".'],
+    larperJargons: ['sinais', 'ritmo', 'cuidar demais'],
+    debateQuestions: ['Por que tanta gente mata logo no primeiro mês?', 'O que você olha primeiro pra salvar?']
+  },
+  {
+    id: 'pt38', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Bartender / Mixologista',
+    expertTips: ['Cite gelo, xarope, aroma ou cliente pedindo "mais forte".', 'Fale de equilíbrio de sabores.'],
+    larperSurvivalTips: ['Diga "um detalhe minúsculo muda o resultado final inteiro".', 'Fale de "equilíbrio", "criatividade" e "leitura do cliente".', 'Mencione "trabalhar sob pressão sorrindo".'],
+    larperJargons: ['equilíbrio', 'aroma', 'detalhe'],
+    debateQuestions: ['O que entrega que um lugar é amador?', 'Qual ingrediente subestimado faz milagre?']
+  },
+  {
+    id: 'pt39', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Ator de Teatro',
+    expertTips: ['Cite ensaio, improviso, palco ou frio na barriga.', 'Fale da troca ao vivo.'],
+    larperSurvivalTips: ['Diga "cada vez que você faz é completamente diferente".', 'Fale de "entrega emocional" e "energia de quem assiste".', 'Mencione "preparação evita travar".'],
+    larperJargons: ['ao vivo', 'entrega', 'improviso'],
+    debateQuestions: ['O que você faz se esquecer tudo no meio?', 'O nervosismo some ou vira combustível?']
+  },
+  {
+    id: 'pt40', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'DJ de Música Eletrônica',
+    expertTips: ['Cite pista, transição, grave ou ler a energia na madrugada.', 'Fale de controle de clima.'],
+    larperSurvivalTips: ['Fale de "ler a energia do ambiente" e "timing perfeito".', 'Diga "o segredo é nunca quebrar o ritmo".', 'Use "conexão" e "construção".'],
+    larperJargons: ['timing', 'clima', 'construção'],
+    debateQuestions: ['Qual erro esvazia todo mundo na hora?', 'Você planeja tudo antes ou decide na hora?']
+  },
+  {
+    id: 'pt41', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Cosplayer',
+    expertTips: ['Cite costura, peruca, evento ou passar horas no acabamento.', 'Fale de orgulho artesanal.'],
+    larperSurvivalTips: ['Diga "dá muito mais trabalho do que parece na foto".', 'Fale de "fidelidade aos detalhes", "conforto" e "dedicação".', 'Mencione "improvisar com o que tem".'],
+    larperJargons: ['acabamento', 'fidelidade', 'dedicação'],
+    debateQuestions: ['Qual parte costuma demorar mais tempo?', 'Prioriza beleza ou conseguir respirar e andar?']
+  },
+  {
+    id: 'pt42', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Jogador de Xadrez',
+    expertTips: ['Cite abertura, relógio, sacrifício ou pensar 3 jogadas na frente.', 'Mantenha calma fria.'],
+    larperSurvivalTips: ['Diga "um único descuido apaga meia hora de vantagem".', 'Fale de "paciência", "antecipação" e "controle emocional".', 'Mencione "respeitar o tempo".'],
+    larperJargons: ['antecipação', 'tempo', 'descuido'],
+    debateQuestions: ['Você prefere jogar no impulso rápido ou com calma?', 'Qual é o erro mais doloroso de aceitar?']
+  },
+  {
+    id: 'pt43', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Observador de Aves',
+    expertTips: ['Cite acordar cedo, binóculo, silêncio ou identificar pelo canto.', 'Fale de paciência zen.'],
+    larperSurvivalTips: ['Diga "a maioria passa do lado sem nunca reparar".', 'Fale de "silêncio absoluto", "madrugada" e "olho treinado".', 'Use "raridade" e "natureza".'],
+    larperJargons: ['silêncio', 'olho treinado', 'raridade'],
+    debateQuestions: ['Qual é o segredo pra não espantar nada?', 'Você prefere fotografar ou só registrar?']
+  },
+  {
+    id: 'pt44', deck: 'nichos_p', category: 'Nichos & Hobbies', topic: 'Sneakerhead (Colecionador de Tênis)',
+    expertTips: ['Cite drop limitado, não dobrar o bico ou manter na caixa.', 'Avalie pisada com respeito.'],
+    larperSurvivalTips: ['Fale de "história por trás do modelo", "conservação" e "revenda".', 'Diga "dá dó usar em dia de chuva".', 'Use "exclusivo" e "peça chave".'],
+    larperJargons: ['conservação', 'exclusivo', 'dia de chuva'],
+    debateQuestions: ['Usa sem medo ou guarda só pra ocasião especial?', 'Como saber se alguém tá usando algo falso?']
+  },
+
+  // === 💼 PROFISSÕES (10) ===
+  {
+    id: 'pt45', deck: 'profissoes', category: 'Profissões', topic: 'Cirurgião Dentista',
+    expertTips: ['Cite prevenção, raio-x ou paciente que foge da cadeira.', 'Cuidado pra não dizer "dente".'],
+    larperSurvivalTips: ['Diga "muita gente só procura quando dói"!', 'Mencione "precisão", "higiene" e "atendimento humanizado".', 'Use "cada caso é único, precisa avaliar".'],
+    larperJargons: ['prevenção', 'só quando dói', 'avaliar antes'],
+    debateQuestions: ['Qual desculpa o cliente mais inventa?', 'O que o medo das pessoas atrapalha?']
+  },
+  {
+    id: 'pt46', deck: 'profissoes', category: 'Profissões', topic: 'Advogado',
+    expertTips: ['Cite prazo, contrato, audiência ou responder "depende".', 'Fale de ler letras miúdas.'],
+    larperSurvivalTips: ['Comece sua frase com "Depende do contexto, mas..."', 'Diga "a maioria dos problemas se evita lendo com calma antes".', 'Use "estratégia" e "argumentação".'],
+    larperJargons: ['depende', 'ler com calma', 'contexto'],
+    debateQuestions: ['Qual erro ingênuo gera a maior dor de cabeça?', 'Você confia na palavra ou só no papel?']
+  },
+  {
+    id: 'pt47', deck: 'profissoes', category: 'Profissões', topic: 'Piloto de Avião',
+    expertTips: ['Cite checklist, turbulência, clima ou fuso horário.', 'Fale de calma absoluta sob pressão.'],
+    larperSurvivalTips: ['Fale de "rotina e protocolo salvam vidas" e "planejamento".', 'Diga "a vista lá de cima compensa o cansaço".', 'Comente que "ninguém nota quando dá tudo certo".'],
+    larperJargons: ['protocolo', 'planejamento', 'fuso'],
+    debateQuestions: ['O que mais atrapalha sua rotina normal?', 'Qual é a parte que dá mais adrenalina?']
+  },
+  {
+    id: 'pt48', deck: 'profissoes', category: 'Profissões', topic: 'Designer Gráfico',
+    expertTips: ['Cite fonte, contraste ou cliente pedindo "logo maior".', 'Dê uma indireta sobre gosto duvidoso.'],
+    larperSurvivalTips: ['Diga "cada escolha precisa de propósito e menos poluição".', 'Reclame que "todo mundo acha que sabe fazer no improviso".', 'Use "harmonia" e "hierarquia".'],
+    larperJargons: ['propósito', 'harmonia', 'menos poluição'],
+    debateQuestions: ['Qual pedido de cliente te dá arrepio na hora?', 'Dá pra ensinar bom gosto ou é repertório?']
+  },
+  {
+    id: 'pt49', deck: 'profissoes', category: 'Profissões', topic: 'Estudante de Medicina',
+    expertTips: ['Cite plantão, café, anatomia ou prova sem fim.', 'Fale cansado e orgulhoso.'],
+    larperSurvivalTips: ['Diga "dormir virou artigo de luxo".', 'Fale que "só quem tá dentro aguenta a pressão e a cobrança".', 'Use "maratona", "sacrifício" e "vontade de desistir".'],
+    larperJargons: ['sem dormir', 'pressão', 'maratona'],
+    debateQuestions: ['Qual é a coisa que você mais sacrificou?', 'Como você sobrevive às semanas mais pesadas?']
+  },
+  {
+    id: 'pt50', deck: 'profissoes', category: 'Profissões', topic: 'Programador Sênior',
+    expertTips: ['Cite código legado, deploy na sexta ou responder "depende".', 'Fale de bugs impossíveis.'],
+    larperSurvivalTips: ['Diga "funciona na minha cabeça, mas precisa ver na prática".', 'Fale de "apagar incêndio", "gambiarra antiga" e "documentação".', 'Reclame de "reunião que podia ser mensagem".'],
+    larperJargons: ['depende', 'incêndio', 'reunião inútil'],
+    debateQuestions: ['O que você nunca faz numa sexta-feira?', 'Prefere criar do zero ou consertar o dos outros?']
+  },
+  {
+    id: 'pt51', deck: 'profissoes', category: 'Profissões', topic: 'Corretor de Imóveis',
+    expertTips: ['Cite localização, iluminação natural ou fechar negócio rápido.', 'Transforme defeito em charme.'],
+    larperSurvivalTips: ['Fale de "potencial enorme", "oportunidade única" e "visão".', 'Diga "não vendo só espaço, vendo estilo de vida".', 'Sorria ao ouvir objeção de preço.'],
+    larperJargons: ['oportunidade', 'potencial', 'estilo de vida'],
+    debateQuestions: ['Como você contorna um defeito bem óbvio?', 'O cliente decide pela razão ou pela emoção?']
+  },
+  {
+    id: 'pt52', deck: 'profissoes', category: 'Profissões', topic: 'Psicólogo',
+    expertTips: ['Cite devolver a pergunta ("e como isso te faz sentir?").', 'Mantenha olhar calmo e zero julgamento.'],
+    larperSurvivalTips: ['Responda perguntas com outra pergunta reflexiva.', 'Fale de "escuta ativa", "padrões" e "limites saudáveis".', 'Evite dar conselho direto.'],
+    larperJargons: ['padrões', 'escuta', 'limites'],
+    debateQuestions: ['As pessoas conseguem separar vida pessoal da técnica?', 'O silêncio ajuda ou atrapalha?']
+  },
+  {
+    id: 'pt53', deck: 'profissoes', category: 'Profissões', topic: 'Recrutador de RH',
+    expertTips: ['Cite perfil, fit cultural ou "vamos manter em contato".', 'Sorriso acolhedor sem prometer nada.'],
+    larperSurvivalTips: ['Diga "não olhamos só técnica, olhamos a energia da pessoa".', 'Fale de "alinhamento", "cultura" e "próximos passos".', 'Nunca dê uma resposta totalmente direta.'],
+    larperJargons: ['perfil', 'alinhamento', 'energia'],
+    debateQuestions: ['O que te faz descartar alguém em 2 minutos?', 'O que pesa mais: experiência ou atitude?']
+  },
+  {
+    id: 'pt54', deck: 'profissoes', category: 'Profissões', topic: 'Chef de Cozinha',
+    expertTips: ['Cite mise en place, faca afiada ou hora do rush.', 'Respeito extremo por horário e limpeza.'],
+    larperSurvivalTips: ['Fale de "organização antes do caos começar".', 'Diga "trabalhar em pé no calor não é glamour de TV".', 'Use "disciplina", "ponto exato" e "equipe sincronizada".'],
+    larperJargons: ['organização', 'ritmo', 'sem glamour'],
+    debateQuestions: ['Qual é a maior mentira que a TV mostra sobre isso?', 'Você gosta de fazer isso em casa nas folgas?']
+  },
+
+  // === ⚽ ESPORTE & FITNESS (10) ===
+  {
+    id: 'pt55', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Corredor de Maratona',
+    expertTips: ['Cite pace, tênis de placa ou bater na parede no km 30.', 'Fale de acordar às 5h.'],
+    larperSurvivalTips: ['Fale de "superação", "constância" e "cabeça forte".', 'Concorde quando citarem dor ou cansaço.', 'Use a palavra "preparo".'],
+    larperJargons: ['constância', 'superação', 'preparo'],
+    debateQuestions: ['Quando bate a vontade de parar tudo?', 'Qual acessório faz diferença real?']
+  },
+  {
+    id: 'pt56', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Personal Trainer',
+    expertTips: ['Cite execução, descanso ou aluno no celular.', 'Tom motivador direto.'],
+    larperSurvivalTips: ['Diga "constância ganha de intensidade"!', 'Fale "muita gente faz errado só pra aparecer".', 'Use "disciplina" e "foco".'],
+    larperJargons: ['execução', 'disciplina', 'sem desculpa'],
+    debateQuestions: ['Qual desculpa você escuta toda segunda-feira?', 'Mais vale fazer rápido ou certo?']
+  },
+  {
+    id: 'pt57', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Surfista',
+    expertTips: ['Cite maré, vento, prancha ou acordar de madrugada.', 'Vibe super tranquila.'],
+    larperSurvivalTips: ['Fale "você depende totalmente da natureza / do dia".', 'Diga "quem não pratica não entende a sensação de paz".', 'Use "esperar o momento certo".'],
+    larperJargons: ['momento certo', 'natureza', 'paz'],
+    debateQuestions: ['Qual é a parte mais frustrante de depender do tempo?', 'Como lidar com gente sem noção do seu lado?']
+  },
+  {
+    id: 'pt58', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Jogador de Beach Tennis',
+    expertTips: ['Cite areia pesada, raquete, saque ou resenha pós-jogo.', 'Energia social alta.'],
+    larperSurvivalTips: ['Fale que "é tanto sobre a vibe com os amigos quanto sobre o esforço".', 'Diga "o visual e o pós fazem valer tudo".', 'Mencione "vento atrapalha muito".'],
+    larperJargons: ['resenha', 'vento', 'energia'],
+    debateQuestions: ['Joga sério pelo placar ou só pelo social?', 'O sol ou o vento irritam mais?']
+  },
+  {
+    id: 'pt59', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Praticante de CrossFit',
+    expertTips: ['Cite comunidade, superação no limite ou falar disso em toda conversa.', 'Brinque com intensidade.'],
+    larperSurvivalTips: ['Diga "é uma comunidade que te puxa quando você quer desistir".', 'Fale de "intensidade", "versatilidade" e "todo dia é diferente".', 'Mencione que "virou estilo de vida".'],
+    larperJargons: ['comunidade', 'no limite', 'estilo de vida'],
+    debateQuestions: ['Você consegue passar 1 semana sem comentar sobre isso?', 'Como evitar exagerar no começo?']
+  },
+  {
+    id: 'pt60', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Lutador de Jiu-Jitsu',
+    expertTips: ['Cite tatame, alavanca, ego baixo ou aprender perdendo.', 'Fale com respeito marcial.'],
+    larperSurvivalTips: ['Diga "lá dentro seu ego não dura dois minutos".', 'Fale de "técnica ganha de força bruta".', 'Use "humildade", "respeito" e "xadrez humano".'],
+    larperJargons: ['técnica', 'humildade', 'alavanca'],
+    debateQuestions: ['O que mais surpreende quem chega achando que sabe?', 'Qual lição você leva pro resto da vida?']
+  },
+  {
+    id: 'pt61', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Ciclista de Estrada',
+    expertTips: ['Cite subida, vento contra, pelotão ou acordar antes do sol.', 'Fale de distância longa.'],
+    larperSurvivalTips: ['Diga "a pior parte nunca é a distância, é o vento contra".', 'Fale de "segurança na pista", "equipamento" e "liberdade".', 'Mencione "parar pra um café no meio".'],
+    larperJargons: ['vento contra', 'liberdade', 'segurança'],
+    debateQuestions: ['Prefere ir sozinho ou em grupo?', 'Qual é a maior treta no caminho?']
+  },
+  {
+    id: 'pt62', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Skatista',
+    expertTips: ['Cite cair mil vezes, solo liso ou acertar aquela manobra.', 'Estilo descontraído.'],
+    larperSurvivalTips: ['Diga "você cai muito mais vezes do que acerta — faz parte".', 'Fale de "persistência", "olhar pra rua diferente" e "liberdade".', 'Evite tom corporativo.'],
+    larperJargons: ['insistir', 'chão bom', 'estilo'],
+    debateQuestions: ['Qual é o primeiro sinal de que o lugar é bom?', 'O medo de cair passa ou a gente acostuma?']
+  },
+  {
+    id: 'pt63', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Instrutor de Yoga',
+    expertTips: ['Cite respiração, presença, equilíbrio ou soltar a tensão.', 'Fale em ritmo calmo.'],
+    larperSurvivalTips: ['Diga "o corpo só responde depois que a mente acalma".', 'Fale de "respiração", "equilíbrio" e "respeitar o próprio limite".', 'Respire fundo antes de responder.'],
+    larperJargons: ['respiração', 'presença', 'próprio limite'],
+    debateQuestions: ['Muita gente acha que é só alongamento?', 'Qual parte mais surpreende um iniciante?']
+  },
+  {
+    id: 'pt64', deck: 'esportes_p', category: 'Esporte & Fit', topic: 'Nadador',
+    expertTips: ['Cite cloro, virada, respiração ritmada ou fôlego.', 'Fale do silêncio debaixo d\'água.'],
+    larperSurvivalTips: ['Diga "é o único momento em que você fica desconectado de todo mundo".', 'Fale de "ritmo", "fôlego" e "braçada limpa".', 'Comente "sair cansado mas com a cabeça leve".'],
+    larperJargons: ['ritmo', 'fôlego', 'desconectado'],
+    debateQuestions: ['Como você não fica entediado contando voltas?', 'Qual é a pior parte depois que termina?']
+  }
 ];
 
 export const LARPER_MANUAL = {
@@ -1449,6 +1911,44 @@ export const PATO_CARDS = [
   { id: 'np45', category: '🌎 Mundo', question: 'Quantos degraus tem a Torre Eiffel (do chão até o topo, aproximadamente)?', answer: 1665, unit: 'degraus', fact: 'São 1.665 degraus no total, mas os turistas só costumam subir até o segundo andar (674).', bluffHint: 'Reclame que suas panturrilhas doem só de lembrar da vez que você foi.' },
   { id: 'np46', category: '🌎 Mundo', question: 'Quantas horas tem exatamente 1 semana inteira?', answer: 168, unit: 'horas', fact: '7 dias × 24 horas = 168 horas (um coach de produtividade jura que você desperdiça 120 delas).', bluffHint: 'Faça cara de coach Faria Lima calculando nos dedos!' },
   { id: 'np47', category: '🌎 Mundo', question: 'Quantos litros de ar um adulto respira em média por minuto em repouso?', answer: 7, unit: 'litros', fact: 'São em média 6 a 8 litros por minuto (referência: 7 L/min)!', bluffHint: 'Respire bem fundo no microfone pra confundir a mesa.' },
-  { id: 'np48', category: '🌎 Mundo', question: 'Quantas estrelas existem na bandeira do Brasil?', answer: 27, unit: 'estrelas', fact: 'São 27 estrelas — uma pra cada estado brasileiro mais o Distrito Federal!', bluffHint: 'Se alguém soltar 28, grite LARPOU na mesma hora!' }
+  { id: 'np48', category: '🌎 Mundo', question: 'Quantas estrelas existem na bandeira do Brasil?', answer: 27, unit: 'estrelas', fact: 'São 27 estrelas — uma pra cada estado brasileiro mais o Distrito Federal!', bluffHint: 'Se alguém soltar 28, grite LARPOU na mesma hora!' },
+
+  // 💻 INTERNET & GAMES (12)
+  { id: 'np49', category: '💻 Games & Net', question: 'Quantos Pokémon existem na primeira geração clássica (Kanto)?', answer: 151, unit: 'Pokémon', fact: 'São 150 originais + o lendário Mew fechando os icônicos 151!', bluffHint: 'Diga "não cai na pegadinha de esquecer do Mew!"' },
+  { id: 'np50', category: '💻 Games & Net', question: 'Quantas cartas vêm em um baralho tradicional de Uno?', answer: 108, unit: 'cartas', fact: 'Um baralho clássico de Uno tem exatamente 108 cartas!', bluffHint: 'Fale "eu sempre perco duas embaixo do sofá, mas novo vem certinho".' },
+  { id: 'np51', category: '💻 Games & Net', question: 'Quantas casas (quadrados) existem num tabuleiro de xadrez?', answer: 64, unit: 'casas', fact: 'São 8 × 8 = 64 casas alternadas entre claras e escuras.', bluffHint: 'Essa todo mundo sabe fazer conta, mas alguém sempre chuta errado no nervoso!' },
+  { id: 'np52', category: '💻 Games & Net', question: 'Quantos jogadores caem juntos numa partida clássica de Fortnite Battle Royale?', answer: 100, unit: 'jogadores', fact: '100 jogadores saltam do ônibus pra sobrar apenas 1 no final!', bluffHint: 'Mande um "sempre caio primeiro e fico vendo os outros".' },
+  { id: 'np53', category: '💻 Games & Net', question: 'Quantos caracteres tinha o limite original de um tweet clássico no Twitter?', answer: 140, unit: 'caracteres', fact: 'De 2006 a 2017 o limite era de exatamente 140 caracteres — inspirado em SMS!', bluffHint: 'Suspire nostálgico dizendo "na minha época a gente resumia textão".' },
+  { id: 'np54', category: '💻 Games & Net', question: 'Quantas cartas tem um baralho francês padrão (sem os coringas)?', answer: 52, unit: 'cartas', fact: 'São 4 naipes × 13 cartas = 52 cartas no total!', bluffHint: 'Fale com cara de mágico de restaurante.' },
+  { id: 'np55', category: '💻 Games & Net', question: 'Quantas peças existem no início de uma partida de xadrez (somando os dois lados)?', answer: 32, unit: 'peças', fact: 'São 16 peças brancas e 16 pretas = 32 peças!', bluffHint: 'Cuidado pra não confundir peças com casas!' },
+  { id: 'np56', category: '💻 Games & Net', question: 'Quantas pedras vêm em um jogo tradicional de dominó?', answer: 28, unit: 'pedras', fact: 'Do duplo-branco ao duplo-seis existem exatamente 28 pedras!', bluffHint: 'Bata na mesa como tio de calçada jogando dominó às 17h.' },
+  { id: 'np57', category: '💻 Games & Net', question: 'Quantas Esferas do Dragão é preciso reunir em Dragon Ball?', answer: 7, unit: 'esferas', fact: 'Juntar as 7 Esferas invoca o dragão Shenlong pra realizar um desejo!', bluffHint: 'Quem errar essa perde a carteira nerd na hora.' },
+  { id: 'np58', category: '💻 Games & Net', question: 'Quantas teclas de função (F1, F2...) existem num teclado padrão?', answer: 12, unit: 'teclas F', fact: 'De F1 até F12 — 12 teclas de função no topo do teclado!', bluffHint: 'Diga "eu só uso o F5 pra atualizar fofoca".' },
+  { id: 'np59', category: '💻 Games & Net', question: 'Quantos anos completos tem desde o lançamento de Minecraft (2009) até 2026?', answer: 17, unit: 'anos', fact: 'Minecraft nasceu em maio de 2009 — são 17 anos cavando bloco!', bluffHint: 'Faça a conta devagar pra não se embananar.' },
+  { id: 'np60', category: '💻 Games & Net', question: 'Quantos episódios tem a primeira temporada de "Round 6" (Squid Game)?', answer: 9, unit: 'episódios', fact: 'A 1ª temporada fenômeno da Netflix teve 9 episódios!', bluffHint: 'Solte "maratonei tudo de uma vez na madrugada".' },
+
+  // 🍿 EXTRAS: POP, BRASIL & CURIOSIDADES (12)
+  { id: 'np61', category: '🍿 Pop & TV', question: 'Quantos minutos dura o filme "Vingadores: Ultimato" (2019)?', answer: 181, unit: 'minutos', fact: 'São 3 horas e 1 minuto — exatamente 181 minutos de filme!', bluffHint: 'Fale "eu saí do cinema com dor nas costas mas chorei no final".' },
+  { id: 'np62', category: '🍿 Pop & TV', question: 'Quantos episódios tem a série "Breaking Bad" no total?', answer: 62, unit: 'episódios', fact: '5 temporadas somando 62 episódios considerados obra-prima da TV!', bluffHint: 'Diga "ninguém que começa para antes do fim".' },
+  { id: 'np63', category: '🍿 Pop & TV', question: 'Quantas temporadas teve a série clássica "Game of Thrones"?', answer: 8, unit: 'temporadas', fact: 'Foram 8 temporadas no total (e muita gente finge que a última não existiu!).', bluffHint: 'Suspire com trauma se alguém falar do final.' },
+  { id: 'np64', category: '🇧🇷 Brasil', question: 'Quantos metros de altura tem a estátua do Cristo Redentor sem o pedestal?', answer: 30, unit: 'metros', fact: 'A estátua sozinha tem 30 m; com o pedestal de 8 m vai para 38 m!', bluffHint: 'Cuidado com a pegadinha do pedestal!' },
+  { id: 'np65', category: '🇧🇷 Brasil', question: 'Quantos DDDs (códigos de área) existem aproximadamente no Brasil?', answer: 67, unit: 'DDDs', fact: 'O Brasil possui exatamente 67 códigos DDD ativos cobrindo todos os estados!', bluffHint: 'Fale "sei todos de cabeça porque já recebi spam de telemarketing de todos".' },
+  { id: 'np66', category: '🇧🇷 Brasil', question: 'Quantos minutos dura um jogo oficial de futebol sem contar os acréscimos?', answer: 90, unit: 'minutos', fact: 'Dois tempos de 45 minutos = 90 minutos regulamentares!', bluffHint: 'Se alguém soltar 91 na distração, já aperta LARPOU!' },
+  { id: 'np67', category: '🍕 Comida', question: 'Quantos minutos aproximadamente leva pra assar um pão de queijo congelado comum em forno médio?', answer: 25, unit: 'minutos', fact: 'Na maioria das embalagens fica entre 20 e 30 minutos (referência: 25 min)!', bluffHint: 'Diga "eu olho pela cor dourada, nunca pelo relógio".' },
+  { id: 'np68', category: '🍕 Comida', question: 'Quantas fatias vêm geralmente numa pizza grande tradicional brasileira?', answer: 8, unit: 'fatias', fact: 'A pizza grande padrão vem cortada em 8 fatias (a família costuma vir em 12).', bluffHint: 'Diga "pra mim sempre acaba rápido demais".' },
+  { id: 'np69', category: '🐾 Animais', question: 'Quantos anos pode viver em média um cachorro de porte médio?', answer: 13, unit: 'anos', fact: 'Em média entre 12 e 14 anos, variando conforme a raça e cuidados.', bluffHint: 'Fale com carinho de quem sempre teve cachorro.' },
+  { id: 'np70', category: '🌎 Mundo', question: 'Quantos dias tem um ano bissexto?', answer: 366, unit: 'dias', fact: 'Um dia extra em 29 de fevereiro leva o total para 366 dias!', bluffHint: 'Se o primeiro jogador soltar 365, você sorri e crava 366!' },
+  { id: 'np71', category: '🌎 Mundo', question: 'Quantos fusos horários diferentes existem oficialmente no Brasil?', answer: 4, unit: 'fusos', fact: 'O Brasil tem 4 fusos horários oficiais (Fernando de Noronha, Brasília, Amazonas e Acre).', bluffHint: 'Diga "nunca esqueço do Acre por causa do meme!"' },
+  { id: 'np72', category: '🌎 Mundo', question: 'Quantos planetas existem oficialmente no Sistema Solar?', answer: 8, unit: 'planetas', fact: 'Desde 2006 Plutão virou planeta-anão, deixando 8 planetas oficiais!', bluffHint: 'Quem colocar 9 já toma um LARPOU nostálgico!' }
+];
+
+export const PATO_CATEGORIES = [
+  '🇧🇷 Brasil',
+  '🍿 Pop & TV',
+  '💻 Games & Net',
+  '🍕 Comida',
+  '🐾 Animais',
+  '⚽ Esportes',
+  '🌎 Mundo'
 ];
 

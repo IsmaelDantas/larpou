@@ -3,8 +3,11 @@ import {
   CARDS,
   PLOT_TWISTS,
   TABLE_QUESTIONS,
+  POSER_DECKS,
+  POSER_DEBATE_QUESTIONS,
   POSER_TOPICS,
   PATO_CARDS,
+  PATO_CATEGORIES,
   LARPER_MANUAL,
   loadCustomCards,
   saveCustomCard,
@@ -16,6 +19,7 @@ import { renderQrSvg } from './qrcode.js';
 
 const PLAYER_EMOJIS = ['🎭', '🕵️', '🦊', '😎', '🤡', '🦅', '🐸', '🦁', '🐙', '🦄', '🐼', '⚡'];
 const DEFAULT_DECKS = ['pop', 'shitpost', 'nichos', 'faria_lima', 'cult', 'ostentacao', 'caos', 'boteco'];
+const DEFAULT_POSER_DECKS = Object.keys(POSER_DECKS);
 const PLAYERS_STORAGE_KEY = 'larpou_players';
 const PROFILE_STORAGE_KEY = 'larpou_profile';
 const THEME_STORAGE_KEY = 'larpou_theme';
@@ -140,6 +144,9 @@ const state = {
   joinCodeInput: initialRoomParam,
 
   selectedDecks: [...DEFAULT_DECKS],
+  selectedPoserDecks: [...DEFAULT_POSER_DECKS],
+  selectedPatoCats: [...PATO_CATEGORIES],
+  poserLarperCount: 1,
   roundDuration: 90,
   customCards: loadCustomCards(),
 
@@ -156,6 +163,7 @@ const state = {
   currentLarperIndex: 0,
   secretLockedOpen: false,
   usedJargons: [],
+  usedPoserJargons: [],
   timerLeft: 90,
   timerRunning: false,
   currentQuestion: '',
@@ -167,8 +175,10 @@ const state = {
   larperBonusAwarded: true,
   m2Topic: null,
   m2LarperIndex: 0,
+  m2LarperIndices: [],
   m2PeekIndex: 0,
   m2VotedIndex: null,
+  m2Question: '',
   // Local Mode 4 (Nem a Pato)
   patoCard: null,
   patoCurrentBid: 0,
@@ -193,6 +203,9 @@ const state = {
     phase: 'lobby', // lobby | playing | reveal | m2_playing | m2_reveal | m3_prep | m3_playing | m3_result | pato_playing | pato_reveal | podium
     mode: 'discover',
     selectedDecks: [...DEFAULT_DECKS],
+    selectedPoserDecks: [...DEFAULT_POSER_DECKS],
+    selectedPatoCats: [...PATO_CATEGORIES],
+    poserLarperCount: 1,
     roundDuration: 90,
     roundNumber: 0,
     turnIndex: 0,
@@ -211,10 +224,13 @@ const state = {
     missionDone: false,
     brokeCharacter: false,
     m2Category: '',
+    m2Question: '',
     m2Votes: {},
     m2RevealedTopic: '',
+    m2LarperIds: [],
     m2Caught: false,
     m2AccusedName: '',
+    m2VoteBreakdown: [],
     m3PublicCard: null,
     m3Survived: false,
     m3BustedBy: '',
@@ -243,6 +259,7 @@ const state = {
   hostActiveCard: null,
   hostTwistHistory: [],
   hostM2LarperId: null,
+  hostM2LarperIds: [],
   hostM2Topic: null,
   hostM2Roles: {},
   hostPatoCard: null,
@@ -328,19 +345,73 @@ function pickRandomTwist() {
   state.usedTwistIndices.push(idx);
   return PLOT_TWISTS[idx];
 }
-function pickNextPoserTopic() {
-  let rem = POSER_TOPICS.filter((t) => !state.usedPoserIds.includes(t.id));
-  if (!rem.length) { state.usedPoserIds = []; rem = POSER_TOPICS; }
+function getAvailablePoserTopics(deckList = state.selectedPoserDecks) {
+  const f = POSER_TOPICS.filter((t) => deckList.includes(t.deck));
+  return f.length > 0 ? f : POSER_TOPICS;
+}
+function pickNextPoserTopic(deckList = state.selectedPoserDecks) {
+  const pool = getAvailablePoserTopics(deckList);
+  let rem = pool.filter((t) => !state.usedPoserIds.includes(t.id));
+  if (!rem.length) { state.usedPoserIds = []; rem = pool; }
   const t = rem[Math.floor(Math.random() * rem.length)];
   state.usedPoserIds.push(t.id);
   return t;
 }
-function pickNextPatoCard() {
-  let rem = PATO_CARDS.filter((c) => !state.usedPatoIds.includes(c.id));
-  if (!rem.length) { state.usedPatoIds = []; rem = PATO_CARDS; }
+function pickPoserQuestion(topic, currentQ = '') {
+  const combined = [...(topic?.debateQuestions || []), ...POSER_DEBATE_QUESTIONS];
+  const filtered = combined.filter((q) => q !== currentQ);
+  const src = filtered.length ? filtered : combined;
+  return src[Math.floor(Math.random() * src.length)];
+}
+function getAvailablePatoCards(catList = state.selectedPatoCats) {
+  const f = PATO_CARDS.filter((c) => catList.includes(c.category));
+  return f.length > 0 ? f : PATO_CARDS;
+}
+function pickNextPatoCard(catList = state.selectedPatoCats) {
+  const pool = getAvailablePatoCards(catList);
+  let rem = pool.filter((c) => !state.usedPatoIds.includes(c.id));
+  if (!rem.length) { state.usedPatoIds = []; rem = pool; }
   const c = rem[Math.floor(Math.random() * rem.length)];
   state.usedPatoIds.push(c.id);
   return c;
+}
+function renderPoserDeckGrid(selectedPoserDecks) {
+  const counts = {};
+  Object.keys(POSER_DECKS).forEach((id) => (counts[id] = 0));
+  POSER_TOPICS.forEach((t) => { counts[t.deck] = (counts[t.deck] || 0) + 1; });
+  return `
+    <div class="preset-row">
+      <button type="button" class="btn btn-sm" data-ppreset="all">Todos (${POSER_TOPICS.length})</button>
+      <button type="button" class="btn btn-sm btn-yellow" data-ppreset="viral">🍿💀 Pop & Shitpost</button>
+    </div>
+    <div class="deck-grid">
+      ${Object.values(POSER_DECKS).map((d) => {
+        const sel = selectedPoserDecks.includes(d.id);
+        return `
+          <button type="button" class="deck-pill ${sel ? 'selected' : ''}" data-pdeck="${d.id}">
+            <div class="deck-pill-top">
+              <span>${d.emoji} ${escapeHtml(d.shortName)}</span>
+              <span class="deck-count">${sel ? '✓ ' : ''}${counts[d.id] || 0}</span>
+            </div>
+            <div style="font-size:0.71rem; color:var(--muted);">${escapeHtml(d.description)}</div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+function renderPatoCatGrid(selectedCats) {
+  const counts = {};
+  PATO_CATEGORIES.forEach((cat) => (counts[cat] = 0));
+  PATO_CARDS.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
+  return `
+    <div class="chips-wrap">
+      ${PATO_CATEGORIES.map((cat) => {
+        const sel = selectedCats.includes(cat);
+        return `<button type="button" class="jargon-chip ${sel ? 'used' : ''}" style="${sel ? 'text-decoration:none;' : ''}" data-patocat="${escapeHtml(cat)}">${sel ? '✓ ' : ''}${escapeHtml(cat)} (${counts[cat] || 0})</button>`;
+      }).join('')}
+    </div>
+  `;
 }
 
 function getSiteShareUrl() {
@@ -737,7 +808,7 @@ function leaveRoom(goHome = true) {
 function broadcastOnlineState(bumpRev = true) {
   if (!state.isHost || !state.inRoom) return;
   if (bumpRev) state.online.rev += 1;
-  if (['playing', 'm3_playing'].includes(state.online.phase) && state.hostTimerEndsAt > 0) {
+  if (['playing', 'm2_playing', 'm3_playing'].includes(state.online.phase) && state.hostTimerEndsAt > 0) {
     state.online.timerRemainingMs = Math.max(0, state.hostTimerEndsAt - Date.now());
   }
   roomClient.publishPublic({ type: 'STATE', online: state.online });
@@ -784,6 +855,9 @@ function createOnlineRoom() {
     phase: 'lobby',
     mode: state.mode,
     selectedDecks: [...state.selectedDecks],
+    selectedPoserDecks: [...state.selectedPoserDecks],
+    selectedPatoCats: [...state.selectedPatoCats],
+    poserLarperCount: 1,
     roundDuration: state.roundDuration,
     roundNumber: 0,
     turnIndex: 0,
@@ -791,7 +865,7 @@ function createOnlineRoom() {
     larperId: null, topic: '', question: '', timerRemainingMs: 0,
     twistsCount: 0, guessAuthors: [], revealedCard: null, revealedGuesses: [], revealedTwists: [],
     selectedGuessers: [], larperBonusAwarded: true, missionDone: false, brokeCharacter: false,
-    m2Category: '', m2Votes: {}, m2RevealedTopic: '', m2Caught: false, m2AccusedName: '',
+    m2Category: '', m2Question: '', m2Votes: {}, m2RevealedTopic: '', m2LarperIds: [], m2Caught: false, m2AccusedName: '', m2VoteBreakdown: [],
     m3PublicCard: null, m3Survived: false, m3BustedBy: '',
     patoCategory: '', patoQuestion: '', patoUnit: '', patoBluffHint: '', patoCurrentBid: 0,
     patoLastBidderId: null, patoTurnId: null, patoHistory: [], patoReveal: null
@@ -926,6 +1000,13 @@ roomClient.onMessage(({ channel, data }) => {
       return;
     }
 
+    if (data.type === 'M2_NEXT_Q' && o.phase === 'm2_playing') {
+      o.m2Question = pickPoserQuestion(state.hostM2Topic, o.m2Question);
+      broadcastOnlineState(true);
+      patchOnlineM2Play();
+      return;
+    }
+
     if (data.type === 'M2_VOTE' && o.phase === 'm2_playing') {
       o.m2Votes[data.voterId] = data.targetId;
       broadcastOnlineState(true);
@@ -982,8 +1063,10 @@ roomClient.onMessage(({ channel, data }) => {
         state.myGuessText = '';
         state.myPatoBidDraft = '';
         state.usedJargons = [];
+        state.usedPoserJargons = [];
         state.privateTwists = [];
         if (inc.larperId !== state.profile.id) state.privateCard = null;
+        if (state.privateRole && state.privateRole.roundNumber !== inc.roundNumber) state.privateRole = null;
       }
 
       if (inc.phase === 'reveal' && prevPhase !== 'reveal') {
@@ -1034,6 +1117,9 @@ roomClient.onMessage(({ channel, data }) => {
       return;
     }
     if (data.type === 'SECRET_ROLE' && data.role) {
+      if (!state.privateRole || state.privateRole.roundNumber !== data.role.roundNumber) {
+        state.usedPoserJargons = [];
+      }
       state.privateRole = data.role;
       soundEngine.playReveal();
       renderOnlineScreen(true);
@@ -1149,24 +1235,52 @@ function hostCommitM1Scores(goPodium = false) {
 function hostStartM2Round() {
   const o = state.online;
   o.roundNumber += 1;
-  const topic = pickNextPoserTopic();
-  const larper = o.players[Math.floor(Math.random() * o.players.length)];
+  const topic = pickNextPoserTopic(o.selectedPoserDecks);
+  const larperCount = o.players.length >= 5 && o.poserLarperCount === 2 ? 2 : 1;
+  const shuffledIds = [...o.players].sort(() => Math.random() - 0.5).map((p) => p.id);
+  const larperIds = shuffledIds.slice(0, larperCount);
+
   state.hostM2Topic = topic;
-  state.hostM2LarperId = larper.id;
+  state.hostM2LarperId = larperIds[0];
+  state.hostM2LarperIds = larperIds;
   state.hostM2Roles = {};
+  state.usedPoserJargons = [];
+  state.hostAutoTimerDone = false;
+  state.hostTimerEndsAt = Date.now() + 90000;
+  state.localTimerEndsAt = state.hostTimerEndsAt;
+
   o.phase = 'm2_playing';
   o.larperId = null;
   o.m2Category = topic.category;
+  o.m2Question = pickPoserQuestion(topic);
+  o.timerRemainingMs = 90000;
   o.m2Votes = {};
   o.m2RevealedTopic = '';
+  o.m2LarperIds = [];
   o.m2Caught = false;
   o.m2AccusedName = '';
+  o.m2VoteBreakdown = [];
 
   broadcastOnlineState(true);
   o.players.forEach((p) => {
-    const role = p.id === larper.id
-      ? { isLarper: true, category: topic.category, tips: topic.larperSurvivalTips }
-      : { isLarper: false, topic: topic.topic, category: topic.category, tips: topic.expertTips };
+    const isLarper = larperIds.includes(p.id);
+    const role = isLarper
+      ? {
+          roundNumber: o.roundNumber,
+          isLarper: true,
+          category: topic.category,
+          tips: topic.larperSurvivalTips,
+          jargons: topic.larperJargons || ['equilíbrio', 'depende', 'ritual'],
+          larperCount
+        }
+      : {
+          roundNumber: o.roundNumber,
+          isLarper: false,
+          topic: topic.topic,
+          category: topic.category,
+          tips: topic.expertTips,
+          larperCount
+        };
     state.hostM2Roles[p.id] = role;
     if (p.id === state.profile.id) { state.privateRole = role; soundEngine.playReveal(); }
     else roomClient.publishPrivate(p.id, { type: 'SECRET_ROLE', role });
@@ -1176,20 +1290,44 @@ function hostStartM2Round() {
 
 function hostRevealM2() {
   const o = state.online;
+  const larperIds = state.hostM2LarperIds?.length ? state.hostM2LarperIds : [state.hostM2LarperId];
   const counts = {};
   Object.values(o.m2Votes).forEach((tid) => { counts[tid] = (counts[tid] || 0) + 1; });
   let accusedId = o.players[0]?.id, maxVotes = -1;
   for (const [tid, cnt] of Object.entries(counts)) { if (cnt > maxVotes) { maxVotes = cnt; accusedId = tid; } }
-  const caught = accusedId === state.hostM2LarperId;
+  const caught = larperIds.includes(accusedId);
   const accused = o.players.find((p) => p.id === accusedId);
-  const larper = o.players.find((p) => p.id === state.hostM2LarperId);
-  if (caught) o.players.forEach((p) => { if (p.id !== state.hostM2LarperId) { p.score += 1; p.guesses += 1; } else p.breaks += 1; });
-  else if (larper) { larper.score += 3; larper.larpWins += 1; }
+
+  const breakdown = Object.entries(o.m2Votes).map(([voterId, targetId]) => {
+    const v = o.players.find((p) => p.id === voterId);
+    const t = o.players.find((p) => p.id === targetId);
+    return {
+      voter: v ? `${v.emoji} ${v.name}` : '?',
+      target: t ? `${t.emoji} ${t.name}` : '?',
+      hit: larperIds.includes(targetId)
+    };
+  });
+
+  if (caught) {
+    o.players.forEach((p) => {
+      if (!larperIds.includes(p.id)) { p.score += 1; p.guesses += 1; }
+      else p.breaks += 1;
+    });
+  } else {
+    larperIds.forEach((lid) => {
+      const lp = o.players.find((p) => p.id === lid);
+      if (lp) { lp.score += 3; lp.larpWins += 1; }
+    });
+  }
+
+  state.hostTimerEndsAt = 0;
   o.phase = 'm2_reveal';
-  o.larperId = state.hostM2LarperId;
+  o.larperId = larperIds[0];
+  o.m2LarperIds = larperIds;
   o.m2RevealedTopic = state.hostM2Topic.topic;
   o.m2Caught = caught;
   o.m2AccusedName = accused ? accused.name : 'alguém';
+  o.m2VoteBreakdown = breakdown;
   soundEngine.playSiren(); triggerShake(); flashStamp(caught ? 'POSER PEGO!' : 'ESCAPOU!', caught ? 'mint' : 'crimson', 1100);
   broadcastOnlineState(true);
   renderOnlineScreen(true);
@@ -1241,7 +1379,7 @@ function hostFinishM3(survived, bustedBy = '') {
 function hostStartPatoRound() {
   const o = state.online;
   o.roundNumber += 1;
-  const card = pickNextPatoCard();
+  const card = pickNextPatoCard(o.selectedPatoCats);
   const starter = o.players[o.turnIndex % o.players.length];
   o.turnIndex += 1;
   state.hostPatoCard = card;
@@ -1501,10 +1639,25 @@ function renderLocalSetupMarkup(canStartLocal) {
       ${renderDeckGrid(state.selectedDecks, true)}
     </section>` : ''}
 
+    ${state.mode === 'poser' ? `
+    <section class="panel stack-sm">
+      <div class="panel-header"><span class="section-label">3. Temas do Acha o Poser</span><span class="badge">${getAvailablePoserTopics(state.selectedPoserDecks).length} temas</span></div>
+      ${renderPoserDeckGrid(state.selectedPoserDecks)}
+      ${state.players.length >= 5 ? `
+      <div class="dossier-block">
+        <div class="section-label" style="margin-bottom:6px;">QUANTOS LARPERS?</div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn ${state.poserLarperCount === 1 ? 'active' : ''}" data-lcnt="1">1 Larper</button>
+          <button type="button" class="seg-btn ${state.poserLarperCount === 2 ? 'active' : ''}" data-lcnt="2">2 Larpers (Caos!)</button>
+        </div>
+      </div>` : ''}
+    </section>` : ''}
+
     ${state.mode === 'pato' ? `
-    <section class="panel panel-yellow">
-      <div class="section-label">🦆 ${PATO_CARDS.length} FATOS REAIS PRONTOS</div>
-      <div style="font-size:0.84rem; font-weight:600; margin-top:4px;">Brasil, Pop & TV, Comida, Animais, Esportes e Mundo — cada chute precisa ser maior que o anterior até alguém gritar <strong>LARPOU!</strong></div>
+    <section class="panel panel-yellow stack-sm">
+      <div class="panel-header"><span class="section-label">🦆 Categorias Nem a Pato!</span><span class="badge badge-dark">${getAvailablePatoCards(state.selectedPatoCats).length} fatos</span></div>
+      ${renderPatoCatGrid(state.selectedPatoCats)}
+      <div style="font-size:0.8rem; font-weight:600;">Cada chute precisa ser maior até alguém gritar <strong>LARPOU!</strong> (+1 / -1 pt).</div>
     </section>` : ''}
 
     ${state.mode === 'discover' ? `
@@ -1535,6 +1688,34 @@ function bindLocalSetup() {
       const id = btn.dataset.deck;
       if (state.selectedDecks.includes(id)) { if (state.selectedDecks.length === 1) return; state.selectedDecks = state.selectedDecks.filter((d) => d !== id); }
       else state.selectedDecks.push(id);
+      renderHome();
+    });
+  });
+  appEl.querySelectorAll('[data-ppreset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundEngine.playTap();
+      state.selectedPoserDecks = btn.dataset.ppreset === 'viral' ? ['pop_net', 'cult_trend'] : [...DEFAULT_POSER_DECKS];
+      renderHome();
+    });
+  });
+  appEl.querySelectorAll('[data-pdeck]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundEngine.playTap();
+      const id = btn.dataset.pdeck;
+      if (state.selectedPoserDecks.includes(id)) { if (state.selectedPoserDecks.length === 1) return; state.selectedPoserDecks = state.selectedPoserDecks.filter((d) => d !== id); }
+      else state.selectedPoserDecks.push(id);
+      renderHome();
+    });
+  });
+  appEl.querySelectorAll('[data-lcnt]').forEach((btn) => {
+    btn.addEventListener('click', () => { soundEngine.playTap(); state.poserLarperCount = Number(btn.dataset.lcnt); renderHome(); });
+  });
+  appEl.querySelectorAll('[data-patocat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundEngine.playTap();
+      const cat = btn.dataset.patocat;
+      if (state.selectedPatoCats.includes(cat)) { if (state.selectedPatoCats.length === 1) return; state.selectedPatoCats = state.selectedPatoCats.filter((c) => c !== cat); }
+      else state.selectedPatoCats.push(cat);
       renderHome();
     });
   });
@@ -1625,6 +1806,14 @@ function buildOnlineLobbyPlayersHtml() {
 
 function patchOnlineLobby() {
   const o = state.online;
+  if (state.isHost && o.mode === 'poser') {
+    const hasToggle = Boolean(document.querySelector('[data-olcnt]'));
+    const shouldHaveToggle = o.players.length >= 5;
+    if (hasToggle !== shouldHaveToggle) {
+      renderOnlineLobby();
+      return;
+    }
+  }
   const cnt = document.getElementById('lobby-player-count');
   const list = document.getElementById('lobby-player-list');
   if (cnt) cnt.textContent = `JOGADORES NA SALA (${o.players.length})`;
@@ -1693,10 +1882,25 @@ function renderOnlineLobby() {
         ${renderDeckGrid(o.selectedDecks, true)}
       </section>` : ''}
 
+      ${o.mode === 'poser' ? `
+      <section class="panel stack-sm">
+        <div class="panel-header"><span class="section-label">TEMAS DO ACHA O POSER</span><span class="badge">${getAvailablePoserTopics(o.selectedPoserDecks).length} temas</span></div>
+        ${renderPoserDeckGrid(o.selectedPoserDecks)}
+        ${o.players.length >= 5 ? `
+        <div class="dossier-block">
+          <div class="section-label" style="margin-bottom:6px;">QUANTOS LARPERS?</div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn ${o.poserLarperCount === 1 ? 'active' : ''}" data-olcnt="1">1 Larper</button>
+            <button type="button" class="seg-btn ${o.poserLarperCount === 2 ? 'active' : ''}" data-olcnt="2">2 Larpers (Caos!)</button>
+          </div>
+        </div>` : ''}
+      </section>` : ''}
+
       ${o.mode === 'pato' ? `
-      <section class="panel panel-yellow">
-        <div class="section-label">🦆 ${PATO_CARDS.length} FATOS REAIS</div>
-        <div style="font-size:0.82rem; font-weight:600; margin-top:4px;">Cada jogador sobe o palpite numérico até alguém gritar <strong>LARPOU!</strong> (+1 se era larp, -1 se era verdade).</div>
+      <section class="panel panel-yellow stack-sm">
+        <div class="panel-header"><span class="section-label">🦆 CATEGORIAS NEM A PATO!</span><span class="badge badge-dark">${getAvailablePatoCards(o.selectedPatoCats).length} fatos</span></div>
+        ${renderPatoCatGrid(o.selectedPatoCats)}
+        <div style="font-size:0.8rem; font-weight:600;">Cada jogador sobe o palpite até alguém gritar <strong>LARPOU!</strong> (+1 / -1 pt).</div>
       </section>` : ''}
 
       ${o.mode === 'discover' ? `
@@ -1737,23 +1941,57 @@ function renderOnlineLobby() {
 
   if (state.isHost) {
     appEl.querySelectorAll('[data-omode]').forEach((btn) => {
-      btn.addEventListener('click', () => { soundEngine.playTap(); o.mode = btn.dataset.omode; broadcastOnlineState(true); renderOnlineScreen(true); });
+      btn.addEventListener('click', () => { soundEngine.playTap(); state.online.mode = btn.dataset.omode; broadcastOnlineState(true); renderOnlineScreen(true); });
     });
     appEl.querySelectorAll('[data-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => { soundEngine.playTap(); o.selectedDecks = applyDeckPreset(btn.dataset.preset); broadcastOnlineState(true); renderOnlineScreen(true); });
+      btn.addEventListener('click', () => { soundEngine.playTap(); state.online.selectedDecks = applyDeckPreset(btn.dataset.preset); broadcastOnlineState(true); renderOnlineScreen(true); });
     });
     appEl.querySelectorAll('[data-deck]').forEach((btn) => {
       btn.addEventListener('click', () => {
         soundEngine.playTap();
         const id = btn.dataset.deck;
-        if (o.selectedDecks.includes(id)) { if (o.selectedDecks.length === 1) return; o.selectedDecks = o.selectedDecks.filter((d) => d !== id); }
-        else o.selectedDecks.push(id);
+        const cur = state.online.selectedDecks;
+        if (cur.includes(id)) { if (cur.length === 1) return; state.online.selectedDecks = cur.filter((d) => d !== id); }
+        else state.online.selectedDecks.push(id);
+        broadcastOnlineState(true);
+        renderOnlineScreen(true);
+      });
+    });
+    appEl.querySelectorAll('[data-ppreset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.playTap();
+        state.online.selectedPoserDecks = btn.dataset.ppreset === 'viral' ? ['pop_net', 'cult_trend'] : [...DEFAULT_POSER_DECKS];
+        broadcastOnlineState(true);
+        renderOnlineScreen(true);
+      });
+    });
+    appEl.querySelectorAll('[data-pdeck]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.playTap();
+        const id = btn.dataset.pdeck;
+        const cur = state.online.selectedPoserDecks;
+        if (cur.includes(id)) { if (cur.length === 1) return; state.online.selectedPoserDecks = cur.filter((d) => d !== id); }
+        else state.online.selectedPoserDecks.push(id);
+        broadcastOnlineState(true);
+        renderOnlineScreen(true);
+      });
+    });
+    appEl.querySelectorAll('[data-olcnt]').forEach((btn) => {
+      btn.addEventListener('click', () => { soundEngine.playTap(); state.online.poserLarperCount = Number(btn.dataset.olcnt); broadcastOnlineState(true); renderOnlineScreen(true); });
+    });
+    appEl.querySelectorAll('[data-patocat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundEngine.playTap();
+        const cat = btn.dataset.patocat;
+        const cur = state.online.selectedPatoCats;
+        if (cur.includes(cat)) { if (cur.length === 1) return; state.online.selectedPatoCats = cur.filter((c) => c !== cat); }
+        else state.online.selectedPatoCats.push(cat);
         broadcastOnlineState(true);
         renderOnlineScreen(true);
       });
     });
     appEl.querySelectorAll('[data-odur]').forEach((btn) => {
-      btn.addEventListener('click', () => { soundEngine.playTap(); o.roundDuration = Number(btn.dataset.odur); broadcastOnlineState(true); renderOnlineScreen(true); });
+      btn.addEventListener('click', () => { soundEngine.playTap(); state.online.roundDuration = Number(btn.dataset.odur); broadcastOnlineState(true); renderOnlineScreen(true); });
     });
     document.getElementById('btn-online-start').addEventListener('click', hostStartMatch);
   }
@@ -1845,18 +2083,19 @@ function renderOnlineM1Play() {
   }
 
   onlineUiTimer = setInterval(() => {
+    const cur = state.online;
     const left = Math.max(0, Math.ceil((state.localTimerEndsAt - Date.now()) / 1000));
     const tv = document.getElementById('otimer');
     const tb = document.getElementById('obar');
     if (tv) { tv.textContent = formatTime(left); tv.classList.toggle('urgent', left <= 10 && left > 0); }
     if (tb) {
-      const p = Math.max(0, Math.min(100, (left / o.roundDuration) * 100));
+      const p = Math.max(0, Math.min(100, (left / cur.roundDuration) * 100));
       tb.style.width = `${p}%`;
       tb.classList.remove('warn', 'danger');
       if (p < 20) tb.classList.add('danger'); else if (p < 45) tb.classList.add('warn');
     }
-    if (state.isHost && o.phase === 'playing') {
-      if (!state.hostAutoTwistFired && left <= Math.floor(o.roundDuration / 2) && left > 0) {
+    if (state.isHost && cur.phase === 'playing') {
+      if (!state.hostAutoTwistFired && left <= Math.floor(cur.roundDuration / 2) && left > 0) {
         state.hostAutoTwistFired = true; hostTriggerTwist('Sistema');
       }
       if (!state.hostAutoTimerDone && left === 0) {
@@ -1871,7 +2110,7 @@ function renderOnlineM1Play() {
   if (!amLarper) {
     document.getElementById('o-next-q').addEventListener('click', () => {
       soundEngine.playTap();
-      if (state.isHost) { o.question = pickRandomQuestion(); broadcastOnlineState(true); patchOnlineM1Play(); }
+      if (state.isHost) { state.online.question = pickRandomQuestion(); broadcastOnlineState(true); patchOnlineM1Play(); }
       else roomClient.publishAction({ type: 'NEXT_QUESTION' });
     });
 
@@ -1888,7 +2127,7 @@ function renderOnlineM1Play() {
       if (state.isHost) {
         state.hostAllGuesses = state.hostAllGuesses.filter((g) => g.playerId !== state.profile.id);
         state.hostAllGuesses.push({ playerId: state.profile.id, name: state.profile.name, emoji: state.profile.emoji, text });
-        o.guessAuthors = state.hostAllGuesses.map((g) => g.playerId);
+        state.online.guessAuthors = state.hostAllGuesses.map((g) => g.playerId);
         broadcastOnlineState(true);
       } else {
         roomClient.publishAction({ type: 'SUBMIT_GUESS', playerId: state.profile.id, text });
@@ -1909,8 +2148,9 @@ function renderOnlineM1Play() {
         const btn = document.getElementById('o-send-twist');
         if (!btn) return;
         if (rem <= 0) {
+          const curLarper = state.online.players.find((p) => p.id === state.online.larperId);
           btn.disabled = false;
-          btn.textContent = `⚡ Mandar Plot Twist secreto pro ${larper.name}!`;
+          btn.textContent = `⚡ Mandar Plot Twist secreto pro ${curLarper?.name || larper.name}!`;
           clearInterval(twistCooldownInterval); twistCooldownInterval = null;
         } else {
           btn.disabled = true;
@@ -1968,11 +2208,11 @@ function renderOnlineM1Reveal() {
   bindHeaderSync();
   if (state.isHost) {
     appEl.querySelectorAll('[data-og]').forEach((btn) => {
-      btn.addEventListener('click', () => { soundEngine.playTap(); const pid = btn.dataset.og; o.selectedGuessers = o.selectedGuessers.includes(pid) ? o.selectedGuessers.filter((x) => x !== pid) : [...o.selectedGuessers, pid]; broadcastOnlineState(true); renderOnlineScreen(true); });
+      btn.addEventListener('click', () => { soundEngine.playTap(); const cur = state.online; const pid = btn.dataset.og; cur.selectedGuessers = cur.selectedGuessers.includes(pid) ? cur.selectedGuessers.filter((x) => x !== pid) : [...cur.selectedGuessers, pid]; broadcastOnlineState(true); renderOnlineScreen(true); });
     });
-    document.getElementById('o-tog-lp').addEventListener('click', () => { soundEngine.playTap(); o.larperBonusAwarded = !o.larperBonusAwarded; broadcastOnlineState(true); renderOnlineScreen(true); });
-    document.getElementById('o-tog-ms').addEventListener('click', () => { o.missionDone = !o.missionDone; if (o.missionDone) soundEngine.playClap(); broadcastOnlineState(true); renderOnlineScreen(true); });
-    document.getElementById('o-tog-br').addEventListener('click', () => { o.brokeCharacter = !o.brokeCharacter; if (o.brokeCharacter) soundEngine.playTrombone(); broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('o-tog-lp').addEventListener('click', () => { soundEngine.playTap(); state.online.larperBonusAwarded = !state.online.larperBonusAwarded; broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('o-tog-ms').addEventListener('click', () => { state.online.missionDone = !state.online.missionDone; if (state.online.missionDone) soundEngine.playClap(); broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('o-tog-br').addEventListener('click', () => { state.online.brokeCharacter = !state.online.brokeCharacter; if (state.online.brokeCharacter) soundEngine.playTrombone(); broadcastOnlineState(true); renderOnlineScreen(true); });
     document.getElementById('o-next-r').addEventListener('click', () => hostCommitM1Scores(false));
     document.getElementById('o-end-g').addEventListener('click', () => hostCommitM1Scores(true));
   }
@@ -1982,6 +2222,8 @@ function patchOnlineM2Play() {
   const o = state.online;
   const cnt = document.getElementById('m2-votes-count');
   if (cnt) cnt.textContent = `${Object.keys(o.m2Votes).length}/${o.players.length} votos`;
+  const qEl = document.getElementById('m2-q-text');
+  if (qEl && o.m2Question) qEl.textContent = `"${o.m2Question}"`;
   const myVote = o.m2Votes[state.profile.id];
   appEl.querySelectorAll('[data-ov]').forEach((b) => b.classList.toggle('selected', b.dataset.ov === myVote));
 }
@@ -1990,21 +2232,65 @@ function renderOnlineM2Play() {
   const o = state.online;
   const r = state.privateRole;
   const myVote = o.m2Votes[state.profile.id];
+  const totalSec = 90;
+  const remSec = state.localTimerEndsAt > 0 ? Math.max(0, Math.ceil((state.localTimerEndsAt - Date.now()) / 1000)) : totalSec;
+  const pct = Math.max(0, Math.min(100, (remSec / totalSec) * 100));
+  const jargons = r?.jargons || [];
+  const jargonsHtml = jargons.map((j, idx) => {
+    const used = state.usedPoserJargons.includes(idx);
+    return `<button type="button" class="jargon-chip ${used ? 'used' : ''}" data-opjargon="${idx}">${used ? '✓ ' : ''}${escapeHtml(j)}</button>`;
+  }).join('');
+
   appEl.innerHTML = `
     <div class="screen">
       ${renderOnlineHeader()}
+      <section class="panel">
+        <div class="timer-card">
+          <div>
+            <div class="section-label">DEBATE DOS SUSPEITOS</div>
+            <div id="m2-timer" class="timer-value ${remSec <= 10 ? 'urgent' : ''}">${formatTime(remSec)}</div>
+          </div>
+          <span class="badge ${r?.larperCount === 2 ? 'badge-crimson' : 'badge-dark'}">${r?.larperCount === 2 ? '2 Larpers!' : '1 Larper'}</span>
+        </div>
+        <div class="timer-bar-track"><div id="m2-bar" class="timer-bar-fill ${pct < 20 ? 'danger' : pct < 45 ? 'warn' : ''}" style="width:${pct}%"></div></div>
+      </section>
+
       <section class="panel ${r?.isLarper ? 'panel-crimson' : 'panel-mint'}">
         ${r ? (r.isLarper ? `
-          <span class="badge badge-crimson">🎭 VOCÊ É O LARPER!</span>
+          <div class="row-between">
+            <span class="badge badge-crimson">🎭 VOCÊ É ${r.larperCount === 2 ? 'UM DOS LARPERS!' : 'O LARPER!'}</span>
+            ${r.larperCount === 2 ? `<span class="badge badge-dark">2 Posers na mesa</span>` : ''}
+          </div>
           <div class="persona-title" style="margin-top:6px;">Finja ser especialista!</div>
           <div style="font-size:0.88rem;">Categoria: <strong>${escapeHtml(r.category)}</strong></div>
-          <div class="tips-box"><div class="tips-box-title">💡 Dicas pra não rodar</div>${r.tips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}</div>
+          <div class="tips-box">
+            <div class="tips-box-title">💡 Dicas pra não rodar</div>
+            ${r.tips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}
+            ${jargons.length ? `
+            <div class="tip-row">
+              <strong>Jargões camuflagem (toque pra riscar):</strong>
+              <div class="chips-wrap mt-1">${jargonsHtml}</div>
+            </div>` : ''}
+          </div>
         ` : `
-          <span class="badge badge-mint">✅ VOCÊ É ESPECIALISTA</span>
+          <div class="row-between">
+            <span class="badge badge-mint">✅ VOCÊ É ESPECIALISTA</span>
+            ${r.larperCount === 2 ? `<span class="badge badge-crimson">2 Posers escondidos!</span>` : ''}
+          </div>
           <div class="persona-title" style="color:var(--ink);">${escapeHtml(r.topic)}</div>
           <div class="tips-box"><div class="tips-box-title">🎯 Como testar os outros</div>${r.tips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}</div>
         `) : `<div class="text-muted text-center">Recebendo seu papel secreto...</div>`}
       </section>
+
+      ${o.m2Question ? `
+      <section class="panel panel-yellow">
+        <div class="row-between">
+          <span class="section-label">🔎 PERGUNTA PRA APERTAR OS SUSPEITOS</span>
+          <button type="button" id="m2-next-q" class="btn btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.74rem;">🎲 Outra</button>
+        </div>
+        <div id="m2-q-text" style="font-weight:800; font-size:0.98rem; margin-top:4px;">"${escapeHtml(o.m2Question)}"</div>
+      </section>` : ''}
+
       ${renderSoundboard()}
       <section class="panel stack-sm">
         <div class="row-between"><span class="section-label">VOTE NO LARPER</span><span id="m2-votes-count" class="badge">${Object.keys(o.m2Votes).length}/${o.players.length} votos</span></div>
@@ -2015,14 +2301,64 @@ function renderOnlineM2Play() {
   `;
   bindHeaderSync();
   bindSoundboard(true);
+
+  appEl.querySelectorAll('[data-opjargon]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      soundEngine.playTap();
+      const idx = Number(chip.dataset.opjargon);
+      state.usedPoserJargons = state.usedPoserJargons.includes(idx)
+        ? state.usedPoserJargons.filter((i) => i !== idx)
+        : [...state.usedPoserJargons, idx];
+      chip.classList.toggle('used');
+      const raw = state.privateRole?.jargons?.[idx] || '';
+      chip.textContent = chip.classList.contains('used') ? `✓ ${raw}` : raw;
+    });
+  });
+
+  const nextQBtn = document.getElementById('m2-next-q');
+  if (nextQBtn) {
+    nextQBtn.addEventListener('click', () => {
+      soundEngine.playTap();
+      const cur = state.online;
+      if (state.isHost) {
+        cur.m2Question = pickPoserQuestion(state.hostM2Topic, cur.m2Question);
+        broadcastOnlineState(true);
+        patchOnlineM2Play();
+      } else {
+        roomClient.publishAction({ type: 'M2_NEXT_Q' });
+      }
+    });
+  }
+
+  onlineUiTimer = setInterval(() => {
+    const left = state.localTimerEndsAt > 0 ? Math.max(0, Math.ceil((state.localTimerEndsAt - Date.now()) / 1000)) : 0;
+    const tv = document.getElementById('m2-timer');
+    const tb = document.getElementById('m2-bar');
+    if (tv) { tv.textContent = formatTime(left); tv.classList.toggle('urgent', left <= 10 && left > 0); }
+    if (tb) {
+      const p = Math.max(0, Math.min(100, (left / totalSec) * 100));
+      tb.style.width = `${p}%`;
+      tb.classList.remove('warn', 'danger');
+      if (p < 20) tb.classList.add('danger');
+      else if (p < 45) tb.classList.add('warn');
+    }
+    if (state.isHost && state.online.phase === 'm2_playing' && state.localTimerEndsAt > 0 && !state.hostAutoTimerDone && left === 0) {
+      state.hostAutoTimerDone = true;
+      soundEngine.playSiren();
+      roomClient.publishPublic({ type: 'SFX', sfx: 'siren' });
+      flashStamp('HORA DO VOTO!', 'crimson', 1400);
+    }
+  }, 500);
+
   appEl.querySelectorAll('[data-ov]').forEach((btn) => {
     btn.addEventListener('click', () => {
       soundEngine.playTap();
+      const cur = state.online;
       const targetId = btn.dataset.ov;
-      o.m2Votes[state.profile.id] = targetId;
+      cur.m2Votes[state.profile.id] = targetId;
       if (state.isHost) {
         broadcastOnlineState(true);
-        if (Object.keys(o.m2Votes).length >= o.players.length) hostRevealM2();
+        if (Object.keys(cur.m2Votes).length >= cur.players.length) hostRevealM2();
         else patchOnlineM2Play();
       } else {
         roomClient.publishAction({ type: 'M2_VOTE', voterId: state.profile.id, targetId });
@@ -2035,24 +2371,40 @@ function renderOnlineM2Play() {
 
 function renderOnlineM2Reveal() {
   const o = state.online;
-  const larper = o.players.find((p) => p.id === o.larperId) || { name: '?', emoji: '🎭' };
+  const larperIds = o.m2LarperIds?.length ? o.m2LarperIds : (o.larperId ? [o.larperId] : []);
+  const larperPlayers = larperIds.map((id) => o.players.find((p) => p.id === id)).filter(Boolean);
+  const larperEmojis = larperPlayers.length ? larperPlayers.map((p) => p.emoji).join(' ') : '🎭';
+  const larperNames = larperPlayers.length ? larperPlayers.map((p) => escapeHtml(p.name)).join(' & ') : '?';
+  const breakdown = Array.isArray(o.m2VoteBreakdown) ? o.m2VoteBreakdown : [];
+  const votesHtml = breakdown.length
+    ? breakdown.map((b) => `
+      <div class="pato-history-item">
+        <span>${escapeHtml(b.voter)} → <strong>${escapeHtml(b.target)}</strong></span>
+        <span class="badge ${b.hit ? 'badge-mint' : 'badge-crimson'}">${b.hit ? '✓ Acertou' : '✗ Errou'}</span>
+      </div>`).join('')
+    : `<div class="text-muted text-center" style="font-size:0.82rem;">Nenhum voto registrado.</div>`;
+
   appEl.innerHTML = `
     <div class="screen">
       ${renderOnlineHeader()}
       <div class="text-center"><span class="stamp stamp-big ${o.m2Caught ? 'stamp-green' : ''}">${o.m2Caught ? 'DESMASCARADO!' : 'ENGANOU GERAL!'}</span></div>
       <section class="panel ${o.m2Caught ? 'panel-mint' : 'panel-crimson'} text-center">
-        <div style="font-size:3rem;">${larper.emoji}</div>
-        <h2>${escapeHtml(larper.name)} era o LARPER!</h2>
-        <p style="margin:6px 0 0; font-weight:600;">${o.m2Caught ? 'A mesa pegou o poser! (+1 pt cada)' : `Acusaram ${escapeHtml(o.m2AccusedName)}! ${escapeHtml(larper.name)} levou +3 pts!`}</p>
+        <div style="font-size:2.6rem;">${larperEmojis}</div>
+        <h2>${larperNames} ${larperPlayers.length > 1 ? 'eram os LARPERS!' : 'era o LARPER!'}</h2>
+        <p style="margin:6px 0 0; font-weight:600;">${o.m2Caught ? 'A mesa pegou o poser! (+1 pt cada especialista)' : `Acusaram ${escapeHtml(o.m2AccusedName)}! ${larperPlayers.length > 1 ? 'Os Larpers levaram' : `${larperNames} levou`} +3 pts!`}</p>
       </section>
       <section class="panel panel-yellow"><div class="section-label">O TEMA REAL ERA:</div><div class="persona-title" style="color:var(--ink);">${escapeHtml(o.m2RevealedTopic)}</div></section>
+      <section class="panel stack-sm">
+        <div class="section-label">🗳️ QUEM VOTOU EM QUEM</div>
+        <div class="pato-history">${votesHtml}</div>
+      </section>
       ${state.isHost ? `<button type="button" id="om2-next" class="btn btn-primary btn-full btn-lg">Próxima Rodada →</button><button type="button" id="om2-end" class="btn btn-dark btn-full">🏆 Ver Prêmios</button>` : `<div class="panel text-center text-muted">Aguardando Host...</div>`}
     </div>
   `;
   bindHeaderSync();
   if (state.isHost) {
     document.getElementById('om2-next').addEventListener('click', hostStartM2Round);
-    document.getElementById('om2-end').addEventListener('click', () => { o.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('om2-end').addEventListener('click', () => { state.online.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
   }
 }
 
@@ -2099,7 +2451,7 @@ function renderOnlineM3Play() {
     const tv = document.getElementById('om3-t'), tb = document.getElementById('om3-b');
     if (tv) { tv.textContent = String(left); tv.classList.toggle('urgent', left <= 10); }
     if (tb) { tb.style.width = `${(left / 30) * 100}%`; if (left <= 10) tb.classList.add('danger'); }
-    if (state.isHost && o.phase === 'm3_playing' && left <= 0) hostFinishM3(true, '');
+    if (state.isHost && state.online.phase === 'm3_playing' && left <= 0) hostFinishM3(true, '');
   }, 400);
   const bust = document.getElementById('om3-bust');
   if (bust) bust.addEventListener('click', () => {
@@ -2122,7 +2474,7 @@ function renderOnlineM3Result() {
   bindHeaderSync();
   if (state.isHost) {
     document.getElementById('om3-next').addEventListener('click', hostStartM3Round);
-    document.getElementById('om3-end').addEventListener('click', () => { o.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('om3-end').addEventListener('click', () => { state.online.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
   }
 }
 
@@ -2229,8 +2581,9 @@ function renderOnlinePatoPlay() {
   appEl.querySelectorAll('[data-padd]').forEach((btn) => {
     btn.addEventListener('click', () => {
       soundEngine.playTap();
-      const base = Math.max(o.patoCurrentBid, Number(bInput.value) || 0);
-      const val = btn.dataset.padd === 'x2' ? Math.max(2, (o.patoCurrentBid || 1) * 2) : base + Number(btn.dataset.padd);
+      const cur = state.online;
+      const base = Math.max(cur.patoCurrentBid, Number(bInput.value) || 0);
+      const val = btn.dataset.padd === 'x2' ? Math.max(2, (cur.patoCurrentBid || 1) * 2) : base + Number(btn.dataset.padd);
       bInput.value = String(val);
       state.myPatoBidDraft = bInput.value;
     });
@@ -2238,9 +2591,10 @@ function renderOnlinePatoPlay() {
 
   document.getElementById('pato-bid-form').addEventListener('submit', (e) => {
     e.preventDefault();
+    const cur = state.online;
     const val = Math.floor(Number(bInput.value));
-    if (!Number.isFinite(val) || val <= o.patoCurrentBid) {
-      flashStamp(`MAIOR QUE ${o.patoCurrentBid}!`, 'crimson', 900);
+    if (!Number.isFinite(val) || val <= cur.patoCurrentBid) {
+      flashStamp(`MAIOR QUE ${cur.patoCurrentBid}!`, 'crimson', 900);
       soundEngine.playTrombone();
       return;
     }
@@ -2251,7 +2605,8 @@ function renderOnlinePatoPlay() {
   });
 
   document.getElementById('pato-call-btn').addEventListener('click', () => {
-    if (o.patoCurrentBid <= 0 || state.profile.id === o.patoLastBidderId) return;
+    const cur = state.online;
+    if (cur.patoCurrentBid <= 0 || state.profile.id === cur.patoLastBidderId) return;
     if (state.isHost) hostHandlePatoCall(state.profile.id);
     else roomClient.publishAction({ type: 'PATO_CALL', playerId: state.profile.id });
   });
@@ -2291,7 +2646,7 @@ function renderOnlinePatoReveal() {
   bindHeaderSync();
   if (state.isHost) {
     document.getElementById('opato-next').addEventListener('click', hostStartPatoRound);
-    document.getElementById('opato-end').addEventListener('click', () => { o.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
+    document.getElementById('opato-end').addEventListener('click', () => { state.online.phase = 'podium'; broadcastOnlineState(true); renderOnlineScreen(true); });
   }
 }
 
@@ -2495,19 +2850,81 @@ function renderM1Reveal() {
 }
 
 function startPoserRound() {
-  stopTimer(); state.roundNumber += 1; state.m2Topic = pickNextPoserTopic();
-  state.m2LarperIndex = Math.floor(Math.random() * state.players.length); state.m2PeekIndex = 0; state.m2VotedIndex = null;
+  stopTimer();
+  state.roundNumber += 1;
+  state.m2Topic = pickNextPoserTopic(state.selectedPoserDecks);
+  const larperCount = state.players.length >= 5 && state.poserLarperCount === 2 ? 2 : 1;
+  const indices = state.players.map((_, i) => i).sort(() => Math.random() - 0.5);
+  state.m2LarperIndices = indices.slice(0, larperCount);
+  state.m2LarperIndex = state.m2LarperIndices[0];
+  state.m2PeekIndex = 0;
+  state.m2VotedIndex = null;
+  state.usedPoserJargons = [];
+  state.m2Question = pickPoserQuestion(state.m2Topic);
+  state.timerLeft = 90;
   renderM2Pass();
 }
 
 function renderM2Pass() {
-  const player = state.players[state.m2PeekIndex], isLarper = state.m2PeekIndex === state.m2LarperIndex, topic = state.m2Topic, isLast = state.m2PeekIndex === state.players.length - 1;
+  const player = state.players[state.m2PeekIndex];
+  const larperIndices = state.m2LarperIndices?.length ? state.m2LarperIndices : [state.m2LarperIndex];
+  const isLarper = larperIndices.includes(state.m2PeekIndex);
+  const topic = state.m2Topic;
+  const isLast = state.m2PeekIndex === state.players.length - 1;
+  const larperCount = larperIndices.length;
+  const jargons = topic.larperJargons || ['equilíbrio', 'depende', 'ritual'];
+  const jargonsHtml = jargons
+    .map((j, idx) => `<button type="button" class="jargon-chip" data-pjargon="${idx}">${escapeHtml(j)}</button>`)
+    .join('');
+
   appEl.innerHTML = `
     <div class="screen">
-      <div class="case-header"><span class="badge badge-dark">RODADA #${state.roundNumber}</span><span class="badge badge-yellow">🕵️ ${state.m2PeekIndex + 1}/${state.players.length}</span></div>
-      <section class="panel player-spotlight"><div class="section-label">PASSE O CELULAR PARA</div><div class="big-emoji">${player.emoji}</div><div class="big-name">${escapeHtml(player.name)}</div></section>
-      <div id="m2-hold" class="hold-zone"><div style="font-size:2.2rem;">🤫</div><div class="hold-zone-title">SEGURE PRA VER SEU PAPEL</div></div>
-      <div id="m2-secret" class="panel secret-dossier hidden">${isLarper ? `<div class="badge badge-crimson">🎭 VOCÊ É O LARPER!</div><div class="persona-title" style="margin-top:8px;">Finja que é especialista!</div><div class="dossier-block"><div class="section-label">CATEGORIA:</div><div style="font-weight:800; font-size:1.25rem;">${escapeHtml(topic.category)}</div></div><div class="tips-box"><div class="tips-box-title">💡 DICAS</div>${topic.larperSurvivalTips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}</div>` : `<div class="badge badge-mint">✅ ESPECIALISTA</div><div class="persona-title" style="color:var(--ink);">${escapeHtml(topic.topic)}</div><div class="tips-box"><div class="tips-box-title">🎯 COMO TESTAR</div>${topic.expertTips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}</div>`}</div>
+      <div class="case-header">
+        <span class="badge badge-dark">RODADA #${state.roundNumber}</span>
+        <span class="badge badge-yellow">🕵️ ${state.m2PeekIndex + 1}/${state.players.length}${larperCount === 2 ? ' • 2 Larpers' : ''}</span>
+      </div>
+      <section class="panel player-spotlight">
+        <div class="section-label">PASSE O CELULAR PARA</div>
+        <div class="big-emoji">${player.emoji}</div>
+        <div class="big-name">${escapeHtml(player.name)}</div>
+        <p class="text-muted mt-1" style="margin-bottom:0;">Olho fechado galera! Só ${escapeHtml(player.name)} pode ver.</p>
+      </section>
+      <div id="m2-hold" class="hold-zone" role="button" tabindex="0">
+        <div style="font-size:2.2rem;">🤫</div>
+        <div class="hold-zone-title">SEGURE PRA VER SEU PAPEL</div>
+        <div class="hold-zone-sub">Solte o dedo pra esconder na hora</div>
+      </div>
+      <div id="m2-secret" class="panel secret-dossier hidden">
+        ${isLarper ? `
+          <div class="row-between">
+            <span class="badge badge-crimson">🎭 VOCÊ É ${larperCount === 2 ? 'UM DOS LARPERS!' : 'O LARPER!'}</span>
+            ${larperCount === 2 ? `<span class="badge badge-dark">2 Posers na mesa</span>` : ''}
+          </div>
+          <div class="persona-title" style="margin-top:8px;">Finja que é especialista!</div>
+          <div class="dossier-block">
+            <div class="section-label">CATEGORIA</div>
+            <div style="font-weight:800; font-size:1.25rem;">${escapeHtml(topic.category)}</div>
+          </div>
+          <div class="tips-box">
+            <div class="tips-box-title">💡 DICAS PRA NÃO RODAR</div>
+            ${topic.larperSurvivalTips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}
+            <div class="tip-row">
+              <strong>Jargões camuflagem:</strong>
+              <div class="chips-wrap mt-1">${jargonsHtml}</div>
+            </div>
+          </div>
+        ` : `
+          <div class="row-between">
+            <span class="badge badge-mint">✅ ESPECIALISTA</span>
+            ${larperCount === 2 ? `<span class="badge badge-crimson">2 Posers escondidos!</span>` : ''}
+          </div>
+          <div class="persona-title" style="color:var(--ink);">${escapeHtml(topic.topic)}</div>
+          <div class="tips-box">
+            <div class="tips-box-title">🎯 COMO TESTAR OS OUTROS</div>
+            ${topic.expertTips.map((t) => `<div class="tip-row">• ${escapeHtml(t)}</div>`).join('')}
+          </div>
+        `}
+      </div>
       <button type="button" id="m2-lock" class="btn btn-sm btn-ghost btn-full">🔓 Travar/destravar</button>
       <button type="button" id="m2-next" class="btn btn-primary btn-full btn-lg">${isLast ? 'COMEÇAR DEBATE →' : 'PASSAR PRO PRÓXIMO →'}</button>
     </div>
@@ -2517,30 +2934,166 @@ function renderM2Pass() {
   const show = () => { soundEngine.playReveal(); h.classList.add('hidden'); s.classList.remove('hidden'); };
   const hide = () => { if (!locked) { h.classList.remove('hidden'); s.classList.add('hidden'); } };
   h.addEventListener('pointerdown', (e) => { e.preventDefault(); show(); });
+  h.addEventListener('contextmenu', (e) => e.preventDefault());
   h.addEventListener('pointerup', hide); h.addEventListener('pointercancel', hide); h.addEventListener('pointerleave', hide); s.addEventListener('pointerup', hide);
   document.getElementById('m2-lock').addEventListener('click', () => { soundEngine.playTap(); locked = !locked; if (locked) show(); else { h.classList.remove('hidden'); s.classList.add('hidden'); } });
+  s.querySelectorAll('[data-pjargon]').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundEngine.playTap();
+      const idx = Number(chip.dataset.pjargon);
+      chip.classList.toggle('used');
+      const raw = jargons[idx] || '';
+      chip.textContent = chip.classList.contains('used') ? `✓ ${raw}` : raw;
+    });
+  });
   document.getElementById('m2-next').addEventListener('click', () => { soundEngine.playTap(); if (isLast) renderM2Debate(); else { state.m2PeekIndex += 1; renderM2Pass(); } });
 }
 
 function renderM2Debate() {
+  stopTimer();
+  const larperIndices = state.m2LarperIndices?.length ? state.m2LarperIndices : [state.m2LarperIndex];
+  const larperCount = larperIndices.length;
+  const totalSec = 90;
+  const pct = Math.max(0, Math.min(100, (state.timerLeft / totalSec) * 100));
+
   appEl.innerHTML = `
     <div class="screen">
-      <section class="panel panel-yellow"><div class="section-label">🕵️ Acha o Poser • ${escapeHtml(state.m2Topic.category)}</div><div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; margin-top:4px;">Cada um dá 1 opinião técnica em 1 frase!</div></section>
+      <div class="case-header">
+        <span class="badge badge-yellow">🕵️ ${escapeHtml(state.m2Topic.category)}</span>
+        <span class="badge badge-dark">${larperCount === 2 ? '2 Larpers!' : '1 Larper'}</span>
+      </div>
+
+      <section class="panel">
+        <div class="timer-card">
+          <div>
+            <div class="section-label">DEBATE DOS SUSPEITOS</div>
+            <div id="m2-local-timer" class="timer-value ${state.timerLeft <= 10 ? 'urgent' : ''}">${formatTime(state.timerLeft)}</div>
+          </div>
+          <div class="row">
+            <button type="button" id="m2-local-tog" class="btn btn-sm">⏸ Pausar</button>
+            <button type="button" id="m2-local-plus" class="btn btn-sm">+30s</button>
+          </div>
+        </div>
+        <div class="timer-bar-track"><div id="m2-local-bar" class="timer-bar-fill ${pct < 20 ? 'danger' : pct < 45 ? 'warn' : ''}" style="width:${pct}%"></div></div>
+      </section>
+
+      <section class="panel panel-yellow">
+        <div class="row-between">
+          <span class="section-label">🔎 PERGUNTA PRA APERTAR OS SUSPEITOS</span>
+          <button type="button" id="m2-local-nextq" class="btn btn-sm" style="min-height:28px; padding:2px 8px; font-size:0.74rem;">🎲 Outra</button>
+        </div>
+        <div id="m2-local-q" style="font-family:var(--font-display); font-weight:800; font-size:1.08rem; margin-top:6px;">"${escapeHtml(state.m2Question)}"</div>
+      </section>
+
       ${renderSoundboard()}
-      <section class="panel stack-sm"><div class="section-label">QUEM A MESA ACUSA?</div><div class="vote-grid">${state.players.map((p, idx) => `<button type="button" class="vote-btn danger ${state.m2VotedIndex === idx ? 'selected' : ''}" data-vote="${idx}">${p.emoji} ${escapeHtml(p.name)}</button>`).join('')}</div></section>
+
+      <section class="panel stack-sm">
+        <div class="section-label">QUEM A MESA ACUSA?</div>
+        <div class="vote-grid">${state.players.map((p, idx) => `<button type="button" class="vote-btn danger ${state.m2VotedIndex === idx ? 'selected' : ''}" data-vote="${idx}">${p.emoji} ${escapeHtml(p.name)}</button>`).join('')}</div>
+      </section>
+
       <button type="button" id="m2-accuse" class="btn btn-primary btn-full btn-lg" ${state.m2VotedIndex === null ? 'disabled' : ''}>🚨 ACUSAR E REVELAR!</button>
     </div>
   `;
   bindSoundboard(false);
-  appEl.querySelectorAll('[data-vote]').forEach((btn) => btn.addEventListener('click', () => { soundEngine.playTap(); state.m2VotedIndex = Number(btn.dataset.vote); renderM2Debate(); }));
+
+  const updateM2TimerUI = () => {
+    const tEl = document.getElementById('m2-local-timer');
+    const bEl = document.getElementById('m2-local-bar');
+    if (tEl) {
+      tEl.textContent = formatTime(state.timerLeft);
+      tEl.classList.toggle('urgent', state.timerLeft <= 10 && state.timerLeft > 0);
+    }
+    if (bEl) {
+      const p = Math.max(0, Math.min(100, (state.timerLeft / totalSec) * 100));
+      bEl.style.width = `${p}%`;
+      bEl.classList.remove('warn', 'danger');
+      if (p < 20) bEl.classList.add('danger');
+      else if (p < 45) bEl.classList.add('warn');
+    }
+  };
+
+  const startM2Countdown = () => {
+    stopTimer();
+    state.timerRunning = true;
+    const tog = document.getElementById('m2-local-tog');
+    if (tog) tog.textContent = '⏸ Pausar';
+    timerInterval = setInterval(() => {
+      if (state.timerLeft > 0) {
+        state.timerLeft -= 1;
+        updateM2TimerUI();
+        if (state.timerLeft <= 10 && state.timerLeft > 0) soundEngine.playTick();
+        if (state.timerLeft === 0) {
+          stopTimer();
+          soundEngine.playSiren();
+          triggerShake();
+          flashStamp('HORA DO VOTO!', 'crimson', 1300);
+          if (tog) tog.textContent = '▶ Rodar';
+        }
+      }
+    }, 1000);
+  };
+  startM2Countdown();
+
+  document.getElementById('m2-local-tog').addEventListener('click', () => {
+    soundEngine.playTap();
+    if (state.timerRunning) { stopTimer(); document.getElementById('m2-local-tog').textContent = '▶ Rodar'; }
+    else if (state.timerLeft > 0) startM2Countdown();
+  });
+  document.getElementById('m2-local-plus').addEventListener('click', () => { soundEngine.playTap(); state.timerLeft += 30; updateM2TimerUI(); });
+  document.getElementById('m2-local-nextq').addEventListener('click', () => {
+    soundEngine.playTap();
+    state.m2Question = pickPoserQuestion(state.m2Topic, state.m2Question);
+    const qEl = document.getElementById('m2-local-q');
+    if (qEl) qEl.textContent = `"${state.m2Question}"`;
+  });
+
+  appEl.querySelectorAll('[data-vote]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundEngine.playTap();
+      state.m2VotedIndex = Number(btn.dataset.vote);
+      appEl.querySelectorAll('[data-vote]').forEach((b) => b.classList.toggle('selected', Number(b.dataset.vote) === state.m2VotedIndex));
+      const acc = document.getElementById('m2-accuse');
+      if (acc) acc.disabled = false;
+    });
+  });
+
   document.getElementById('m2-accuse').addEventListener('click', () => {
-    const caught = state.m2VotedIndex === state.m2LarperIndex;
-    soundEngine.playSiren(); triggerShake(); flashStamp(caught ? 'POSER PEGO!' : 'ESCAPOU!', caught ? 'mint' : 'crimson', 1200);
+    if (state.m2VotedIndex === null) return;
+    stopTimer();
+    const caught = larperIndices.includes(state.m2VotedIndex);
+    const accused = state.players[state.m2VotedIndex];
+    const larperPlayers = larperIndices.map((i) => state.players[i]).filter(Boolean);
+    const larperNames = larperPlayers.map((p) => `${p.emoji} ${escapeHtml(p.name)}`).join(' & ');
+    soundEngine.playSiren();
+    triggerShake();
+    flashStamp(caught ? 'POSER PEGO!' : 'ESCAPOU!', caught ? 'mint' : 'crimson', 1200);
     setTimeout(() => {
-      const lp = state.players[state.m2LarperIndex];
-      if (caught) state.players.forEach((p, i) => { if (i !== state.m2LarperIndex) { p.score += 1; p.guesses += 1; } else p.breaks += 1; });
-      else { lp.score += 3; lp.larpWins += 1; }
-      appEl.innerHTML = `<div class="screen"><div class="text-center"><span class="stamp stamp-big ${caught ? 'stamp-green' : ''}">${caught ? 'DESMASCARADO!' : 'ENGANOU GERAL!'}</span></div><section class="panel ${caught ? 'panel-mint' : 'panel-crimson'} text-center"><div style="font-size:3rem;">${lp.emoji}</div><h2>${escapeHtml(lp.name)} era o LARPER!</h2><p style="font-weight:600;">Tema real: <strong>${escapeHtml(state.m2Topic.topic)}</strong></p></section><button type="button" id="m2-again" class="btn btn-primary btn-full btn-lg">Próxima Rodada →</button><button type="button" id="m2-end" class="btn btn-dark btn-full">🏆 Ver Prêmios</button></div>`;
+      if (caught) {
+        state.players.forEach((p, i) => {
+          if (!larperIndices.includes(i)) { p.score += 1; p.guesses += 1; }
+          else p.breaks += 1;
+        });
+      } else {
+        larperPlayers.forEach((lp) => { lp.score += 3; lp.larpWins += 1; });
+      }
+      appEl.innerHTML = `
+        <div class="screen">
+          <div class="text-center"><span class="stamp stamp-big ${caught ? 'stamp-green' : ''}">${caught ? 'DESMASCARADO!' : 'ENGANOU GERAL!'}</span></div>
+          <section class="panel ${caught ? 'panel-mint' : 'panel-crimson'} text-center">
+            <div style="font-size:2.6rem;">${larperPlayers.map((p) => p.emoji).join(' ')}</div>
+            <h2>${larperNames} ${larperPlayers.length > 1 ? 'eram os LARPERS!' : 'era o LARPER!'}</h2>
+            <p style="margin:6px 0 0; font-weight:600;">${caught ? 'A mesa pegou o poser! (+1 pt cada especialista)' : `Acusaram ${escapeHtml(accused?.name || 'alguém')}! ${larperPlayers.length > 1 ? 'Os Larpers levaram' : 'O Larper levou'} +3 pts cada!`}</p>
+          </section>
+          <section class="panel panel-yellow">
+            <div class="section-label">O TEMA REAL ERA:</div>
+            <div class="persona-title" style="color:var(--ink);">${escapeHtml(state.m2Topic.topic)}</div>
+          </section>
+          <button type="button" id="m2-again" class="btn btn-primary btn-full btn-lg">Próxima Rodada →</button>
+          <button type="button" id="m2-end" class="btn btn-dark btn-full">🏆 Ver Prêmios</button>
+        </div>
+      `;
       document.getElementById('m2-again').addEventListener('click', () => { soundEngine.playBadumtss(); startPoserRound(); });
       document.getElementById('m2-end').addEventListener('click', () => { soundEngine.playWin(); renderLocalPodium(); });
     }, 260);
@@ -2585,7 +3138,7 @@ function renderM3Play() {
 function startLocalPatoRound() {
   stopTimer();
   state.roundNumber += 1;
-  state.patoCard = pickNextPatoCard();
+  state.patoCard = pickNextPatoCard(state.selectedPatoCats);
   state.patoCurrentBid = 0;
   state.patoLastBidderIdx = null;
   state.patoTurnIdx = state.turnIndex % state.players.length;
